@@ -1,22 +1,943 @@
 {
-  "bm25": {
-    "method": "bm25",
-    "mrr": 0.814,
-    "recall@3": 0.8,
-    "recall@5": 0.825,
-    "precision@3": 0.333,
-    "precision@5": 0.21
+  "curated": {
+    "methods": {
+      "bm25": {
+        "mrr": {
+          "mean": 0.814,
+          "ci95": [
+            0.656,
+            0.952
+          ]
+        },
+        "ndcg@10": {
+          "mean": 0.787,
+          "ci95": [
+            0.632,
+            0.922
+          ]
+        },
+        "recall@3": {
+          "mean": 0.8,
+          "ci95": [
+            0.65,
+            0.925
+          ]
+        },
+        "precision@3": {
+          "mean": 0.333,
+          "ci95": [
+            0.267,
+            0.4
+          ]
+        },
+        "recall@5": {
+          "mean": 0.825,
+          "ci95": [
+            0.675,
+            0.95
+          ]
+        },
+        "precision@5": {
+          "mean": 0.21,
+          "ci95": [
+            0.17,
+            0.26
+          ]
+        },
+        "recall@10": {
+          "mean": 0.85,
+          "ci95": [
+            0.7,
+            0.975
+          ]
+        },
+        "precision@10": {
+          "mean": 0.11,
+          "ci95": [
+            0.085,
+            0.135
+          ]
+        }
+      },
+      "tfidf": {
+        "mrr": {
+          "mean": 0.797,
+          "ci95": [
+            0.645,
+            0.928
+          ]
+        },
+        "ndcg@10": {
+          "mean": 0.772,
+          "ci95": [
+            0.622,
+            0.903
+          ]
+        },
+        "recall@3": {
+          "mean": 0.8,
+          "ci95": [
+            0.65,
+            0.925
+          ]
+        },
+        "precision@3": {
+          "mean": 0.333,
+          "ci95": [
+            0.267,
+            0.4
+          ]
+        },
+        "recall@5": {
+          "mean": 0.825,
+          "ci95": [
+            0.675,
+            0.95
+          ]
+        },
+        "precision@5": {
+          "mean": 0.21,
+          "ci95": [
+            0.17,
+            0.26
+          ]
+        },
+        "recall@10": {
+          "mean": 0.85,
+          "ci95": [
+            0.7,
+            0.975
+          ]
+        },
+        "precision@10": {
+          "mean": 0.11,
+          "ci95": [
+            0.085,
+            0.135
+          ]
+        }
+      },
+      "dense_bge_small": {
+        "mrr": {
+          "mean": 0.8,
+          "ci95": [
+            0.645,
+            0.952
+          ]
+        },
+        "ndcg@10": {
+          "mean": 0.785,
+          "ci95": [
+            0.651,
+            0.913
+          ]
+        },
+        "recall@3": {
+          "mean": 0.725,
+          "ci95": [
+            0.55,
+            0.9
+          ]
+        },
+        "precision@3": {
+          "mean": 0.3,
+          "ci95": [
+            0.217,
+            0.383
+          ]
+        },
+        "recall@5": {
+          "mean": 0.775,
+          "ci95": [
+            0.6,
+            0.925
+          ]
+        },
+        "precision@5": {
+          "mean": 0.19,
+          "ci95": [
+            0.15,
+            0.24
+          ]
+        },
+        "recall@10": {
+          "mean": 0.9,
+          "ci95": [
+            0.775,
+            1.0
+          ]
+        },
+        "precision@10": {
+          "mean": 0.115,
+          "ci95": [
+            0.095,
+            0.135
+          ]
+        }
+      },
+      "dense_medcpt_title": {
+        "mrr": {
+          "mean": 0.619,
+          "ci95": [
+            0.454,
+            0.777
+          ]
+        },
+        "ndcg@10": {
+          "mean": 0.666,
+          "ci95": [
+            0.545,
+            0.781
+          ]
+        },
+        "recall@3": {
+          "mean": 0.7,
+          "ci95": [
+            0.524,
+            0.875
+          ]
+        },
+        "precision@3": {
+          "mean": 0.283,
+          "ci95": [
+            0.217,
+            0.35
+          ]
+        },
+        "recall@5": {
+          "mean": 0.825,
+          "ci95": [
+            0.675,
+            0.95
+          ]
+        },
+        "precision@5": {
+          "mean": 0.2,
+          "ci95": [
+            0.16,
+            0.24
+          ]
+        },
+        "recall@10": {
+          "mean": 0.925,
+          "ci95": [
+            0.85,
+            1.0
+          ]
+        },
+        "precision@10": {
+          "mean": 0.115,
+          "ci95": [
+            0.1,
+            0.13
+          ]
+        }
+      },
+      "dense_medcpt_text": {
+        "mrr": {
+          "mean": 0.779,
+          "ci95": [
+            0.617,
+            0.925
+          ]
+        },
+        "ndcg@10": {
+          "mean": 0.761,
+          "ci95": [
+            0.605,
+            0.902
+          ]
+        },
+        "recall@3": {
+          "mean": 0.725,
+          "ci95": [
+            0.55,
+            0.875
+          ]
+        },
+        "precision@3": {
+          "mean": 0.3,
+          "ci95": [
+            0.233,
+            0.367
+          ]
+        },
+        "recall@5": {
+          "mean": 0.775,
+          "ci95": [
+            0.6,
+            0.925
+          ]
+        },
+        "precision@5": {
+          "mean": 0.2,
+          "ci95": [
+            0.15,
+            0.25
+          ]
+        },
+        "recall@10": {
+          "mean": 0.85,
+          "ci95": [
+            0.7,
+            0.975
+          ]
+        },
+        "precision@10": {
+          "mean": 0.11,
+          "ci95": [
+            0.085,
+            0.135
+          ]
+        }
+      },
+      "hybrid_bm25_medcpt": {
+        "mrr": {
+          "mean": 0.805,
+          "ci95": [
+            0.661,
+            0.929
+          ]
+        },
+        "ndcg@10": {
+          "mean": 0.771,
+          "ci95": [
+            0.621,
+            0.901
+          ]
+        },
+        "recall@3": {
+          "mean": 0.825,
+          "ci95": [
+            0.675,
+            0.95
+          ]
+        },
+        "precision@3": {
+          "mean": 0.35,
+          "ci95": [
+            0.283,
+            0.417
+          ]
+        },
+        "recall@5": {
+          "mean": 0.825,
+          "ci95": [
+            0.675,
+            0.95
+          ]
+        },
+        "precision@5": {
+          "mean": 0.21,
+          "ci95": [
+            0.17,
+            0.25
+          ]
+        },
+        "recall@10": {
+          "mean": 0.825,
+          "ci95": [
+            0.675,
+            0.95
+          ]
+        },
+        "precision@10": {
+          "mean": 0.105,
+          "ci95": [
+            0.085,
+            0.125
+          ]
+        }
+      }
+    },
+    "vs_bm25": {
+      "tfidf": {
+        "mrr": {
+          "mean_diff": -0.0175,
+          "ci95": [
+            -0.0758,
+            0.0233
+          ],
+          "p_value": 0.5792
+        },
+        "ndcg@10": {
+          "mean_diff": -0.015,
+          "ci95": [
+            -0.0559,
+            0.0109
+          ],
+          "p_value": 0.5468
+        }
+      },
+      "dense_bge_small": {
+        "mrr": {
+          "mean_diff": -0.0137,
+          "ci95": [
+            -0.1615,
+            0.1147
+          ],
+          "p_value": 0.8488
+        },
+        "ndcg@10": {
+          "mean_diff": -0.0027,
+          "ci95": [
+            -0.1501,
+            0.1197
+          ],
+          "p_value": 0.9948
+        }
+      },
+      "dense_medcpt_title": {
+        "mrr": {
+          "mean_diff": -0.1956,
+          "ci95": [
+            -0.3598,
+            -0.054
+          ],
+          "p_value": 0.0052
+        },
+        "ndcg@10": {
+          "mean_diff": -0.1212,
+          "ci95": [
+            -0.2614,
+            0.0084
+          ],
+          "p_value": 0.0704
+        }
+      },
+      "dense_medcpt_text": {
+        "mrr": {
+          "mean_diff": -0.0352,
+          "ci95": [
+            -0.1568,
+            0.0743
+          ],
+          "p_value": 0.5404
+        },
+        "ndcg@10": {
+          "mean_diff": -0.0258,
+          "ci95": [
+            -0.1275,
+            0.0654
+          ],
+          "p_value": 0.624
+        }
+      },
+      "hybrid_bm25_medcpt": {
+        "mrr": {
+          "mean_diff": -0.0088,
+          "ci95": [
+            -0.0749,
+            0.0335
+          ],
+          "p_value": 0.8432
+        },
+        "ndcg@10": {
+          "mean_diff": -0.016,
+          "ci95": [
+            -0.07,
+            0.0247
+          ],
+          "p_value": 0.5444
+        }
+      }
+    },
+    "_meta": {
+      "n_queries": 20,
+      "n_chunks": 30,
+      "skipped": []
+    }
   },
-  "tfidf": {
-    "method": "tfidf",
-    "mrr": 0.797,
-    "recall@3": 0.8,
-    "recall@5": 0.825,
-    "precision@3": 0.333,
-    "precision@5": 0.21
-  },
-  "_meta": {
-    "n_queries": 20,
-    "n_chunks": 30
+  "expanded": {
+    "methods": {
+      "bm25": {
+        "mrr": {
+          "mean": 0.951,
+          "ci95": [
+            0.903,
+            0.989
+          ]
+        },
+        "ndcg@10": {
+          "mean": 0.484,
+          "ci95": [
+            0.447,
+            0.521
+          ]
+        },
+        "recall@3": {
+          "mean": 0.155,
+          "ci95": [
+            0.125,
+            0.191
+          ]
+        },
+        "precision@3": {
+          "mean": 0.794,
+          "ci95": [
+            0.728,
+            0.856
+          ]
+        },
+        "recall@5": {
+          "mean": 0.211,
+          "ci95": [
+            0.179,
+            0.25
+          ]
+        },
+        "precision@5": {
+          "mean": 0.7,
+          "ci95": [
+            0.633,
+            0.767
+          ]
+        },
+        "recall@10": {
+          "mean": 0.322,
+          "ci95": [
+            0.287,
+            0.357
+          ]
+        },
+        "precision@10": {
+          "mean": 0.588,
+          "ci95": [
+            0.517,
+            0.658
+          ]
+        }
+      },
+      "tfidf": {
+        "mrr": {
+          "mean": 0.843,
+          "ci95": [
+            0.77,
+            0.911
+          ]
+        },
+        "ndcg@10": {
+          "mean": 0.462,
+          "ci95": [
+            0.422,
+            0.504
+          ]
+        },
+        "recall@3": {
+          "mean": 0.121,
+          "ci95": [
+            0.1,
+            0.147
+          ]
+        },
+        "precision@3": {
+          "mean": 0.694,
+          "ci95": [
+            0.617,
+            0.772
+          ]
+        },
+        "recall@5": {
+          "mean": 0.181,
+          "ci95": [
+            0.158,
+            0.207
+          ]
+        },
+        "precision@5": {
+          "mean": 0.643,
+          "ci95": [
+            0.57,
+            0.717
+          ]
+        },
+        "recall@10": {
+          "mean": 0.319,
+          "ci95": [
+            0.285,
+            0.356
+          ]
+        },
+        "precision@10": {
+          "mean": 0.595,
+          "ci95": [
+            0.52,
+            0.668
+          ]
+        }
+      },
+      "dense_bge_small": {
+        "mrr": {
+          "mean": 0.911,
+          "ci95": [
+            0.844,
+            0.97
+          ]
+        },
+        "ndcg@10": {
+          "mean": 0.584,
+          "ci95": [
+            0.53,
+            0.633
+          ]
+        },
+        "recall@3": {
+          "mean": 0.127,
+          "ci95": [
+            0.109,
+            0.148
+          ]
+        },
+        "precision@3": {
+          "mean": 0.772,
+          "ci95": [
+            0.689,
+            0.85
+          ]
+        },
+        "recall@5": {
+          "mean": 0.199,
+          "ci95": [
+            0.176,
+            0.223
+          ]
+        },
+        "precision@5": {
+          "mean": 0.747,
+          "ci95": [
+            0.663,
+            0.823
+          ]
+        },
+        "recall@10": {
+          "mean": 0.358,
+          "ci95": [
+            0.327,
+            0.389
+          ]
+        },
+        "precision@10": {
+          "mean": 0.705,
+          "ci95": [
+            0.627,
+            0.782
+          ]
+        }
+      },
+      "dense_medcpt_title": {
+        "mrr": {
+          "mean": 0.878,
+          "ci95": [
+            0.798,
+            0.945
+          ]
+        },
+        "ndcg@10": {
+          "mean": 0.596,
+          "ci95": [
+            0.535,
+            0.659
+          ]
+        },
+        "recall@3": {
+          "mean": 0.124,
+          "ci95": [
+            0.105,
+            0.147
+          ]
+        },
+        "precision@3": {
+          "mean": 0.761,
+          "ci95": [
+            0.672,
+            0.844
+          ]
+        },
+        "recall@5": {
+          "mean": 0.211,
+          "ci95": [
+            0.182,
+            0.249
+          ]
+        },
+        "precision@5": {
+          "mean": 0.76,
+          "ci95": [
+            0.68,
+            0.833
+          ]
+        },
+        "recall@10": {
+          "mean": 0.378,
+          "ci95": [
+            0.335,
+            0.425
+          ]
+        },
+        "precision@10": {
+          "mean": 0.723,
+          "ci95": [
+            0.642,
+            0.8
+          ]
+        }
+      },
+      "dense_medcpt_text": {
+        "mrr": {
+          "mean": 0.831,
+          "ci95": [
+            0.75,
+            0.905
+          ]
+        },
+        "ndcg@10": {
+          "mean": 0.58,
+          "ci95": [
+            0.525,
+            0.634
+          ]
+        },
+        "recall@3": {
+          "mean": 0.12,
+          "ci95": [
+            0.101,
+            0.141
+          ]
+        },
+        "precision@3": {
+          "mean": 0.756,
+          "ci95": [
+            0.667,
+            0.833
+          ]
+        },
+        "recall@5": {
+          "mean": 0.197,
+          "ci95": [
+            0.172,
+            0.223
+          ]
+        },
+        "precision@5": {
+          "mean": 0.75,
+          "ci95": [
+            0.663,
+            0.827
+          ]
+        },
+        "recall@10": {
+          "mean": 0.368,
+          "ci95": [
+            0.338,
+            0.399
+          ]
+        },
+        "precision@10": {
+          "mean": 0.74,
+          "ci95": [
+            0.662,
+            0.817
+          ]
+        }
+      },
+      "hybrid_bm25_medcpt": {
+        "mrr": {
+          "mean": 0.942,
+          "ci95": [
+            0.887,
+            0.987
+          ]
+        },
+        "ndcg@10": {
+          "mean": 0.634,
+          "ci95": [
+            0.596,
+            0.673
+          ]
+        },
+        "recall@3": {
+          "mean": 0.141,
+          "ci95": [
+            0.121,
+            0.165
+          ]
+        },
+        "precision@3": {
+          "mean": 0.828,
+          "ci95": [
+            0.744,
+            0.9
+          ]
+        },
+        "recall@5": {
+          "mean": 0.219,
+          "ci95": [
+            0.195,
+            0.246
+          ]
+        },
+        "precision@5": {
+          "mean": 0.787,
+          "ci95": [
+            0.717,
+            0.853
+          ]
+        },
+        "recall@10": {
+          "mean": 0.39,
+          "ci95": [
+            0.362,
+            0.418
+          ]
+        },
+        "precision@10": {
+          "mean": 0.742,
+          "ci95": [
+            0.672,
+            0.807
+          ]
+        }
+      }
+    },
+    "vs_bm25": {
+      "tfidf": {
+        "mrr": {
+          "mean_diff": -0.1081,
+          "ci95": [
+            -0.1803,
+            -0.0347
+          ],
+          "p_value": 0.0016
+        },
+        "ndcg@10": {
+          "mean_diff": -0.0223,
+          "ci95": [
+            -0.0469,
+            0.0015
+          ],
+          "p_value": 0.066
+        }
+      },
+      "dense_bge_small": {
+        "mrr": {
+          "mean_diff": -0.04,
+          "ci95": [
+            -0.1104,
+            0.0289
+          ],
+          "p_value": 0.2664
+        },
+        "ndcg@10": {
+          "mean_diff": 0.0997,
+          "ci95": [
+            0.0454,
+            0.1541
+          ],
+          "p_value": 0.0008
+        }
+      },
+      "dense_medcpt_title": {
+        "mrr": {
+          "mean_diff": -0.0734,
+          "ci95": [
+            -0.1533,
+            0.0009
+          ],
+          "p_value": 0.0544
+        },
+        "ndcg@10": {
+          "mean_diff": 0.112,
+          "ci95": [
+            0.0396,
+            0.1795
+          ],
+          "p_value": 0.0016
+        }
+      },
+      "dense_medcpt_text": {
+        "mrr": {
+          "mean_diff": -0.1202,
+          "ci95": [
+            -0.2029,
+            -0.0414
+          ],
+          "p_value": 0.002
+        },
+        "ndcg@10": {
+          "mean_diff": 0.0962,
+          "ci95": [
+            0.0324,
+            0.1563
+          ],
+          "p_value": 0.0012
+        }
+      },
+      "hybrid_bm25_medcpt": {
+        "mrr": {
+          "mean_diff": -0.009,
+          "ci95": [
+            -0.0583,
+            0.0375
+          ],
+          "p_value": 0.7008
+        },
+        "ndcg@10": {
+          "mean_diff": 0.1501,
+          "ci95": [
+            0.1068,
+            0.1922
+          ],
+          "p_value": 0.0
+        }
+      }
+    },
+    "_meta": {
+      "n_queries": 60,
+      "n_queries_without_relevant": 0,
+      "n_chunks": 1159,
+      "n_judged": 1984,
+      "mean_relevant_per_query": 20.3,
+      "labels": {
+        "judge": "ollama:qwen3:14b",
+        "prompt_version": "v1",
+        "pool_methods": [
+          "bm25",
+          "dense_bge_small",
+          "dense_medcpt_text",
+          "dense_medcpt_title",
+          "hybrid_bm25_medcpt",
+          "tfidf"
+        ],
+        "pool_depth": 10,
+        "n_queries": 60,
+        "n_pairs": 1984,
+        "n_unjudged": 0,
+        "grade_counts": {
+          "0": 764,
+          "1": 867,
+          "2": 353
+        },
+        "agreement_with_original_labels": {
+          "original_labels_judged_relevant": 1.0,
+          "judge_relevant_curated_not_in_original": 41,
+          "note": "recall of the original 20-query labels among judged curated passages; extra positives are passages the original single-label set did not mark"
+        },
+        "human_validated": false,
+        "labeled_at": "2026-11-21T10:46:12+00:00",
+        "fresh_spend_usd": 0.0,
+        "fallbacks": [],
+        "self_hosted_models": {
+          "qwen3:14b": {
+            "model": "qwen3:14b",
+            "version": "0.30.11",
+            "digest": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+            "parameter_size": "14.8B",
+            "quantization": "Q4_K_M",
+            "context_length": 8192
+          }
+        }
+      },
+      "skipped": []
+    }
   }
 }

@@ -5,20 +5,31 @@ description = "Explainable 30-day readmission risk for diabetes patients with ev
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
+    "anthropic>=0.40",
     "fairlearn>=0.11",
+    "fastapi>=0.115",
     "joblib>=1.4",
     "lightgbm>=4.3",
     "matplotlib>=3.8",
     "numpy>=1.26",
+    "openai>=1.60",
     "pandas>=2.2",
     "pyarrow>=16.0",
+    "python-dotenv>=1.0",
     "rank-bm25>=0.2.2",
     "requests>=2.31",
     "scikit-learn>=1.5",
     "shap>=0.45",
+    "uvicorn>=0.32",
 ]
 
 [project.optional-dependencies]
+# Local transformer models: NLI entailment guardrail and dense retrievers.
+# torch resolves from the CPU-only index below (no multi-GB CUDA wheels).
+ml = [
+    "torch>=2.4",
+    "transformers>=4.45",
+]
 notebooks = [
     "ipykernel>=6.29",
     "jupyter>=1.0",
@@ -29,12 +40,21 @@ notebooks = [
 
 [dependency-groups]
 dev = [
+    "httpx>=0.27",
     "mypy>=1.10",
     "pre-commit>=3.7",
     "pytest>=8.0",
     "ruff>=0.6",
     "types-requests>=2.31",
 ]
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
 
 [build-system]
 requires = ["hatchling>=1.24"]
@@ -70,7 +90,10 @@ warn_redundant_casts = true
 testpaths = ["tests"]
 pythonpath = ["."]
 addopts = "-ra --import-mode=importlib"
-markers = ["integration: needs processed data and a trained model (run `make pipeline`)"]
+markers = [
+    "integration: needs processed data and a trained model (run `make pipeline`)",
+    "models: needs the `ml` extra and downloaded transformer models",
+]
 filterwarnings = [
     "ignore:LightGBM binary classifier with TreeExplainer shap values output has changed:UserWarning",
 ]

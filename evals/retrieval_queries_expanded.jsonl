@@ -1,0 +1,60 @@
+{"qid": "q01", "topic": "original", "query": "what happens if a diabetic patient misses their follow-up appointment after discharge"}
+{"qid": "q02", "topic": "original", "query": "how much does a recent hospital discharge in the last 90 days raise readmission risk"}
+{"qid": "q03", "topic": "original", "query": "does leaving the hospital against medical advice increase readmission risk"}
+{"qid": "q04", "topic": "original", "query": "how does extreme blood glucose during a hospital stay relate to readmission"}
+{"qid": "q05", "topic": "original", "query": "does a longer hospital stay increase the chance of readmission"}
+{"qid": "q06", "topic": "original", "query": "what percent of hospitalized diabetes patients have an early readmission or ER visit"}
+{"qid": "q07", "topic": "original", "query": "does intensifying diabetes medication in the hospital cause more readmissions"}
+{"qid": "q08", "topic": "original", "query": "are patients with poorly controlled blood sugar helped by medication intensification"}
+{"qid": "q09", "topic": "original", "query": "what is the overall 30-day ER or hospital readmission rate for diabetes patients"}
+{"qid": "q10", "topic": "original", "query": "how many emergency room visits does hypoglycemia cause each year"}
+{"qid": "q11", "topic": "original", "query": "are young adults with diabetes at higher risk of readmission"}
+{"qid": "q12", "topic": "original", "query": "which comorbidities most strongly predict diabetes readmission"}
+{"qid": "q13", "topic": "original", "query": "is insulin therapy associated with higher hospital readmission"}
+{"qid": "q14", "topic": "original", "query": "how many studies were included in the readmission predictors meta-analysis"}
+{"qid": "q15", "topic": "original", "query": "does renal disease increase the number of diabetes readmissions"}
+{"qid": "q16", "topic": "original", "query": "how much does each extra emergency department visit raise expected readmissions"}
+{"qid": "q17", "topic": "original", "query": "how does age affect the number of diabetes readmissions"}
+{"qid": "q18", "topic": "original", "query": "does visiting primary care often or never change hospitalization risk"}
+{"qid": "q19", "topic": "original", "query": "why do hospitals face financial penalties for high readmission rates"}
+{"qid": "q20", "topic": "original", "query": "which medical conditions are tracked by the hospital readmissions reduction program"}
+{"qid": "q21", "topic": "prior_utilization", "query": "does a hospitalization in the previous year predict 30-day readmission in diabetic patients"}
+{"qid": "q22", "topic": "prior_utilization", "query": "number of prior admissions as a predictor of rehospitalization"}
+{"qid": "q23", "topic": "emergency_visits", "query": "frequent emergency department use before admission and readmission risk"}
+{"qid": "q24", "topic": "emergency_visits", "query": "emergency department visits after discharge among adults with diabetes"}
+{"qid": "q25", "topic": "hba1c", "query": "is measuring HbA1c during hospitalization associated with lower readmission rates"}
+{"qid": "q26", "topic": "hba1c", "query": "poor glycemic control at admission and risk of being readmitted"}
+{"qid": "q27", "topic": "insulin", "query": "insulin therapy at discharge and 30-day readmission"}
+{"qid": "q28", "topic": "insulin", "query": "hypoglycemia in insulin-treated patients leading to hospital readmission"}
+{"qid": "q29", "topic": "length_of_stay", "query": "relationship between length of hospital stay and early readmission"}
+{"qid": "q30", "topic": "length_of_stay", "query": "longer inpatient stays and readmission in diabetes"}
+{"qid": "q31", "topic": "discharge_disposition", "query": "readmission rates for patients discharged to skilled nursing facilities"}
+{"qid": "q32", "topic": "discharge_disposition", "query": "discharge home with home health services versus self-care and readmission"}
+{"qid": "q33", "topic": "discharge_disposition", "query": "post-acute care discharge destination and rehospitalization"}
+{"qid": "q34", "topic": "polypharmacy", "query": "polypharmacy and risk of readmission in older diabetic patients"}
+{"qid": "q35", "topic": "polypharmacy", "query": "number of medications at discharge as a readmission predictor"}
+{"qid": "q36", "topic": "comorbidity", "query": "Charlson comorbidity index and 30-day readmission in diabetes"}
+{"qid": "q37", "topic": "comorbidity", "query": "multimorbidity burden and repeat hospitalization"}
+{"qid": "q38", "topic": "older_adults", "query": "readmission risk in elderly patients with type 2 diabetes"}
+{"qid": "q39", "topic": "older_adults", "query": "age as a risk factor for hospital readmission"}
+{"qid": "q40", "topic": "follow_up", "query": "early outpatient follow-up after discharge and readmission"}
+{"qid": "q41", "topic": "follow_up", "query": "post-discharge phone calls or clinic visits to prevent readmission"}
+{"qid": "q42", "topic": "follow_up", "query": "transitional care interventions for patients with diabetes"}
+{"qid": "q43", "topic": "heart_failure_kidney", "query": "heart failure comorbidity and readmission among patients with diabetes"}
+{"qid": "q44", "topic": "heart_failure_kidney", "query": "chronic kidney disease or dialysis and readmission risk in diabetes"}
+{"qid": "q45", "topic": "against_medical_advice", "query": "readmission after leaving the hospital against medical advice"}
+{"qid": "q46", "topic": "against_medical_advice", "query": "characteristics of patients who self-discharge against medical advice"}
+{"qid": "q47", "topic": "medication_change", "query": "intensifying diabetes treatment at hospital discharge"}
+{"qid": "q48", "topic": "medication_change", "query": "changes to diabetes medications during admission and outcomes after discharge"}
+{"qid": "q49", "topic": "risk_factors", "query": "systematic review of risk factors for readmission in diabetes"}
+{"qid": "q50", "topic": "risk_factors", "query": "machine learning models to predict readmission in diabetic inpatients"}
+{"qid": "q51", "topic": "risk_factors", "query": "socioeconomic factors and insurance status associated with diabetes readmission"}
+{"qid": "q52", "topic": "risk_factors", "query": "racial disparities in 30-day readmission among patients with diabetes"}
+{"qid": "q53", "topic": "risk_factors", "query": "cost of hospital readmissions for patients with diabetes"}
+{"qid": "q54", "topic": "risk_factors", "query": "readmissions for diabetic ketoacidosis"}
+{"qid": "q55", "topic": "risk_factors", "query": "what proportion of diabetic patients are readmitted within 30 days"}
+{"qid": "q56", "topic": "risk_factors", "query": "validated readmission risk scores such as the HOSPITAL score or LACE index"}
+{"qid": "q57", "topic": "risk_factors", "query": "depression or mental illness and readmission in diabetes"}
+{"qid": "q58", "topic": "risk_factors", "query": "diabetes self-management education before discharge and readmission"}
+{"qid": "q59", "topic": "risk_factors", "query": "foot ulcers or infections leading to readmission in diabetes"}
+{"qid": "q60", "topic": "policy", "query": "Medicare financial penalties for hospitals with excess readmissions"}

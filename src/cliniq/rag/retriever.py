@@ -4,9 +4,9 @@ Two methods share one interface: BM25 (rank_bm25, the default) and TF-IDF
 cosine similarity (scikit-learn, kept as a baseline). Both are benchmarked in
 evals/run_retrieval_eval.py.
 
-``DenseRetriever`` is an experimental MedCPT dual-encoder implementation of
-the same ``.search()`` interface. It is not yet benchmarked against the golden
-set and needs the optional ``transformers`` and ``torch`` packages.
+``DenseRetriever`` (MedCPT or bge-small, ``ml`` extra) and ``HybridRetriever``
+(reciprocal rank fusion) implement the same ``.chunks`` / ``.search()``
+interface; all are benchmarked in evals/run_retrieval_eval.py.
 
 Usage (sanity-check a few queries):
     python -m cliniq.rag.retriever
@@ -14,6 +14,7 @@ Usage (sanity-check a few queries):
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -24,7 +25,7 @@ from rank_bm25 import BM25Okapi
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
-from cliniq.config import CORPUS_DIR
+from cliniq.config import CACHE_DIR, CORPUS_DIR
 
 CHUNKS_PATH = CORPUS_DIR / "chunks.jsonl"
 
@@ -86,36 +87,147 @@ class Retriever:
         return _rank(self.chunks, scores, k)
 
 
-class DenseRetriever:
-    """Experimental MedCPT dual-encoder retrieval (ncbi/MedCPT-Query-Encoder
-    and ncbi/MedCPT-Article-Encoder). Same ``.search()`` signature as
-    ``Retriever``. Requires ``pip install transformers torch``."""
+# Dense encoders, by preset name. MedCPT (NCBI) is a biomedical dual encoder
+# trained on PubMed search logs, with separate query and article towers;
+# bge-small is a strong general-domain encoder, included to measure what the
+# biomedical training buys on this corpus.
+DENSE_PRESETS: dict[str, dict[str, Any]] = {
+    "medcpt": {
+        "query_model": "ncbi/MedCPT-Query-Encoder",
+        "doc_model": "ncbi/MedCPT-Article-Encoder",
+        "query_max_length": 64,
+        "normalize": False,  # MedCPT is trained for inner-product search
+        "query_prefix": "",
+        "doc_includes_title": True,
+    },
+    # Ablation: passage text only. Sibling passages (the sections of one
+    # abstract, or the curated passages of one source) share a title, which
+    # makes their title+text embeddings similar and blurs ranking between
+    # them. On the 20-query curated set (used as the dev set), text-only
+    # MedCPT scored MRR 0.779 vs 0.619 with titles; it is the dense half of
+    # the hybrid retriever.
+    "medcpt-notitle": {
+        "query_model": "ncbi/MedCPT-Query-Encoder",
+        "doc_model": "ncbi/MedCPT-Article-Encoder",
+        "query_max_length": 64,
+        "normalize": False,
+        "query_prefix": "",
+        "doc_includes_title": False,
+    },
+    "bge-small": {
+        "query_model": "BAAI/bge-small-en-v1.5",
+        "doc_model": "BAAI/bge-small-en-v1.5",
+        "query_max_length": 128,
+        "normalize": True,
+        "query_prefix": "Represent this sentence for searching relevant passages: ",
+        "doc_includes_title": False,
+    },
+}
 
-    def __init__(self, chunks_path: Path = CHUNKS_PATH):
+
+def _corpus_fingerprint(chunks: list[dict], cfg: dict[str, Any]) -> str:
+    """Cache key for document embeddings: the encoder settings plus every
+    chunk's ID and text, so any change to either invalidates the cache."""
+    h = hashlib.sha256(json.dumps(cfg, sort_keys=True).encode())
+    for c in chunks:
+        h.update(c["chunk_id"].encode())
+        h.update(c["text"].encode())
+    return h.hexdigest()[:16]
+
+
+class DenseRetriever:
+    """Dense retrieval with a local transformer encoder (``ml`` extra).
+
+    Document embeddings are computed once per (model, corpus) and cached to
+    .cache/embeddings/, so only the query is encoded at search time. Same
+    ``.chunks`` / ``.search()`` interface as ``Retriever``.
+    """
+
+    def __init__(self, chunks_path: Path = CHUNKS_PATH, preset: str = "medcpt", batch_size: int = 32):
+        import torch
         from transformers import AutoModel, AutoTokenizer
 
+        if preset not in DENSE_PRESETS:
+            raise ValueError(f"Unknown dense preset {preset!r}: {sorted(DENSE_PRESETS)}")
+        self.preset, self.cfg = preset, DENSE_PRESETS[preset]
         self.chunks = load_chunks(chunks_path)
-        self._q_tok = AutoTokenizer.from_pretrained("ncbi/MedCPT-Query-Encoder")
-        self._q_model = AutoModel.from_pretrained("ncbi/MedCPT-Query-Encoder")
-        self._d_tok = AutoTokenizer.from_pretrained("ncbi/MedCPT-Article-Encoder")
-        self._d_model = AutoModel.from_pretrained("ncbi/MedCPT-Article-Encoder")
-        self._doc_embeddings = self._embed_docs([c["text"] for c in self.chunks])
+        self._torch = torch
+        self._q_tok = AutoTokenizer.from_pretrained(self.cfg["query_model"])
+        self._q_model = AutoModel.from_pretrained(self.cfg["query_model"]).eval()
 
-    def _embed_docs(self, texts: list[str]) -> Any:
-        import torch
+        cache = CACHE_DIR / "embeddings" / f"{preset}-{_corpus_fingerprint(self.chunks, self.cfg)}.npy"
+        if cache.exists():
+            self._doc_emb = np.load(cache)
+        else:
+            d_tok = AutoTokenizer.from_pretrained(self.cfg["doc_model"])
+            d_model = AutoModel.from_pretrained(self.cfg["doc_model"]).eval()
+            self._doc_emb = self._encode_docs(d_tok, d_model, batch_size)
+            cache.parent.mkdir(parents=True, exist_ok=True)
+            np.save(cache, self._doc_emb)
 
-        with torch.no_grad():
-            inputs = self._d_tok(texts, truncation=True, padding=True, return_tensors="pt", max_length=512)
-            return self._d_model(**inputs).last_hidden_state[:, 0, :]
+    def _pool(self, model: Any, inputs: Any) -> np.ndarray:
+        with self._torch.no_grad():
+            emb = model(**inputs).last_hidden_state[:, 0, :]
+            if self.cfg["normalize"]:
+                emb = self._torch.nn.functional.normalize(emb, dim=-1)
+        return emb.numpy()
+
+    def _encode_docs(self, tok: Any, model: Any, batch_size: int) -> np.ndarray:
+        out = []
+        for i in range(0, len(self.chunks), batch_size):
+            batch = self.chunks[i : i + batch_size]
+            if self.cfg["doc_includes_title"]:
+                inputs = tok(
+                    [c.get("title", "") for c in batch],
+                    [c["text"] for c in batch],
+                    truncation=True,
+                    padding=True,
+                    max_length=512,
+                    return_tensors="pt",
+                )
+            else:
+                inputs = tok(
+                    [c["text"] for c in batch], truncation=True, padding=True, max_length=512, return_tensors="pt"
+                )
+            out.append(self._pool(model, inputs))
+        return np.vstack(out)
 
     def search(self, query: str, k: int = 5, method: str = "dense") -> list[dict]:
-        import torch
-
-        with torch.no_grad():
-            q_inputs = self._q_tok([query], truncation=True, padding=True, return_tensors="pt", max_length=64)
-            q_emb = self._q_model(**q_inputs).last_hidden_state[:, 0, :]
-        scores = torch.nn.functional.cosine_similarity(q_emb, self._doc_embeddings).numpy()
+        inputs = self._q_tok(
+            [self.cfg["query_prefix"] + query],
+            truncation=True,
+            padding=True,
+            max_length=self.cfg["query_max_length"],
+            return_tensors="pt",
+        )
+        scores = self._doc_emb @ self._pool(self._q_model, inputs)[0]
         return _rank(self.chunks, scores, k)
+
+
+class HybridRetriever:
+    """Reciprocal rank fusion (Cormack et al., 2009) of several retrievers.
+
+    Each component ranks its top ``depth`` chunks; a chunk's fused score is
+    the sum of 1 / (rrf_k + rank) over the components that returned it. RRF
+    needs no score normalisation, which matters when fusing BM25 scores
+    (unbounded) with cosine or inner-product scores.
+    """
+
+    def __init__(self, components: dict[str, Any], rrf_k: int = 60, depth: int = 100):
+        self.components = components
+        self.chunks = next(iter(components.values())).chunks
+        self.rrf_k, self.depth = rrf_k, depth
+
+    def search(self, query: str, k: int = 5, method: str = "hybrid") -> list[dict]:
+        fused: dict[str, float] = {}
+        by_id: dict[str, dict] = {}
+        for name, retriever in self.components.items():
+            m = name if name in ("bm25", "tfidf") else "dense"
+            for hit in retriever.search(query, k=min(self.depth, len(self.chunks)), method=m):
+                fused[hit["chunk_id"]] = fused.get(hit["chunk_id"], 0.0) + 1.0 / (self.rrf_k + hit["rank"])
+                by_id[hit["chunk_id"]] = hit
+        order = sorted(fused, key=lambda cid: (-fused[cid], cid))[:k]
+        return [{**by_id[cid], "score": fused[cid], "rank": r + 1} for r, cid in enumerate(order)]
 
 
 if __name__ == "__main__":

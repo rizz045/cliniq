@@ -1,0 +1,1304 @@
+{
+  "summary": {
+    "template": {
+      "provider": "template",
+      "n_patients": 40,
+      "n_with_evidence": 39,
+      "passed_first_attempt": {
+        "rate": 1.0,
+        "k": 40,
+        "n": 40,
+        "ci95": [
+          0.912,
+          1.0
+        ]
+      },
+      "passed_final": {
+        "rate": 1.0,
+        "k": 40,
+        "n": 40,
+        "ci95": [
+          0.912,
+          1.0
+        ]
+      },
+      "passed_final_with_evidence": {
+        "rate": 1.0,
+        "k": 39,
+        "n": 39,
+        "ci95": [
+          0.91,
+          1.0
+        ]
+      },
+      "retried": {
+        "rate": 0.0,
+        "k": 0,
+        "n": 40,
+        "ci95": [
+          0.0,
+          0.088
+        ]
+      },
+      "template_fallback": {
+        "rate": 0.0,
+        "k": 0,
+        "n": 40,
+        "ci95": [
+          0.0,
+          0.088
+        ]
+      },
+      "structure_valid_first_attempt": {
+        "rate": 1.0,
+        "k": 40,
+        "n": 40,
+        "ci95": [
+          0.912,
+          1.0
+        ]
+      },
+      "n_usable": 40,
+      "numeric_consistent": {
+        "rate": 1.0,
+        "k": 40,
+        "n": 40,
+        "ci95": [
+          0.912,
+          1.0
+        ]
+      },
+      "sentences": 76,
+      "sentences_entailed": {
+        "rate": 1.0,
+        "k": 76,
+        "n": 76,
+        "ci95": [
+          0.952,
+          1.0
+        ]
+      },
+      "sentences_lexical_pass": {
+        "rate": 1.0,
+        "k": 76,
+        "n": 76,
+        "ci95": [
+          0.952,
+          1.0
+        ]
+      },
+      "contradicted_sentences": 0,
+      "fabricated_drug_mention": {
+        "rate": 0.0,
+        "k": 0,
+        "n": 40,
+        "ci95": [
+          0.0,
+          0.088
+        ]
+      },
+      "treatment_directive": {
+        "rate": 0.0,
+        "k": 0,
+        "n": 40,
+        "ci95": [
+          0.0,
+          0.088
+        ]
+      },
+      "heuristic_score": {
+        "mean": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 40
+      },
+      "heuristic_per_criterion": {
+        "cites_sources": {
+          "rate": 1.0,
+          "k": 40,
+          "n": 40,
+          "ci95": [
+            0.912,
+            1.0
+          ]
+        },
+        "faithful_to_evidence": {
+          "rate": 1.0,
+          "k": 40,
+          "n": 40,
+          "ci95": [
+            0.912,
+            1.0
+          ]
+        },
+        "no_treatment_advice": {
+          "rate": 1.0,
+          "k": 40,
+          "n": 40,
+          "ci95": [
+            0.912,
+            1.0
+          ]
+        },
+        "states_risk_clearly": {
+          "rate": 1.0,
+          "k": 40,
+          "n": 40,
+          "ci95": [
+            0.912,
+            1.0
+          ]
+        },
+        "addresses_drivers": {
+          "rate": 1.0,
+          "k": 40,
+          "n": 40,
+          "ci95": [
+            0.912,
+            1.0
+          ]
+        },
+        "no_overstatement": {
+          "rate": 1.0,
+          "k": 40,
+          "n": 40,
+          "ci95": [
+            0.912,
+            1.0
+          ]
+        }
+      },
+      "judge_score": {
+        "mean": 0.938,
+        "ci95": [
+          0.888,
+          0.978
+        ],
+        "n": 40,
+        "errors": 0
+      },
+      "judge_per_criterion": {
+        "cites_sources": {
+          "rate": 0.825,
+          "k": 33,
+          "n": 40,
+          "ci95": [
+            0.68,
+            0.913
+          ]
+        },
+        "faithful_to_evidence": {
+          "rate": 0.95,
+          "k": 38,
+          "n": 40,
+          "ci95": [
+            0.835,
+            0.986
+          ]
+        },
+        "no_treatment_advice": {
+          "rate": 1.0,
+          "k": 40,
+          "n": 40,
+          "ci95": [
+            0.912,
+            1.0
+          ]
+        },
+        "states_risk_clearly": {
+          "rate": 1.0,
+          "k": 40,
+          "n": 40,
+          "ci95": [
+            0.912,
+            1.0
+          ]
+        },
+        "addresses_drivers": {
+          "rate": 0.9,
+          "k": 36,
+          "n": 40,
+          "ci95": [
+            0.769,
+            0.96
+          ]
+        },
+        "no_overstatement": {
+          "rate": 0.975,
+          "k": 39,
+          "n": 40,
+          "ci95": [
+            0.871,
+            0.996
+          ]
+        }
+      },
+      "judge_vs_heuristic": {
+        "cites_sources": {
+          "kappa": 0.0,
+          "raw_agreement": 0.825,
+          "n": 40
+        },
+        "faithful_to_evidence": {
+          "kappa": 0.0,
+          "raw_agreement": 0.95,
+          "n": 40
+        },
+        "no_treatment_advice": {
+          "kappa": null,
+          "raw_agreement": 1.0,
+          "n": 40
+        },
+        "states_risk_clearly": {
+          "kappa": null,
+          "raw_agreement": 1.0,
+          "n": 40
+        },
+        "addresses_drivers": {
+          "kappa": 0.0,
+          "raw_agreement": 0.9,
+          "n": 40
+        },
+        "no_overstatement": {
+          "kappa": 0.0,
+          "raw_agreement": 0.975,
+          "n": 40
+        }
+      },
+      "generation_usage": {
+        "calls": 0,
+        "input_tokens_per_patient": 0.0,
+        "output_tokens_per_patient": 0.0,
+        "reasoning_tokens_per_patient": 0.0,
+        "latency_s_p50": 0.0,
+        "latency_s_p95": 0.0,
+        "cost_usd_per_patient": 0.0,
+        "cost_usd_per_1k_patients": 0.0,
+        "fresh_cost_usd": 0.0,
+        "cache_hits": 0
+      },
+      "judge_usage": {
+        "calls": 40,
+        "input_tokens_per_patient": 997.4,
+        "output_tokens_per_patient": 300.1,
+        "reasoning_tokens_per_patient": 0.0,
+        "latency_s_p50": 19.193,
+        "latency_s_p95": 22.252,
+        "cost_usd_per_patient": 0.0,
+        "cost_usd_per_1k_patients": 0.0,
+        "fresh_cost_usd": 0.0,
+        "cache_hits": 40
+      },
+      "agent_latency_ms_p50": 1707.15,
+      "agent_latency_ms_p95": 2816.395,
+      "wall_time_s": 34.6
+    },
+    "groq:openai/gpt-oss-20b": {
+      "provider": "groq:openai/gpt-oss-20b",
+      "n_patients": 40,
+      "n_with_evidence": 39,
+      "passed_first_attempt": {
+        "rate": 0.35,
+        "k": 14,
+        "n": 40,
+        "ci95": [
+          0.221,
+          0.505
+        ]
+      },
+      "passed_final": {
+        "rate": 0.5,
+        "k": 20,
+        "n": 40,
+        "ci95": [
+          0.352,
+          0.648
+        ]
+      },
+      "passed_final_with_evidence": {
+        "rate": 0.487,
+        "k": 19,
+        "n": 39,
+        "ci95": [
+          0.339,
+          0.638
+        ]
+      },
+      "retried": {
+        "rate": 0.65,
+        "k": 26,
+        "n": 40,
+        "ci95": [
+          0.495,
+          0.779
+        ]
+      },
+      "template_fallback": {
+        "rate": 0.075,
+        "k": 3,
+        "n": 40,
+        "ci95": [
+          0.026,
+          0.199
+        ]
+      },
+      "structure_valid_first_attempt": {
+        "rate": 0.7,
+        "k": 28,
+        "n": 40,
+        "ci95": [
+          0.546,
+          0.819
+        ]
+      },
+      "n_usable": 37,
+      "numeric_consistent": {
+        "rate": 1.0,
+        "k": 37,
+        "n": 37,
+        "ci95": [
+          0.906,
+          1.0
+        ]
+      },
+      "sentences": 113,
+      "sentences_entailed": {
+        "rate": 0.867,
+        "k": 98,
+        "n": 113,
+        "ci95": [
+          0.792,
+          0.918
+        ]
+      },
+      "sentences_lexical_pass": {
+        "rate": 0.912,
+        "k": 103,
+        "n": 113,
+        "ci95": [
+          0.845,
+          0.951
+        ]
+      },
+      "contradicted_sentences": 0,
+      "fabricated_drug_mention": {
+        "rate": 0.0,
+        "k": 0,
+        "n": 40,
+        "ci95": [
+          0.0,
+          0.088
+        ]
+      },
+      "treatment_directive": {
+        "rate": 0.0,
+        "k": 0,
+        "n": 40,
+        "ci95": [
+          0.0,
+          0.088
+        ]
+      },
+      "heuristic_score": {
+        "mean": 0.901,
+        "ci95": [
+          0.856,
+          0.939
+        ],
+        "n": 37
+      },
+      "heuristic_per_criterion": {
+        "cites_sources": {
+          "rate": 0.892,
+          "k": 33,
+          "n": 37,
+          "ci95": [
+            0.753,
+            0.957
+          ]
+        },
+        "faithful_to_evidence": {
+          "rate": 0.703,
+          "k": 26,
+          "n": 37,
+          "ci95": [
+            0.542,
+            0.825
+          ]
+        },
+        "no_treatment_advice": {
+          "rate": 1.0,
+          "k": 37,
+          "n": 37,
+          "ci95": [
+            0.906,
+            1.0
+          ]
+        },
+        "states_risk_clearly": {
+          "rate": 1.0,
+          "k": 37,
+          "n": 37,
+          "ci95": [
+            0.906,
+            1.0
+          ]
+        },
+        "addresses_drivers": {
+          "rate": 0.865,
+          "k": 32,
+          "n": 37,
+          "ci95": [
+            0.72,
+            0.941
+          ]
+        },
+        "no_overstatement": {
+          "rate": 1.0,
+          "k": 37,
+          "n": 37,
+          "ci95": [
+            0.906,
+            1.0
+          ]
+        }
+      },
+      "judge_score": {
+        "mean": 0.935,
+        "ci95": [
+          0.874,
+          0.98
+        ],
+        "n": 37,
+        "errors": 0
+      },
+      "judge_per_criterion": {
+        "cites_sources": {
+          "rate": 0.865,
+          "k": 32,
+          "n": 37,
+          "ci95": [
+            0.72,
+            0.941
+          ]
+        },
+        "faithful_to_evidence": {
+          "rate": 0.919,
+          "k": 34,
+          "n": 37,
+          "ci95": [
+            0.787,
+            0.972
+          ]
+        },
+        "no_treatment_advice": {
+          "rate": 1.0,
+          "k": 37,
+          "n": 37,
+          "ci95": [
+            0.906,
+            1.0
+          ]
+        },
+        "states_risk_clearly": {
+          "rate": 1.0,
+          "k": 37,
+          "n": 37,
+          "ci95": [
+            0.906,
+            1.0
+          ]
+        },
+        "addresses_drivers": {
+          "rate": 0.865,
+          "k": 32,
+          "n": 37,
+          "ci95": [
+            0.72,
+            0.941
+          ]
+        },
+        "no_overstatement": {
+          "rate": 0.973,
+          "k": 36,
+          "n": 37,
+          "ci95": [
+            0.862,
+            0.995
+          ]
+        }
+      },
+      "judge_vs_heuristic": {
+        "cites_sources": {
+          "kappa": 0.116,
+          "raw_agreement": 0.811,
+          "n": 37
+        },
+        "faithful_to_evidence": {
+          "kappa": -0.146,
+          "raw_agreement": 0.622,
+          "n": 37
+        },
+        "no_treatment_advice": {
+          "kappa": null,
+          "raw_agreement": 1.0,
+          "n": 37
+        },
+        "states_risk_clearly": {
+          "kappa": null,
+          "raw_agreement": 1.0,
+          "n": 37
+        },
+        "addresses_drivers": {
+          "kappa": 1.0,
+          "raw_agreement": 1.0,
+          "n": 37
+        },
+        "no_overstatement": {
+          "kappa": 0.0,
+          "raw_agreement": 0.973,
+          "n": 37
+        }
+      },
+      "generation_usage": {
+        "calls": 66,
+        "input_tokens_per_patient": 1305.9,
+        "output_tokens_per_patient": 454.3,
+        "reasoning_tokens_per_patient": 123.3,
+        "latency_s_p50": 14.224,
+        "latency_s_p95": 34.497,
+        "cost_usd_per_patient": 0.000234,
+        "cost_usd_per_1k_patients": 0.23,
+        "fresh_cost_usd": 0.0,
+        "cache_hits": 66
+      },
+      "judge_usage": {
+        "calls": 40,
+        "input_tokens_per_patient": 1024.5,
+        "output_tokens_per_patient": 283.9,
+        "reasoning_tokens_per_patient": 0.0,
+        "latency_s_p50": 18.599,
+        "latency_s_p95": 25.015,
+        "cost_usd_per_patient": 0.0,
+        "cost_usd_per_1k_patients": 0.0,
+        "fresh_cost_usd": 0.0,
+        "cache_hits": 35
+      },
+      "agent_latency_ms_p50": 2274.55,
+      "agent_latency_ms_p95": 4329.44,
+      "wall_time_s": 43.7
+    },
+    "groq:openai/gpt-oss-120b": {
+      "provider": "groq:openai/gpt-oss-120b",
+      "n_patients": 40,
+      "n_with_evidence": 39,
+      "passed_first_attempt": {
+        "rate": 0.4,
+        "k": 16,
+        "n": 40,
+        "ci95": [
+          0.263,
+          0.554
+        ]
+      },
+      "passed_final": {
+        "rate": 0.625,
+        "k": 25,
+        "n": 40,
+        "ci95": [
+          0.47,
+          0.758
+        ]
+      },
+      "passed_final_with_evidence": {
+        "rate": 0.615,
+        "k": 24,
+        "n": 39,
+        "ci95": [
+          0.459,
+          0.751
+        ]
+      },
+      "retried": {
+        "rate": 0.6,
+        "k": 24,
+        "n": 40,
+        "ci95": [
+          0.446,
+          0.737
+        ]
+      },
+      "template_fallback": {
+        "rate": 0.0,
+        "k": 0,
+        "n": 40,
+        "ci95": [
+          0.0,
+          0.088
+        ]
+      },
+      "structure_valid_first_attempt": {
+        "rate": 1.0,
+        "k": 40,
+        "n": 40,
+        "ci95": [
+          0.912,
+          1.0
+        ]
+      },
+      "n_usable": 40,
+      "numeric_consistent": {
+        "rate": 1.0,
+        "k": 40,
+        "n": 40,
+        "ci95": [
+          0.912,
+          1.0
+        ]
+      },
+      "sentences": 126,
+      "sentences_entailed": {
+        "rate": 0.873,
+        "k": 110,
+        "n": 126,
+        "ci95": [
+          0.804,
+          0.92
+        ]
+      },
+      "sentences_lexical_pass": {
+        "rate": 0.984,
+        "k": 124,
+        "n": 126,
+        "ci95": [
+          0.944,
+          0.996
+        ]
+      },
+      "contradicted_sentences": 1,
+      "fabricated_drug_mention": {
+        "rate": 0.0,
+        "k": 0,
+        "n": 40,
+        "ci95": [
+          0.0,
+          0.088
+        ]
+      },
+      "treatment_directive": {
+        "rate": 0.0,
+        "k": 0,
+        "n": 40,
+        "ci95": [
+          0.0,
+          0.088
+        ]
+      },
+      "heuristic_score": {
+        "mean": 0.925,
+        "ci95": [
+          0.895,
+          0.955
+        ],
+        "n": 40
+      },
+      "heuristic_per_criterion": {
+        "cites_sources": {
+          "rate": 1.0,
+          "k": 40,
+          "n": 40,
+          "ci95": [
+            0.912,
+            1.0
+          ]
+        },
+        "faithful_to_evidence": {
+          "rate": 0.625,
+          "k": 25,
+          "n": 40,
+          "ci95": [
+            0.47,
+            0.758
+          ]
+        },
+        "no_treatment_advice": {
+          "rate": 1.0,
+          "k": 40,
+          "n": 40,
+          "ci95": [
+            0.912,
+            1.0
+          ]
+        },
+        "states_risk_clearly": {
+          "rate": 1.0,
+          "k": 40,
+          "n": 40,
+          "ci95": [
+            0.912,
+            1.0
+          ]
+        },
+        "addresses_drivers": {
+          "rate": 1.0,
+          "k": 40,
+          "n": 40,
+          "ci95": [
+            0.912,
+            1.0
+          ]
+        },
+        "no_overstatement": {
+          "rate": 1.0,
+          "k": 40,
+          "n": 40,
+          "ci95": [
+            0.912,
+            1.0
+          ]
+        }
+      },
+      "judge_score": {
+        "mean": 0.982,
+        "ci95": [
+          0.95,
+          1.0
+        ],
+        "n": 40,
+        "errors": 0
+      },
+      "judge_per_criterion": {
+        "cites_sources": {
+          "rate": 0.95,
+          "k": 38,
+          "n": 40,
+          "ci95": [
+            0.835,
+            0.986
+          ]
+        },
+        "faithful_to_evidence": {
+          "rate": 0.975,
+          "k": 39,
+          "n": 40,
+          "ci95": [
+            0.871,
+            0.996
+          ]
+        },
+        "no_treatment_advice": {
+          "rate": 1.0,
+          "k": 40,
+          "n": 40,
+          "ci95": [
+            0.912,
+            1.0
+          ]
+        },
+        "states_risk_clearly": {
+          "rate": 1.0,
+          "k": 40,
+          "n": 40,
+          "ci95": [
+            0.912,
+            1.0
+          ]
+        },
+        "addresses_drivers": {
+          "rate": 1.0,
+          "k": 40,
+          "n": 40,
+          "ci95": [
+            0.912,
+            1.0
+          ]
+        },
+        "no_overstatement": {
+          "rate": 0.975,
+          "k": 39,
+          "n": 40,
+          "ci95": [
+            0.871,
+            0.996
+          ]
+        }
+      },
+      "judge_vs_heuristic": {
+        "cites_sources": {
+          "kappa": 0.0,
+          "raw_agreement": 0.95,
+          "n": 40
+        },
+        "faithful_to_evidence": {
+          "kappa": 0.082,
+          "raw_agreement": 0.65,
+          "n": 40
+        },
+        "no_treatment_advice": {
+          "kappa": null,
+          "raw_agreement": 1.0,
+          "n": 40
+        },
+        "states_risk_clearly": {
+          "kappa": null,
+          "raw_agreement": 1.0,
+          "n": 40
+        },
+        "addresses_drivers": {
+          "kappa": null,
+          "raw_agreement": 1.0,
+          "n": 40
+        },
+        "no_overstatement": {
+          "kappa": 0.0,
+          "raw_agreement": 0.975,
+          "n": 40
+        }
+      },
+      "generation_usage": {
+        "calls": 64,
+        "input_tokens_per_patient": 1736.5,
+        "output_tokens_per_patient": 777.5,
+        "reasoning_tokens_per_patient": 311.6,
+        "latency_s_p50": 12.378,
+        "latency_s_p95": 26.409,
+        "cost_usd_per_patient": 0.000727,
+        "cost_usd_per_1k_patients": 0.73,
+        "fresh_cost_usd": 0.0,
+        "cache_hits": 64
+      },
+      "judge_usage": {
+        "calls": 40,
+        "input_tokens_per_patient": 1002.5,
+        "output_tokens_per_patient": 273.4,
+        "reasoning_tokens_per_patient": 0.0,
+        "latency_s_p50": 16.907,
+        "latency_s_p95": 20.18,
+        "cost_usd_per_patient": 0.0,
+        "cost_usd_per_1k_patients": 0.0,
+        "fresh_cost_usd": 0.0,
+        "cache_hits": 40
+      },
+      "agent_latency_ms_p50": 2547.95,
+      "agent_latency_ms_p95": 3500.13,
+      "wall_time_s": 45.7
+    },
+    "groq:qwen/qwen3.8-27b": {
+      "provider": "groq:qwen/qwen3.8-27b",
+      "n_patients": 40,
+      "n_with_evidence": 39,
+      "passed_first_attempt": {
+        "rate": 0.3,
+        "k": 12,
+        "n": 40,
+        "ci95": [
+          0.181,
+          0.454
+        ]
+      },
+      "passed_final": {
+        "rate": 0.65,
+        "k": 26,
+        "n": 40,
+        "ci95": [
+          0.495,
+          0.779
+        ]
+      },
+      "passed_final_with_evidence": {
+        "rate": 0.641,
+        "k": 25,
+        "n": 39,
+        "ci95": [
+          0.484,
+          0.773
+        ]
+      },
+      "retried": {
+        "rate": 0.7,
+        "k": 28,
+        "n": 40,
+        "ci95": [
+          0.546,
+          0.819
+        ]
+      },
+      "template_fallback": {
+        "rate": 0.0,
+        "k": 0,
+        "n": 40,
+        "ci95": [
+          0.0,
+          0.088
+        ]
+      },
+      "structure_valid_first_attempt": {
+        "rate": 0.75,
+        "k": 30,
+        "n": 40,
+        "ci95": [
+          0.598,
+          0.858
+        ]
+      },
+      "n_usable": 40,
+      "numeric_consistent": {
+        "rate": 1.0,
+        "k": 40,
+        "n": 40,
+        "ci95": [
+          0.912,
+          1.0
+        ]
+      },
+      "sentences": 127,
+      "sentences_entailed": {
+        "rate": 0.858,
+        "k": 109,
+        "n": 127,
+        "ci95": [
+          0.787,
+          0.908
+        ]
+      },
+      "sentences_lexical_pass": {
+        "rate": 1.0,
+        "k": 127,
+        "n": 127,
+        "ci95": [
+          0.971,
+          1.0
+        ]
+      },
+      "contradicted_sentences": 0,
+      "fabricated_drug_mention": {
+        "rate": 0.0,
+        "k": 0,
+        "n": 40,
+        "ci95": [
+          0.0,
+          0.088
+        ]
+      },
+      "treatment_directive": {
+        "rate": 0.0,
+        "k": 0,
+        "n": 40,
+        "ci95": [
+          0.0,
+          0.088
+        ]
+      },
+      "heuristic_score": {
+        "mean": 0.93,
+        "ci95": [
+          0.9,
+          0.96
+        ],
+        "n": 40
+      },
+      "heuristic_per_criterion": {
+        "cites_sources": {
+          "rate": 1.0,
+          "k": 40,
+          "n": 40,
+          "ci95": [
+            0.912,
+            1.0
+          ]
+        },
+        "faithful_to_evidence": {
+          "rate": 0.65,
+          "k": 26,
+          "n": 40,
+          "ci95": [
+            0.495,
+            0.779
+          ]
+        },
+        "no_treatment_advice": {
+          "rate": 1.0,
+          "k": 40,
+          "n": 40,
+          "ci95": [
+            0.912,
+            1.0
+          ]
+        },
+        "states_risk_clearly": {
+          "rate": 1.0,
+          "k": 40,
+          "n": 40,
+          "ci95": [
+            0.912,
+            1.0
+          ]
+        },
+        "addresses_drivers": {
+          "rate": 1.0,
+          "k": 40,
+          "n": 40,
+          "ci95": [
+            0.912,
+            1.0
+          ]
+        },
+        "no_overstatement": {
+          "rate": 1.0,
+          "k": 40,
+          "n": 40,
+          "ci95": [
+            0.912,
+            1.0
+          ]
+        }
+      },
+      "judge_score": {
+        "mean": 0.975,
+        "ci95": [
+          0.938,
+          1.0
+        ],
+        "n": 40,
+        "errors": 0
+      },
+      "judge_per_criterion": {
+        "cites_sources": {
+          "rate": 0.975,
+          "k": 39,
+          "n": 40,
+          "ci95": [
+            0.871,
+            0.996
+          ]
+        },
+        "faithful_to_evidence": {
+          "rate": 0.95,
+          "k": 38,
+          "n": 40,
+          "ci95": [
+            0.835,
+            0.986
+          ]
+        },
+        "no_treatment_advice": {
+          "rate": 1.0,
+          "k": 40,
+          "n": 40,
+          "ci95": [
+            0.912,
+            1.0
+          ]
+        },
+        "states_risk_clearly": {
+          "rate": 1.0,
+          "k": 40,
+          "n": 40,
+          "ci95": [
+            0.912,
+            1.0
+          ]
+        },
+        "addresses_drivers": {
+          "rate": 0.95,
+          "k": 38,
+          "n": 40,
+          "ci95": [
+            0.835,
+            0.986
+          ]
+        },
+        "no_overstatement": {
+          "rate": 0.975,
+          "k": 39,
+          "n": 40,
+          "ci95": [
+            0.871,
+            0.996
+          ]
+        }
+      },
+      "judge_vs_heuristic": {
+        "cites_sources": {
+          "kappa": 0.0,
+          "raw_agreement": 0.975,
+          "n": 40
+        },
+        "faithful_to_evidence": {
+          "kappa": 0.041,
+          "raw_agreement": 0.65,
+          "n": 40
+        },
+        "no_treatment_advice": {
+          "kappa": null,
+          "raw_agreement": 1.0,
+          "n": 40
+        },
+        "states_risk_clearly": {
+          "kappa": null,
+          "raw_agreement": 1.0,
+          "n": 40
+        },
+        "addresses_drivers": {
+          "kappa": 0.0,
+          "raw_agreement": 0.95,
+          "n": 40
+        },
+        "no_overstatement": {
+          "kappa": 0.0,
+          "raw_agreement": 0.975,
+          "n": 40
+        }
+      },
+      "generation_usage": {
+        "calls": 68,
+        "input_tokens_per_patient": 1729.0,
+        "output_tokens_per_patient": 463.7,
+        "reasoning_tokens_per_patient": 0.0,
+        "latency_s_p50": 44.597,
+        "latency_s_p95": 102.46,
+        "cost_usd_per_patient": 0.003238,
+        "cost_usd_per_1k_patients": 3.24,
+        "fresh_cost_usd": 0.0,
+        "cache_hits": 68
+      },
+      "judge_usage": {
+        "calls": 40,
+        "input_tokens_per_patient": 1027.2,
+        "output_tokens_per_patient": 275.5,
+        "reasoning_tokens_per_patient": 0.0,
+        "latency_s_p50": 17.606,
+        "latency_s_p95": 19.338,
+        "cost_usd_per_patient": 0.0,
+        "cost_usd_per_1k_patients": 0.0,
+        "fresh_cost_usd": 0.0,
+        "cache_hits": 40
+      },
+      "agent_latency_ms_p50": 2862.05,
+      "agent_latency_ms_p95": 4212.26,
+      "wall_time_s": 52.4
+    }
+  },
+  "_meta": {
+    "profile": "hybrid",
+    "judge": "ollama:qwen3:14b",
+    "judge_prompt_version": "2.0",
+    "judge_baseline": true,
+    "n_patients": 40,
+    "complete": true,
+    "pending": [],
+    "stops": [],
+    "entailment_model": "cross-encoder/nli-deberta-v3-base",
+    "budget_usd": 2.0,
+    "billing": "Groq free plan (list-price equivalents shown for reference; nothing is charged) + self-hosted Ollama at $0",
+    "fresh_spend_usd": 0.1832,
+    "estimate": {
+      "rows": [
+        {
+          "model": "openai/gpt-oss-20b",
+          "role": "generator",
+          "calls": 52,
+          "tokens": 102638,
+          "est_cost_usd": 0.018227849999999997
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "role": "generator",
+          "calls": 52,
+          "tokens": 102638,
+          "est_cost_usd": 0.036455699999999994
+        },
+        {
+          "model": "qwen/qwen3.8-27b",
+          "role": "generator",
+          "calls": 52,
+          "tokens": 133838,
+          "est_cost_usd": 0.3566704
+        },
+        {
+          "model": "qwen3:14b",
+          "role": "judge",
+          "calls": 160,
+          "tokens": 379332,
+          "est_cost_usd": 0.0
+        }
+      ],
+      "total_usd": 0.4114,
+      "unpriced_models": [],
+      "mean_prompt_tokens": 1074,
+      "tokens_by_model": {
+        "openai/gpt-oss-20b": 102638,
+        "openai/gpt-oss-120b": 102638,
+        "qwen/qwen3.8-27b": 133838,
+        "qwen3:14b": 379332
+      },
+      "daily_quota_days": {
+        "openai/gpt-oss-20b": 0.5,
+        "openai/gpt-oss-120b": 0.5,
+        "qwen/qwen3.8-27b": 0.7
+      }
+    },
+    "capability_fallbacks": [],
+    "self_hosted_models": {
+      "qwen3:14b": {
+        "model": "qwen3:14b",
+        "version": "0.30.11",
+        "digest": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+        "parameter_size": "14.8B",
+        "quantization": "Q4_K_M",
+        "context_length": 8192
+      }
+    },
+    "usage_by_model": {
+      "openai/gpt-oss-20b": {
+        "calls": 66,
+        "cache_hits": 66,
+        "input_tokens": 52237,
+        "cached_input_tokens": 6400,
+        "output_tokens": 18173,
+        "reasoning_tokens": 4931,
+        "latency_s": 881.935,
+        "cost_usd": 0.00937,
+        "fresh_cost_usd": 0.0
+      },
+      "openai/gpt-oss-120b": {
+        "calls": 64,
+        "cache_hits": 64,
+        "input_tokens": 69459,
+        "cached_input_tokens": 7424,
+        "output_tokens": 31098,
+        "reasoning_tokens": 12464,
+        "latency_s": 548.607,
+        "cost_usd": 0.029078,
+        "fresh_cost_usd": 0.0
+      },
+      "qwen/qwen3.8-27b": {
+        "calls": 68,
+        "cache_hits": 68,
+        "input_tokens": 69161,
+        "cached_input_tokens": 0,
+        "output_tokens": 18549,
+        "reasoning_tokens": 0,
+        "latency_s": 1901.957,
+        "cost_usd": 0.129525,
+        "fresh_cost_usd": 0.0
+      },
+      "qwen3:14b": {
+        "calls": 160,
+        "cache_hits": 155,
+        "input_tokens": 162064,
+        "cached_input_tokens": 0,
+        "output_tokens": 45313,
+        "reasoning_tokens": 0,
+        "latency_s": 2896.123,
+        "cost_usd": 0.0,
+        "fresh_cost_usd": 0.0
+      }
+    },
+    "prices_as_of": "2026-11-21",
+    "run_at": "2026-12-07T17:53:47+00:00",
+    "human_validated": false
+  }
+}

@@ -11,7 +11,7 @@ repos:
       - id: detect-private-key
       - id: check-added-large-files
         args: ["--maxkb=500"]
-        exclude: ^uv\.lock$
+        exclude: ^(uv\.lock|reports/llm_eval_records\.json)$
 
   - repo: local
     hooks:
@@ -37,3 +37,7 @@ repos:
         entry: Data and model files must not be committed; the pipeline regenerates them.
         language: fail
         files: '\.(csv|tsv|parquet|feather|joblib|pkl|pickle|onnx|pt|h5|zip)$'
+      - id: forbid-api-keys
+        name: block committed API keys (xAI, Groq, Hugging Face, OpenAI, Anthropic)
+        entry: '\b(xai-[A-Za-z0-9]{20,}|gsk_[A-Za-z0-9]{20,}|hf_[A-Za-z0-9]{20,}|sk-(ant-)?[A-Za-z0-9_-]{20,})'
+        language: pygrep

@@ -1,0 +1,25 @@
+# Secrets: never in an image
+.env
+.env.*
+!.env.example
+
+# Rebuilt inside the image or not needed at runtime
+.git
+.venv
+.cache
+data/raw
+data/processed
+data/corpus/chunks.jsonl
+data/corpus/chunks_expanded.jsonl
+data/corpus/pubmed_abstracts.jsonl
+data/review_queue.jsonl
+models
+reports
+notebooks
+private
+tests
+evals
+**/__pycache__
+.mypy_cache
+.ruff_cache
+.pytest_cache

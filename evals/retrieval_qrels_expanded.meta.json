@@ -1,0 +1,40 @@
+{
+  "judge": "ollama:qwen3:14b",
+  "prompt_version": "v1",
+  "pool_methods": [
+    "bm25",
+    "dense_bge_small",
+    "dense_medcpt_text",
+    "dense_medcpt_title",
+    "hybrid_bm25_medcpt",
+    "tfidf"
+  ],
+  "pool_depth": 10,
+  "n_queries": 60,
+  "n_pairs": 1984,
+  "n_unjudged": 0,
+  "grade_counts": {
+    "0": 764,
+    "1": 867,
+    "2": 353
+  },
+  "agreement_with_original_labels": {
+    "original_labels_judged_relevant": 1.0,
+    "judge_relevant_curated_not_in_original": 41,
+    "note": "recall of the original 20-query labels among judged curated passages; extra positives are passages the original single-label set did not mark"
+  },
+  "human_validated": false,
+  "labeled_at": "2026-11-21T10:46:12+00:00",
+  "fresh_spend_usd": 0.0,
+  "fallbacks": [],
+  "self_hosted_models": {
+    "qwen3:14b": {
+      "model": "qwen3:14b",
+      "version": "0.30.11",
+      "digest": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+      "parameter_size": "14.8B",
+      "quantization": "Q4_K_M",
+      "context_length": 8192
+    }
+  }
+}

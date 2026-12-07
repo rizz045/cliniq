@@ -2,7 +2,13 @@ from __future__ import annotations
 
 import pytest
 
-from cliniq.agent.clinical_agent import _default_query, _mentions, _relevance_keywords, _safe_patient_id
+from cliniq.agent.clinical_agent import (
+    _default_query,
+    _mentions,
+    _relevance_keywords,
+    _safe_patient_id,
+    describe_driver,
+)
 
 
 @pytest.mark.parametrize(
@@ -51,3 +57,22 @@ def test_default_query_uses_template_or_fallback():
 )
 def test_mentions_matches_at_word_start_only(text, keywords, expected):
     assert _mentions(text, keywords) is expected
+
+
+@pytest.mark.parametrize(
+    ("feature", "value", "expected"),
+    [
+        ("number_inpatient", 2.0, "The patient had 2 inpatient admissions in the year before this admission."),
+        ("time_in_hospital", 10, "The hospital stay lasted 10 days."),
+        ("age_midpoint", 75.0, "The patient is about 75 years old."),
+        ("insulin", "Up", "Insulin was increased during the stay."),
+        ("insulin", "No", "Insulin was not prescribed."),
+        ("A1Cresult", ">8", "HbA1c was measured at >8%."),
+        ("diag_1_group", "Circulatory", "The primary diagnosis is in the Circulatory group."),
+        ("discharge_disposition_id_label", "Left AMA", "Discharge disposition: Left AMA."),
+        ("A1Cresult", float("nan"), "The patient's A1Cresult was not recorded."),
+        ("num_lab_procedures", 41, "41 lab tests were performed during the stay."),
+    ],
+)
+def test_describe_driver(feature, value, expected):
+    assert describe_driver(feature, value) == expected

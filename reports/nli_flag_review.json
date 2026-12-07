@@ -1,0 +1,743 @@
+{
+ "about": "Every sentence the NLI layer flagged in reports/llm_eval_records.json (hybrid profile run), with a label from reading it against its cited passage(s). Labels by an AI assistant (Claude), not a clinician; not human-validated. Spot-check before relying on them.",
+ "labels": {
+  "supported_paraphrase": "faithful to the cited passage; an NLI false flag",
+  "wrong_driver_citation": "cites a passage retrieved for a different driver; correctly flagged by the citation check",
+  "extrapolation": "mostly supported, but adds a claim the passage does not make",
+  "unsupported": "states something the cited passages do not support",
+  "citation_misuse": "content is a patient fact; the citation does not support it"
+ },
+ "sentences": [
+  {
+   "model": "groq:openai/gpt-oss-20b",
+   "patient_id": "enc_187796436",
+   "driver": "number_diagnoses",
+   "text": "Patients with a higher comorbidity burden, reflected in a greater number of diagnoses, are associated with increased readmission risk.",
+   "citations": [
+    "drc_meta_2020_e001227_3"
+   ],
+   "valid_citations": [
+    "drc_meta_2020_e001227_3"
+   ],
+   "entailment": 0.0,
+   "label": "extrapolation",
+   "note": "adds that comorbidity burden is 'reflected in a greater number of diagnoses', which the passage does not say"
+  },
+  {
+   "model": "groq:openai/gpt-oss-20b",
+   "patient_id": "enc_88247592",
+   "driver": "diag_1_group",
+   "text": "Heart failure is among conditions covered by the HRRP for readmission surveillance.",
+   "citations": [
+    "cms_hrrp_3"
+   ],
+   "valid_citations": [
+    "cms_hrrp_3"
+   ],
+   "entailment": 0.0,
+   "label": "supported_paraphrase",
+   "note": "faithful to the cited passage; the NLI model misses the paraphrase"
+  },
+  {
+   "model": "groq:openai/gpt-oss-20b",
+   "patient_id": "enc_26748582",
+   "driver": "insulin",
+   "text": "Insulin therapy was associated with higher odds of readmission (OR 1.45, 95% CI 1.24-1.71) across the pooled studies.",
+   "citations": [
+    "drc_meta_202_e00122_1"
+   ],
+   "valid_citations": [],
+   "entailment": 0.0,
+   "label": "wrong_driver_citation",
+   "note": "true statement, but it cites a passage retrieved for a different risk factor (correctly flagged)"
+  },
+  {
+   "model": "groq:openai/gpt-oss-20b",
+   "patient_id": "enc_26748582",
+   "driver": "time_in_hospital",
+   "text": "Longer length of stay was associated with higher readmission odds (OR 1.14 per log-unit increase).",
+   "citations": [
+    "karunakaran_201_4"
+   ],
+   "valid_citations": [],
+   "entailment": 0.0,
+   "label": "wrong_driver_citation",
+   "note": "true statement, but it cites a passage retrieved for a different risk factor (correctly flagged)"
+  },
+  {
+   "model": "groq:openai/gpt-oss-20b",
+   "patient_id": "enc_3894402",
+   "driver": "diabetesMed",
+   "text": "Across the full cohort, intensifying diabetes medication during hospitalization was not associated with early readmission (OR 0.94, 95% CI 0.64-1.37).",
+   "citations": [
+    "wei_201_1"
+   ],
+   "valid_citations": [],
+   "entailment": 0.0,
+   "label": "wrong_driver_citation",
+   "note": "true statement, but it cites a passage retrieved for a different risk factor (correctly flagged)"
+  },
+  {
+   "model": "groq:openai/gpt-oss-20b",
+   "patient_id": "enc_191440434",
+   "driver": "diag_1_group",
+   "text": "Heart failure is one of the acute conditions currently covered by the Medicare Hospital Readmissions Reduction Program.",
+   "citations": [
+    "cms_hrrp_3"
+   ],
+   "valid_citations": [
+    "cms_hrrp_3"
+   ],
+   "entailment": 0.001,
+   "label": "supported_paraphrase",
+   "note": "faithful to the cited passage; the NLI model misses the paraphrase"
+  },
+  {
+   "model": "groq:openai/gpt-oss-20b",
+   "patient_id": "enc_174338478",
+   "driver": "diag_1_group",
+   "text": "Heart failure is among the conditions covered by the Hospital Readmission Reduction Program, which includes acute myocardial infarction, COPD, heart failure, pneumonia, coronary artery bypass graft (CABG) surgery, and elective primary total hip and/or total knee arthroplasty.",
+   "citations": [
+    "cms_hrrp_3"
+   ],
+   "valid_citations": [
+    "cms_hrrp_3"
+   ],
+   "entailment": 0.209,
+   "label": "supported_paraphrase",
+   "note": "faithful to the cited passage; the NLI model misses the paraphrase"
+  },
+  {
+   "model": "groq:openai/gpt-oss-20b",
+   "patient_id": "enc_174338478",
+   "driver": "number_diagnoses",
+   "text": "The model considers comorbidity burden-a strong predictor of readmission-as reflected in the number of diagnoses recorded for this stay (9).",
+   "citations": [
+    "drc_meta_2020_e001227_0"
+   ],
+   "valid_citations": [],
+   "entailment": 0.0,
+   "label": "wrong_driver_citation",
+   "note": "true statement, but it cites a passage retrieved for a different risk factor (correctly flagged)"
+  },
+  {
+   "model": "groq:openai/gpt-oss-20b",
+   "patient_id": "enc_71310192",
+   "driver": "diag_1_group",
+   "text": "Heart failure is among the conditions currently covered by the Hospital Readmissions Reduction Program, indicating its relevance to readmission risk for patients with circulatory diagnoses.",
+   "citations": [
+    "cms_hrrp_3"
+   ],
+   "valid_citations": [
+    "cms_hrrp_3"
+   ],
+   "entailment": 0.008,
+   "label": "extrapolation",
+   "note": "adds 'indicating its relevance to ... circulatory diagnoses', an inference beyond the passage"
+  },
+  {
+   "model": "groq:openai/gpt-oss-20b",
+   "patient_id": "enc_168449640",
+   "driver": "number_diagnoses",
+   "text": "The patient\u2019s 9 recorded diagnoses indicate a comorbidity burden, which is a stronger predictor of readmission than age, gender, or race.",
+   "citations": [
+    "drc_meta_2020_e001227_3"
+   ],
+   "valid_citations": [
+    "drc_meta_2020_e001227_3"
+   ],
+   "entailment": 0.024,
+   "label": "supported_paraphrase",
+   "note": "faithful to the cited passage; the NLI model misses the paraphrase"
+  },
+  {
+   "model": "groq:openai/gpt-oss-20b",
+   "patient_id": "enc_168449640",
+   "driver": "age_midpoint",
+   "text": "Age is a contributing factor for readmission risk, although it is generally a weaker predictor than comorbidity burden.",
+   "citations": [
+    "drc_meta_2020_e001227_3"
+   ],
+   "valid_citations": [
+    "drc_meta_2020_e001227_3"
+   ],
+   "entailment": 0.005,
+   "label": "supported_paraphrase",
+   "note": "faithful to the cited passage; the NLI model misses the paraphrase"
+  },
+  {
+   "model": "groq:openai/gpt-oss-20b",
+   "patient_id": "enc_136283952",
+   "driver": "insulin",
+   "text": "Insulin therapy was associated with higher odds of readmission (OR 1.45, 95% CI 1.24-1.71) across the pooled studies.",
+   "citations": [
+    "drc_meta_202_e00122_1"
+   ],
+   "valid_citations": [],
+   "entailment": 0.0,
+   "label": "wrong_driver_citation",
+   "note": "true statement, but it cites a passage retrieved for a different risk factor (correctly flagged)"
+  },
+  {
+   "model": "groq:openai/gpt-oss-20b",
+   "patient_id": "enc_136283952",
+   "driver": "number_diagnoses",
+   "text": "Age, gender, and race were identified as contributing factors, but were consistently weaker predictors than comorbidity burden, insulin therapy, and insurance status.",
+   "citations": [
+    "drc_meta_202_e00122_3"
+   ],
+   "valid_citations": [],
+   "entailment": 0.0,
+   "label": "wrong_driver_citation",
+   "note": "true statement, but it cites a passage retrieved for a different risk factor (correctly flagged)"
+  },
+  {
+   "model": "groq:openai/gpt-oss-20b",
+   "patient_id": "enc_136792764",
+   "driver": "number_diagnoses",
+   "text": "The patient has 9 recorded diagnoses, suggesting a substantial comorbidity burden that could contribute to the elevated readmission risk.",
+   "citations": [
+    "drc_meta_2020_e001227_3"
+   ],
+   "valid_citations": [
+    "drc_meta_2020_e001227_3"
+   ],
+   "entailment": 0.0,
+   "label": "supported_paraphrase",
+   "note": "faithful to the cited passage; the NLI model misses the paraphrase"
+  },
+  {
+   "model": "groq:openai/gpt-oss-20b",
+   "patient_id": "enc_71417100",
+   "driver": "diag_1_group",
+   "text": "Renal disease is also a strong predictor of 30-day unplanned readmission in adults with diabetes mellitus, with an odds ratio of 1.69 (95% CI 1.34-2.12).",
+   "citations": [
+    "drc_meta_2020_e001227_0"
+   ],
+   "valid_citations": [
+    "drc_meta_2020_e001227_0"
+   ],
+   "entailment": 0.011,
+   "label": "supported_paraphrase",
+   "note": "faithful to the cited passage; the NLI model misses the paraphrase"
+  },
+  {
+   "model": "groq:openai/gpt-oss-120b",
+   "patient_id": "enc_187796436",
+   "driver": "number_diagnoses",
+   "text": "The patient had nine diagnoses recorded for this stay; comorbidity burden was identified as a strong predictor of readmission.",
+   "citations": [
+    "drc_meta_2020_e001227_3"
+   ],
+   "valid_citations": [
+    "drc_meta_2020_e001227_3"
+   ],
+   "entailment": 0.008,
+   "label": "supported_paraphrase",
+   "note": "faithful to the cited passage; the NLI model misses the paraphrase"
+  },
+  {
+   "model": "groq:openai/gpt-oss-120b",
+   "patient_id": "enc_103899366",
+   "driver": "diag_1_group",
+   "text": "Heart failure is listed among the conditions covered by the HRRP readmission measures.",
+   "citations": [
+    "cms_hrrp_3"
+   ],
+   "valid_citations": [
+    "cms_hrrp_3"
+   ],
+   "entailment": 0.001,
+   "label": "supported_paraphrase",
+   "note": "faithful to the cited passage; the NLI model misses the paraphrase"
+  },
+  {
+   "model": "groq:openai/gpt-oss-120b",
+   "patient_id": "enc_164535000",
+   "driver": "number_diagnoses",
+   "text": "Comorbidity burden was reported as a stronger predictor of readmission than age, gender, or race.",
+   "citations": [
+    "drc_meta_2020_e001227_3"
+   ],
+   "valid_citations": [
+    "drc_meta_2020_e001227_3"
+   ],
+   "entailment": 0.355,
+   "label": "supported_paraphrase",
+   "note": "faithful to the cited passage; the NLI model misses the paraphrase"
+  },
+  {
+   "model": "groq:openai/gpt-oss-120b",
+   "patient_id": "enc_71310192",
+   "driver": "diag_1_group",
+   "text": "Heart failure is among the conditions covered by the HRRP readmission measures.",
+   "citations": [
+    "cms_hrrp_3"
+   ],
+   "valid_citations": [
+    "cms_hrrp_3"
+   ],
+   "entailment": 0.001,
+   "label": "supported_paraphrase",
+   "note": "faithful to the cited passage; the NLI model misses the paraphrase"
+  },
+  {
+   "model": "groq:openai/gpt-oss-120b",
+   "patient_id": "enc_168449640",
+   "driver": "number_diagnoses",
+   "text": "The patient had nine recorded diagnoses, reflecting a comorbidity burden that was identified as a strong predictor of readmission.",
+   "citations": [
+    "drc_meta_2020_e001227_3"
+   ],
+   "valid_citations": [
+    "drc_meta_2020_e001227_3"
+   ],
+   "entailment": 0.099,
+   "label": "supported_paraphrase",
+   "note": "faithful to the cited passage; the NLI model misses the paraphrase"
+  },
+  {
+   "model": "groq:openai/gpt-oss-120b",
+   "patient_id": "enc_136283952",
+   "driver": "insulin",
+   "text": "Insulin therapy was a stronger predictor of readmission than age, gender, or race.",
+   "citations": [
+    "drc_meta_2020_e001227_3"
+   ],
+   "valid_citations": [
+    "drc_meta_2020_e001227_3"
+   ],
+   "entailment": 0.02,
+   "label": "supported_paraphrase",
+   "note": "faithful to the cited passage; the NLI model misses the paraphrase"
+  },
+  {
+   "model": "groq:openai/gpt-oss-120b",
+   "patient_id": "enc_136283952",
+   "driver": "number_diagnoses",
+   "text": "Comorbidity burden was a stronger predictor of readmission than age, gender, or race.",
+   "citations": [
+    "drc_meta_2020_e001227_3"
+   ],
+   "valid_citations": [
+    "drc_meta_2020_e001227_3"
+   ],
+   "entailment": 0.063,
+   "label": "supported_paraphrase",
+   "note": "faithful to the cited passage; the NLI model misses the paraphrase"
+  },
+  {
+   "model": "groq:openai/gpt-oss-120b",
+   "patient_id": "enc_306030008",
+   "driver": "diag_3_group",
+   "text": "Renal disease was also associated with an odds ratio of 1.69 (95% CI 1.34-2.12) for 30-day unplanned readmission in adults with diabetes.",
+   "citations": [
+    "drc_meta_2020_e001227_0"
+   ],
+   "valid_citations": [
+    "drc_meta_2020_e001227_0"
+   ],
+   "entailment": 0.001,
+   "label": "supported_paraphrase",
+   "note": "faithful to the cited passage; the NLI model misses the paraphrase"
+  },
+  {
+   "model": "groq:openai/gpt-oss-120b",
+   "patient_id": "enc_73868880",
+   "driver": "diag_1_group",
+   "text": "Heart failure is listed among the conditions covered by the Hospital Readmissions Reduction Program measures.",
+   "citations": [
+    "cms_hrrp_3"
+   ],
+   "valid_citations": [
+    "cms_hrrp_3"
+   ],
+   "entailment": 0.0,
+   "label": "supported_paraphrase",
+   "note": "faithful to the cited passage; the NLI model misses the paraphrase"
+  },
+  {
+   "model": "groq:openai/gpt-oss-120b",
+   "patient_id": "enc_366118406",
+   "driver": "number_diagnoses",
+   "text": "Having 9 recorded diagnoses reflects a higher comorbidity burden, and comorbidity burden was identified as a stronger predictor of readmission than age, gender, and race.",
+   "citations": [
+    "drc_meta_2020_e001227_3"
+   ],
+   "valid_citations": [
+    "drc_meta_2020_e001227_3"
+   ],
+   "entailment": 0.004,
+   "label": "supported_paraphrase",
+   "note": "faithful to the cited passage; the NLI model misses the paraphrase"
+  },
+  {
+   "model": "groq:openai/gpt-oss-120b",
+   "patient_id": "enc_130304262",
+   "driver": "number_diagnoses",
+   "text": "Comorbidity burden was identified as a strong predictor of readmission.",
+   "citations": [
+    "drc_meta_2020_e001227_3"
+   ],
+   "valid_citations": [
+    "drc_meta_2020_e001227_3"
+   ],
+   "entailment": 0.004,
+   "label": "supported_paraphrase",
+   "note": "faithful to the cited passage; the NLI model misses the paraphrase"
+  },
+  {
+   "model": "groq:openai/gpt-oss-120b",
+   "patient_id": "enc_136792764",
+   "driver": "number_diagnoses",
+   "text": "Comorbidity burden was identified as a stronger predictor of readmission than age, gender, or race.",
+   "citations": [
+    "drc_meta_2020_e001227_3"
+   ],
+   "valid_citations": [
+    "drc_meta_2020_e001227_3"
+   ],
+   "entailment": 0.283,
+   "label": "supported_paraphrase",
+   "note": "faithful to the cited passage; the NLI model misses the paraphrase"
+  },
+  {
+   "model": "groq:openai/gpt-oss-120b",
+   "patient_id": "enc_71417100",
+   "driver": "diag_1_group",
+   "text": "Heart failure is one of the conditions covered by the Hospital Readmissions Reduction Program measures.",
+   "citations": [
+    "cms_hrrp_3"
+   ],
+   "valid_citations": [
+    "cms_hrrp_3"
+   ],
+   "entailment": 0.0,
+   "label": "supported_paraphrase",
+   "note": "faithful to the cited passage; the NLI model misses the paraphrase"
+  },
+  {
+   "model": "groq:openai/gpt-oss-120b",
+   "patient_id": "enc_383110910",
+   "driver": "number_diagnoses",
+   "text": "The patient had nine recorded diagnoses, indicating a high comorbidity burden, which has been identified as a strong predictor of readmission.",
+   "citations": [
+    "drc_meta_2020_e001227_3"
+   ],
+   "valid_citations": [
+    "drc_meta_2020_e001227_3"
+   ],
+   "entailment": 0.0,
+   "label": "supported_paraphrase",
+   "note": "faithful to the cited passage; the NLI model misses the paraphrase"
+  },
+  {
+   "model": "groq:openai/gpt-oss-120b",
+   "patient_id": "enc_161403672",
+   "driver": "number_diagnoses",
+   "text": "Comorbidity burden was identified as a stronger predictor of readmission than age, gender, or race.",
+   "citations": [
+    "drc_meta_2020_e001227_3"
+   ],
+   "valid_citations": [
+    "drc_meta_2020_e001227_3"
+   ],
+   "entailment": 0.283,
+   "label": "supported_paraphrase",
+   "note": "faithful to the cited passage; the NLI model misses the paraphrase"
+  },
+  {
+   "model": "groq:openai/gpt-oss-120b",
+   "patient_id": "enc_53724888",
+   "driver": "diag_1_group",
+   "text": "Heart failure is one of the conditions covered by the HRRP readmission measures.",
+   "citations": [
+    "cms_hrrp_3"
+   ],
+   "valid_citations": [
+    "cms_hrrp_3"
+   ],
+   "entailment": 0.001,
+   "label": "supported_paraphrase",
+   "note": "faithful to the cited passage; the NLI model misses the paraphrase"
+  },
+  {
+   "model": "groq:qwen/qwen3.8-27b",
+   "patient_id": "enc_187796436",
+   "driver": "number_diagnoses",
+   "text": "This patient had 9 diagnoses recorded for this stay, while the cited study identified comorbidity burden as a consistently stronger predictor of readmission than age, gender, and race.",
+   "citations": [
+    "drc_meta_2020_e001227_3"
+   ],
+   "valid_citations": [
+    "drc_meta_2020_e001227_3"
+   ],
+   "entailment": 0.096,
+   "label": "supported_paraphrase",
+   "note": "faithful to the cited passage; the NLI model misses the paraphrase"
+  },
+  {
+   "model": "groq:qwen/qwen3.8-27b",
+   "patient_id": "enc_26748582",
+   "driver": "diag_1_group",
+   "text": "The CMS notes that HRRP measures cover acute myocardial infarction, COPD, heart failure, pneumonia, coronary artery bypass graft (CABG) surgery, and elective primary total hip and/or total knee arthroplasty.",
+   "citations": [
+    "cms_hrrp_3"
+   ],
+   "valid_citations": [
+    "cms_hrrp_3"
+   ],
+   "entailment": 0.001,
+   "label": "supported_paraphrase",
+   "note": "faithful to the cited passage; the NLI model misses the paraphrase"
+  },
+  {
+   "model": "groq:qwen/qwen3.8-27b",
+   "patient_id": "enc_26748582",
+   "driver": "insulin",
+   "text": "The authors identified insulin therapy as a consistently stronger predictor of readmission than age, gender, and race.",
+   "citations": [
+    "drc_meta_2020_e001227_3"
+   ],
+   "valid_citations": [
+    "drc_meta_2020_e001227_3"
+   ],
+   "entailment": 0.06,
+   "label": "supported_paraphrase",
+   "note": "faithful to the cited passage; the NLI model misses the paraphrase"
+  },
+  {
+   "model": "groq:qwen/qwen3.8-27b",
+   "patient_id": "enc_3894402",
+   "driver": "diag_1_group",
+   "text": "The patient's primary diagnosis is in the Circulatory group, a category that includes heart failure, which is explicitly listed as a condition covered by current HRRP measures provided that the underlying condition is heart failure.",
+   "citations": [
+    "cms_hrrp_3"
+   ],
+   "valid_citations": [
+    "cms_hrrp_3"
+   ],
+   "entailment": 0.004,
+   "label": "extrapolation",
+   "note": "asserts the Circulatory group includes heart failure (true in ICD-9, but not in the passage)"
+  },
+  {
+   "model": "groq:qwen/qwen3.8-27b",
+   "patient_id": "enc_3894402",
+   "driver": "diabetesMed",
+   "text": "In a separate population, each additional medication was associated with a 5% increase in expected readmissions.",
+   "citations": [
+    "singapore_2023_1"
+   ],
+   "valid_citations": [
+    "singapore_2023_1"
+   ],
+   "entailment": 0.001,
+   "label": "supported_paraphrase",
+   "note": "faithful to the cited passage; the NLI model misses the paraphrase"
+  },
+  {
+   "model": "groq:qwen/qwen3.8-27b",
+   "patient_id": "enc_124788324",
+   "driver": "diag_3_group",
+   "text": "Renal disease was also the comorbidity most associated with repeat readmission in a model of 1-year readmission frequency in adults with diabetes, identified as 1.60x expected readmissions (95% CI 1.34-1.92).",
+   "citations": [
+    "singapore_2023_0"
+   ],
+   "valid_citations": [
+    "singapore_2023_0"
+   ],
+   "entailment": 0.017,
+   "label": "supported_paraphrase",
+   "note": "faithful to the cited passage; the NLI model misses the paraphrase"
+  },
+  {
+   "model": "groq:qwen/qwen3.8-27b",
+   "patient_id": "enc_174338478",
+   "driver": "age_midpoint",
+   "text": "Age was identified as a contributing factor to readmission, though it was noted to be a weaker predictor than comorbidity burden, insulin therapy, and insurance status.",
+   "citations": [
+    "drc_meta_2020_e001227_3"
+   ],
+   "valid_citations": [
+    "drc_meta_2020_e001227_3"
+   ],
+   "entailment": 0.002,
+   "label": "supported_paraphrase",
+   "note": "faithful to the cited passage; the NLI model misses the paraphrase"
+  },
+  {
+   "model": "groq:qwen/qwen3.8-27b",
+   "patient_id": "enc_66582150",
+   "driver": "diabetesMed",
+   "text": "Each additional medication was associated with a 5% increase in expected readmissions (95% CI 1.03-1.07), as found in the cited study.",
+   "citations": [
+    "singapore_2023_1"
+   ],
+   "valid_citations": [
+    "singapore_2023_1"
+   ],
+   "entailment": 0.001,
+   "label": "supported_paraphrase",
+   "note": "faithful to the cited passage; the NLI model misses the paraphrase"
+  },
+  {
+   "model": "groq:qwen/qwen3.8-27b",
+   "patient_id": "enc_164535000",
+   "driver": "diag_1_group",
+   "text": "A systematic review pooling studies on adults with diabetes mellitus found heart failure associated with an odds ratio of 1.81 (95% CI 1.67-1.96) for 30-day unplanned readmission, and heart failure is currently covered by HRRP measures.",
+   "citations": [
+    "drc_meta_2020_e001227_0",
+    "cms_hrrp_3"
+   ],
+   "valid_citations": [
+    "drc_meta_2020_e001227_0",
+    "cms_hrrp_3"
+   ],
+   "entailment": 0.099,
+   "label": "supported_paraphrase",
+   "note": "faithful to the cited passage; the NLI model misses the paraphrase"
+  },
+  {
+   "model": "groq:qwen/qwen3.8-27b",
+   "patient_id": "enc_164535000",
+   "driver": "number_diagnoses",
+   "text": "A systematic review identified comorbidity burden as a stronger predictor of readmission than age, gender, or race in adults with diabetes mellitus.",
+   "citations": [
+    "drc_meta_2020_e001227_3"
+   ],
+   "valid_citations": [
+    "drc_meta_2020_e001227_3"
+   ],
+   "entailment": 0.001,
+   "label": "supported_paraphrase",
+   "note": "faithful to the cited passage; the NLI model misses the paraphrase"
+  },
+  {
+   "model": "groq:qwen/qwen3.8-27b",
+   "patient_id": "enc_97033074",
+   "driver": "number_inpatient",
+   "text": "Given the patient's history of previous inpatient admissions, prior hospital discharge within the 90 days before the index admission is associated with 76% higher odds of readmission (OR 1.76, 95% CI 1.64-1.89). This prior utilization pattern contrasts with concepts such as the Hospital Readmissions Reduction Program (HRRP), which encourages improvements in discharge planning and care coordination to involve patients and caregivers more in discharge plans.",
+   "citations": [
+    "karunakaran_2018_1",
+    "cms_hrrp_0"
+   ],
+   "valid_citations": [
+    "karunakaran_2018_1",
+    "cms_hrrp_0"
+   ],
+   "entailment": 0.208,
+   "label": "unsupported",
+   "note": "invents a relation ('contrasts with') between prior utilization and HRRP that neither passage states"
+  },
+  {
+   "model": "groq:qwen/qwen3.8-27b",
+   "patient_id": "enc_97033074",
+   "driver": "diag_1_group",
+   "text": "For a patient with a primary diagnosis in the Circulatory group, specific comorbidities such as heart failure (OR 1.81, 95% CI 1.67-1.96) and renal disease (OR 1.69, 95% CI 1.34-2.12) have been identified as strong comorbidity predictors of 30-day unplanned readmission in adults with diabetes mellitus. HRRP measures cover conditions such as acute myocardial infarction, heart failure, and coronary artery bypass graft (CABG) surgery, which align with the conditions listed by the Centers for Medicare & Medicaid Services and other monitored diseases.",
+   "citations": [
+    "drc_meta_2020_e001227_0",
+    "cms_hrrp_3"
+   ],
+   "valid_citations": [
+    "drc_meta_2020_e001227_0",
+    "cms_hrrp_3"
+   ],
+   "entailment": 0.001,
+   "label": "extrapolation",
+   "note": "second sentence pads with 'and other monitored diseases', not in the passage"
+  },
+  {
+   "model": "groq:qwen/qwen3.8-27b",
+   "patient_id": "enc_306030008",
+   "driver": "diag_3_group",
+   "text": "The patient has an additional diagnosis in the Genitourinary group, which aligns with findings that renal disease is among the strongest comorbidity predictors for 30-day unplanned readmission in adults with diabetes mellitus (OR 1.69, 95% CI 1.34-2.12).",
+   "citations": [
+    "drc_meta_2020_e001227_0"
+   ],
+   "valid_citations": [
+    "drc_meta_2020_e001227_0"
+   ],
+   "entailment": 0.005,
+   "label": "unsupported",
+   "note": "treats a Genitourinary diagnosis group as renal disease; the passage is about renal disease only"
+  },
+  {
+   "model": "groq:qwen/qwen3.8-27b",
+   "patient_id": "enc_220978230",
+   "driver": "diag_3_group",
+   "text": "An additional diagnosis is in the Genitourinary group for this patient.",
+   "citations": [
+    "drc_meta_2020_e001227_0",
+    "singapore_2023_0"
+   ],
+   "valid_citations": [
+    "drc_meta_2020_e001227_0",
+    "singapore_2023_0"
+   ],
+   "entailment": 0.028,
+   "label": "citation_misuse",
+   "note": "restates a patient fact and cites passages that do not mention it"
+  },
+  {
+   "model": "groq:qwen/qwen3.8-27b",
+   "patient_id": "enc_435588626",
+   "driver": "diabetesMed",
+   "text": "In a different cohort studied by Wei et al., intensifying diabetes medication during hospitalization was not associated with early readmission.",
+   "citations": [
+    "wei_2013_1"
+   ],
+   "valid_citations": [
+    "wei_2013_1"
+   ],
+   "entailment": 0.0,
+   "label": "supported_paraphrase",
+   "note": "faithful to the cited passage; the NLI model misses the paraphrase"
+  },
+  {
+   "model": "groq:qwen/qwen3.8-27b",
+   "patient_id": "enc_366118406",
+   "driver": "number_diagnoses",
+   "text": "Comorbidity burden was identified as a stronger predictor of readmission than age, gender, or race, suggesting relevance to the 9 diagnoses recorded for this stay.",
+   "citations": [
+    "drc_meta_2020_e001227_3"
+   ],
+   "valid_citations": [
+    "drc_meta_2020_e001227_3"
+   ],
+   "entailment": 0.014,
+   "label": "supported_paraphrase",
+   "note": "faithful to the cited passage; the NLI model misses the paraphrase"
+  },
+  {
+   "model": "groq:qwen/qwen3.8-27b",
+   "patient_id": "enc_175960476",
+   "driver": "insulin",
+   "text": "Insulin therapy was identified as a stronger predictor of readmission than age, gender, and race.",
+   "citations": [
+    "drc_meta_2020_e001227_3"
+   ],
+   "valid_citations": [
+    "drc_meta_2020_e001227_3"
+   ],
+   "entailment": 0.071,
+   "label": "supported_paraphrase",
+   "note": "faithful to the cited passage; the NLI model misses the paraphrase"
+  },
+  {
+   "model": "groq:qwen/qwen3.8-27b",
+   "patient_id": "enc_56968548",
+   "driver": "number_inpatient",
+   "text": "The patient had 2 inpatient admissions in the year before this admission, which may relate to the association between recent prior utilization and higher readmission odds described in the evidence.",
+   "citations": [
+    "karunakaran_2018_1"
+   ],
+   "valid_citations": [
+    "karunakaran_2018_1"
+   ],
+   "entailment": 0.003,
+   "label": "supported_paraphrase",
+   "note": "faithful to the cited passage; the NLI model misses the paraphrase"
+  }
+ ]
+}

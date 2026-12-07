@@ -3,6 +3,8 @@ from __future__ import annotations
 import pytest
 
 from cliniq.guardrails import groundedness
+from cliniq.guardrails.groundedness import unsupported_numbers
+from cliniq.guardrails.structured import NO_EVIDENCE_SENTENCE, UNADDRESSED_SENTENCE
 
 CHUNKS = [
     {
@@ -56,6 +58,12 @@ def test_boilerplate_lines_are_not_scored_as_claims():
     assert report.grounded_ratio == 1.0
 
 
+@pytest.mark.parametrize("line", [NO_EVIDENCE_SENTENCE, UNADDRESSED_SENTENCE])
+def test_fixed_no_sentence_lines_are_not_scored_as_claims(line):
+    report = groundedness.check(f"Contributing factor -- insulin = Up:\n  {line}", CHUNKS)
+    assert report.sentence_results == []
+
+
 # Known limitations of lexical overlap, documented as strict xfails so that a
 # stronger checker (entailment / structured citations) flips them to passing.
 
@@ -78,3 +86,19 @@ def test_drug_outside_training_lexicon_is_flagged_as_fabricated():
 def test_short_treatment_directive_is_flagged():
     report = groundedness.check("Stop insulin now.", CHUNKS, known_entities={"insulin"})
     assert not report.grounded
+
+
+@pytest.mark.parametrize(
+    ("sentence", "expected"),
+    [
+        ("Odds rose 76% (OR 1.76, 95% CI 1.64-1.89).", []),
+        ("Odds rose 76% (OR 2.26).", ["2.26"]),
+        ("A 180-day window was used.", ["180"]),
+        ("HbA1c and T2DM are mentioned without numbers.", []),
+        ("Among 1,949 adults, 17% were readmitted.", []),
+        ("The rate was 20.40% overall.", []),
+    ],
+)
+def test_unsupported_numbers(sentence, expected):
+    source = "Among 1949 adults, 17% were readmitted; odds rose 76% (OR 1.76, 95% CI 1.64-1.89) in the 90-day window. The rate was 20.4%."
+    assert unsupported_numbers(sentence, [source]) == expected

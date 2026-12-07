@@ -1,0 +1,217 @@
+# LLM providers, models, prices, and evaluation profiles.
+#
+# Prices are USD per 1M tokens, copied from the providers' pricing pages on
+# the date below. They are used for cost reporting and the evaluation budget
+# guard; update them if the provider changes its pricing. A model with no
+# price configured is still usable, but its cost is reported as unknown and
+# the budget guard cannot cap it.
+
+[meta]
+prices_as_of = "2026-11-21"
+prices_sources = [
+    "https://docs.x.ai/developers/pricing",
+    "https://console.groq.com/docs/models",
+]
+
+# ---------------------------------------------------------------------------
+# Providers. All except Anthropic speak the OpenAI Chat Completions protocol
+# and use the official `openai` SDK with a different base_url.
+# ---------------------------------------------------------------------------
+
+[providers.xai]
+base_url = "https://api.x.ai/v1"
+api_key_env = "XAI_API_KEY"
+default_model = "grok-4.20-0309-non-reasoning"
+
+[providers.groq]
+base_url = "https://api.groq.com/openai/v1"
+api_key_env = "GROQ_API_KEY"
+default_model = "llama-3.3-70b-versatile"
+
+[providers.openai]
+base_url = "https://api.openai.com/v1"
+api_key_env = "OPENAI_API_KEY"
+default_model = "gpt-4o-mini"
+
+[providers.ollama]
+base_url = "http://localhost:11434/v1"
+api_key_env = ""                       # local server, no key
+default_model = "llama3.1"
+
+[providers.anthropic]
+api_key_env = "ANTHROPIC_API_KEY"
+default_model = "claude-haiku-5-5"
+
+# ---------------------------------------------------------------------------
+# Models. `structured` is the strongest JSON mode the model supports:
+#   json_schema  constrained decoding against the schema (strict)
+#   json_object  valid JSON guaranteed, schema not enforced
+#   prompt       JSON requested in the prompt only
+# Reasoning models reject sampling parameters (temperature, stop), so they
+# are only sent where `temperature` is set.
+# ---------------------------------------------------------------------------
+
+[models."grok-4.7"]
+provider = "xai"
+input_per_m = 2.00
+cached_input_per_m = 0.50
+output_per_m = 6.00
+reasoning = true
+reasoning_effort = "low"
+max_tokens = 8000
+structured = "json_schema"
+
+[models."grok-4.20-0309-reasoning"]
+provider = "xai"
+input_per_m = 1.25
+cached_input_per_m = 0.20
+output_per_m = 2.50
+reasoning = true
+max_tokens = 8000
+structured = "json_schema"
+
+[models."grok-4.20-0309-non-reasoning"]
+provider = "xai"
+input_per_m = 1.25
+cached_input_per_m = 0.20
+output_per_m = 2.50
+reasoning = false
+temperature = 0.0
+max_tokens = 1500
+structured = "json_schema"
+
+# Groq. Limits for the free plan (no card), as of the date above: 30
+# requests/min, 1,000 requests/day, 8,000 tokens/min, 200,000 tokens/day per
+# model (https://console.groq.com/docs/rate-limits). max_tokens keeps prompt +
+# max_tokens under 8,000, in case the per-minute limit counts the reservation;
+# if a request is still too large, the provider lowers max_tokens itself.
+
+[models."openai/gpt-oss-120b"]
+provider = "groq"
+input_per_m = 0.15
+output_per_m = 0.60
+reasoning = true
+reasoning_effort = "low"
+max_tokens = 3000
+expected_output_tokens = 900
+tokens_per_day = 200000
+structured = "json_schema"
+
+[models."openai/gpt-oss-20b"]
+provider = "groq"
+input_per_m = 0.075
+output_per_m = 0.30
+reasoning = true
+reasoning_effort = "low"
+max_tokens = 3000
+expected_output_tokens = 900
+tokens_per_day = 200000
+structured = "json_schema"
+
+[models."qwen/qwen3.8-27b"]
+# Preview model on Groq (may be retired at short notice). Hybrid thinking
+# model; Groq lists it for strict json_schema.
+provider = "groq"
+input_per_m = 0.80
+output_per_m = 4.00
+reasoning = true
+max_tokens = 3000
+expected_output_tokens = 1500
+tokens_per_day = 200000
+structured = "json_schema"
+
+# Listed as production on Groq but priced "Contact Sales" and absent from the
+# free plan's limits table; kept for paid accounts.
+[models."llama-3.3-70b-versatile"]
+provider = "groq"
+reasoning = false
+temperature = 0.0
+max_tokens = 1500
+structured = "json_object"
+
+[models."llama-3.1-8b-instant"]
+provider = "groq"
+reasoning = false
+temperature = 0.0
+max_tokens = 1500
+structured = "json_object"
+
+# Self-hosted through Ollama at OLLAMA_HOST (here: an RTX 3060 12 GB
+# reached over Tailscale). Qwen3-14B, Q4_K_M, ~10.3 GB in VRAM at an 8K
+# context. Two server settings matter, both because Ollama's
+# OpenAI-compatible endpoint cannot set them per request:
+#   - OLLAMA_CONTEXT_LENGTH=8192 on the server: the default (4096) is too
+#     small for the longest prompts plus output. The provider checks the
+#     loaded window and stops rather than grade a truncated prompt.
+#   - Thinking is turned off with reasoning_effort = "none" ("think": false
+#     is ignored on that endpoint); with it on, outputs are ~30x longer.
+[models."qwen3:14b"]
+provider = "ollama"
+input_per_m = 0.0
+output_per_m = 0.0
+reasoning = false
+reasoning_effort = "none"
+temperature = 0.0
+max_tokens = 1500
+expected_output_tokens = 450
+structured = "json_schema"
+
+# ---------------------------------------------------------------------------
+# Evaluation profiles (evals/run_llm_eval.py, evals/label_relevance.py).
+# Select with CLINIQ_EVAL_PROFILE or --profile; by default, the profile whose
+# API key is set (Groq first). `hybrid` needs CLINIQ_EVAL_PROFILE=hybrid.
+# ---------------------------------------------------------------------------
+
+[profiles.xai]
+# Same base model with and without reasoning, plus the flagship.
+generators = ["grok-4.20-0309-non-reasoning", "grok-4.20-0309-reasoning", "grok-4.7"]
+judge = "grok-4.7"
+# Grading passage relevance is a simpler task than rubric judging; the
+# cheaper reasoning model keeps the ~2,000 pooled pairs at about $1.
+relevance_judge = "grok-4.20-0309-reasoning"
+n_patients = 60
+concurrency = 4
+# Hard cap on total fresh spend for this profile, across all runs
+# (persisted in .cache/spend-<profile>.json; delete it to reset).
+budget_usd = 10.0
+
+[profiles.groq]
+# Groq's free plan: no credits needed. Two sizes of one open-weight family
+# (gpt-oss 20B vs 120B, a controlled size comparison) plus a second family
+# (Qwen). The judge is gpt-oss-120b, which also generates: self-preference
+# is possible and is disclosed in the report. Relevance labels use
+# gpt-oss-20b so the work spreads over separate per-model daily quotas.
+# A run stops cleanly at a daily limit and resumes from the cache.
+generators = ["openai/gpt-oss-20b", "openai/gpt-oss-120b", "qwen/qwen3.8-27b"]
+judge = "openai/gpt-oss-120b"
+relevance_judge = "openai/gpt-oss-20b"
+# The template baseline passes by construction; skipping its judging saves
+# a quarter of the judge's daily quota.
+judge_baseline = false
+n_patients = 40
+concurrency = 2
+budget_usd = 2.0
+billing = "Groq free plan: costs are list-price equivalents for reference; nothing is charged"
+
+[profiles.hybrid]
+# Groq's free plan for generation (three hosted models), a self-hosted
+# Qwen3-14B on a local GPU for the bulk grading work: the rubric judge and
+# the retrieval relevance labels. This finishes in one sitting instead of
+# ~3 days of Groq's daily quotas, and the judge never grades its own
+# outputs. Disclosed limitations: the judge is smaller than the models it
+# grades and shares a family with one of them (Qwen); it is weak at
+# checking numbers, which the deterministic numeric-consistency check
+# covers instead.
+generators = ["openai/gpt-oss-20b", "openai/gpt-oss-120b", "qwen/qwen3.8-27b"]
+judge = "qwen3:14b"
+relevance_judge = "qwen3:14b"
+# Judging is free here, so the template baseline is judged too.
+judge_baseline = true
+# 40 keeps every Groq generator inside one day's token quota (at 60,
+# qwen3.8-27b would need ~195K of its 200K).
+n_patients = 40
+# Requests beyond the server's parallel slots queue on the server; 2 keeps
+# the GPU busy without approaching the 180 s request timeout.
+concurrency = 2
+budget_usd = 2.0
+billing = "Groq free plan (list-price equivalents shown for reference; nothing is charged) + self-hosted Ollama at $0"

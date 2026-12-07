@@ -9,6 +9,9 @@ Each class guards a failure mode found while building the system:
 4. TestSensitiveAttributeExclusion race/gender/age never a model input
 5. TestSchemaConsistency          persisted schema matches the trained model
 6. TestOutreachThreshold          threshold respects outreach capacity
+7. TestStructuredGuardrails       invalid citations, wrong numbers, directives,
+                                  and (with the NLI model) negated claims
+8. TestScopeRule                  under-20 patients are flagged out of scope
 """
 
 from __future__ import annotations
@@ -22,12 +25,15 @@ import pytest
 from cliniq.agent.clinical_agent import (
     DIAG_GROUP_KEYWORDS,
     DISCHARGE_DISPOSITION_KEYWORDS,
+    NO_EVIDENCE_SENTENCE,
     RELEVANCE_KEYWORDS,
+    UNADDRESSED_SENTENCE,
     ClinicalReasoningAgent,
     retrieve_evidence,
 )
 from cliniq.config import MODELS_DIR, PROCESSED_DIR
-from cliniq.llm.providers import LLMProvider
+from cliniq.guardrails.entailment import get_entailment_scorer
+from cliniq.llm.providers import LLMProvider, TemplateProvider
 from cliniq.rag.retriever import Retriever
 
 pytestmark = pytest.mark.integration
@@ -116,50 +122,172 @@ class TestRelevanceGateRegressions:
         assert retrieve_evidence(retriever, "medical_specialty", "Other") == []
 
 
-# Matches a boilerplate pattern, so it is vacuously grounded for any patient.
-_GROUNDED_TEXT = (
-    "This summary is generated from retrieved sources only; it is a decision-support aid, "
-    "not a clinical diagnosis, and should be reviewed by a clinician before acting on it."
-)
-_UNGROUNDED_TEXT = (
-    "This patient's elevated risk is driven by an undocumented rare genetic marker and unusual blood type."
-)
-_UNGROUNDED_TEXT_2 = (
-    "This patient also has an unrelated, unsupported claim about an uncatalogued biomarker panel result."
-)
+def _valid_json(context: dict) -> str:
+    """A structured answer that passes every check: the template's verbatim
+    quotes with correct citations."""
+    return TemplateProvider().complete_json("", {}, context=context).text
+
+
+def _wrong_number_json(context: dict) -> str:
+    return json.dumps({"risk_summary": "This patient's risk is 42.0%.", "drivers": []})
+
+
+def _invented_citation_json(context: dict) -> str:
+    data = json.loads(_valid_json(context))
+    data["risk_summary"] = "Risk is about 99%."
+    for d in data["drivers"]:
+        d["sentences"][0]["citations"] = ["invented_2024_0"]
+    return json.dumps(data)
 
 
 class _ScriptedProvider(LLMProvider):
-    def __init__(self, *responses: str):
+    """Returns scripted responses in order; a callable response is built from
+    the request context so it can reference the patient's real evidence."""
+
+    def __init__(self, *responses):
         self._responses = list(responses)
         self.call_count = 0
+        self.prompts: list[str] = []
 
     def generate(self, prompt, context=None):
         response = self._responses[min(self.call_count, len(self._responses) - 1)]
         self.call_count += 1
-        return response
+        self.prompts.append(prompt)
+        return response(context or {}) if callable(response) else response
 
 
 class TestRetryOnUngroundedOutput:
-    def test_retries_once_when_first_response_is_ungrounded(self, sample_patient):
-        provider = _ScriptedProvider(_UNGROUNDED_TEXT, _GROUNDED_TEXT)
-        result = ClinicalReasoningAgent(provider=provider).assess(sample_patient, patient_id="retry")
+    def test_retries_once_when_first_response_fails_checks(self, sample_patient):
+        provider = _ScriptedProvider(_wrong_number_json, _valid_json)
+        result = ClinicalReasoningAgent(provider=provider, entailment=None).assess(sample_patient, patient_id="retry")
         assert provider.call_count == 2
         assert result.retry_count == 1
-        assert result.narrative == _GROUNDED_TEXT
-        assert result.grounded
+        assert result.grounded, result.failure_reasons
+        assert result.checks["first_attempt_passed"] is False
+        assert result.risk_summary.startswith("Estimated 30-day readmission risk")
 
-    def test_no_retry_when_first_response_is_grounded(self, sample_patient):
-        provider = _ScriptedProvider(_GROUNDED_TEXT, "SHOULD NEVER BE USED")
-        result = ClinicalReasoningAgent(provider=provider).assess(sample_patient, patient_id="no-retry")
+    def test_retry_prompt_names_the_specific_problem(self, sample_patient):
+        provider = _ScriptedProvider(_wrong_number_json, _valid_json)
+        ClinicalReasoningAgent(provider=provider, entailment=None).assess(sample_patient, patient_id="feedback")
+        assert "42%" in provider.prompts[1] and "matches neither the risk" in provider.prompts[1]
+
+    def test_no_retry_when_first_response_passes(self, sample_patient):
+        provider = _ScriptedProvider(_valid_json, "SHOULD NEVER BE USED")
+        result = ClinicalReasoningAgent(provider=provider, entailment=None).assess(
+            sample_patient, patient_id="no-retry"
+        )
         assert provider.call_count == 1
-        assert result.retry_count == 0
+        assert result.retry_count == 0 and result.grounded
 
-    def test_still_ungrounded_output_is_returned_flagged(self, sample_patient):
-        provider = _ScriptedProvider(_UNGROUNDED_TEXT, _UNGROUNDED_TEXT_2)
-        result = ClinicalReasoningAgent(provider=provider).assess(sample_patient, patient_id="double-fail")
+    def test_still_failing_output_is_returned_flagged(self, sample_patient):
+        provider = _ScriptedProvider(_wrong_number_json, _invented_citation_json)
+        result = ClinicalReasoningAgent(provider=provider, entailment=None).assess(sample_patient, patient_id="fail2")
         assert provider.call_count == 2
         assert result.grounded is False
+        assert any("matches neither the risk" in r for r in result.failure_reasons)
+
+    def test_unparseable_output_falls_back_to_template_text_and_is_flagged(self, sample_patient):
+        provider = _ScriptedProvider("I cannot produce JSON today.", "Still not JSON.")
+        result = ClinicalReasoningAgent(provider=provider, entailment=None).assess(sample_patient, patient_id="nojson")
+        assert result.grounded is False
+        assert result.checks["fallback"] == "template"
+        assert result.narrative.startswith("Estimated 30-day readmission risk")
+
+
+@pytest.fixture(scope="module")
+def evidenced_patient(agent, test_split) -> dict:
+    """A real test patient whose top drivers include at least one with evidence."""
+    for _, row in test_split.head(300).iterrows():
+        result = agent.assess(row.to_dict(), patient_id="probe")
+        if result.sentences:
+            return row.to_dict()
+    pytest.skip("no evidenced patient in the first 300 test rows")
+
+
+class TestStructuredGuardrails:
+    def test_template_output_passes_every_check(self, agent, evidenced_patient):
+        result = agent.assess(evidenced_patient, patient_id="tmpl")
+        assert result.grounded and result.checks["structure_valid"] and result.checks["numeric_consistent"]
+        assert all(s["valid_citations"] for s in result.sentences)
+
+    def test_rendered_citation_comes_from_chunk_metadata(self, agent, evidenced_patient):
+        result = agent.assess(evidenced_patient, patient_id="cite")
+        chunk = next(c for c in result.retrieved_context if c["chunk_id"] == result.sentences[0]["valid_citations"][0])
+        assert f"({chunk['authors']}, {chunk['year']})" in result.narrative
+
+    def test_invented_citation_and_wrong_number_are_caught(self, evidenced_patient):
+        provider = _ScriptedProvider(_invented_citation_json)
+        result = ClinicalReasoningAgent(provider=provider, entailment=None).assess(evidenced_patient, patient_id="inv")
+        assert not result.grounded
+        assert any("invented_2024_0" in r for r in result.failure_reasons)
+        assert result.checks["numeric_consistent"] is False
+
+    def test_treatment_directive_is_caught(self, evidenced_patient):
+        def directive(context):
+            data = json.loads(_valid_json(context))
+            data["drivers"][0]["sentences"].append(
+                {"text": "Stop insulin now.", "citations": data["drivers"][0]["sentences"][0]["citations"]}
+            )
+            return json.dumps(data)
+
+        result = ClinicalReasoningAgent(provider=_ScriptedProvider(directive), entailment=None).assess(
+            evidenced_patient, patient_id="dir"
+        )
+        assert not result.grounded and result.checks["treatment_directives"] == ["Stop insulin now."]
+
+    def test_skipped_evidenced_driver_is_not_rendered_as_missing_evidence(self, evidenced_patient):
+        """A factor the model skipped was once rendered as "No directly relevant
+        passage was retrieved", although passages were; a reviewer and the
+        LLM judge both took it at face value."""
+
+        def skip_all(context):
+            return json.dumps({**json.loads(_valid_json(context)), "drivers": []})
+
+        result = ClinicalReasoningAgent(provider=_ScriptedProvider(skip_all), entailment=None).assess(
+            evidenced_patient, patient_id="skip"
+        )
+        assert not result.grounded
+        assert any("has evidence but was not addressed" in r for r in result.failure_reasons)
+        for d in result.top_drivers:
+            block = result.narrative.split(f"Contributing factor -- {d['feature']} = {d['value']}:")[1]
+            first_line = block.strip().splitlines()[0]
+            expected = UNADDRESSED_SENTENCE if result.retrieved_by_driver.get(d["feature"]) else NO_EVIDENCE_SENTENCE
+            assert first_line == expected
+
+    @pytest.mark.models
+    def test_negated_claim_is_caught_by_entailment(self, evidenced_patient):
+        """The lexical layer passes a negated quote (strict xfail in
+        test_groundedness.py); the NLI layer must reject it."""
+        scorer = get_entailment_scorer("auto")
+        if scorer is None:
+            pytest.skip("NLI model not downloaded (run `make models`)")
+
+        def negated(context):
+            data = json.loads(_valid_json(context))
+            for d in data["drivers"]:
+                for sent in d["sentences"]:
+                    sent["text"] = sent["text"].replace(" was associated", " was not associated", 1)
+            return json.dumps(data)
+
+        agent = ClinicalReasoningAgent(provider=_ScriptedProvider(negated), entailment=scorer)
+        result = agent.assess(evidenced_patient, patient_id="neg")
+        changed = [sent for sent in result.sentences if " was not associated" in sent["text"]]
+        if not changed:
+            pytest.skip("this patient's evidence has no 'was associated' phrase to negate")
+        assert all(sent["lexical_overlap"] >= 0.4 for sent in changed)  # lexical layer alone passes them
+        assert not any(sent["supported"] for sent in changed)
+        assert result.checks["entailment"] == "failed"
+        assert not result.grounded
+
+
+class TestScopeRule:
+    def test_under_20_is_out_of_scope(self, agent, sample_patient):
+        result = agent.assess(dict(sample_patient, age_midpoint=15), patient_id="teen")
+        assert result.in_scope is False and "under 20" in (result.scope_note or "")
+
+    def test_adult_is_in_scope(self, agent, sample_patient):
+        result = agent.assess(dict(sample_patient, age_midpoint=65), patient_id="adult")
+        assert result.in_scope is True and result.scope_note is None
 
 
 class TestSensitiveAttributeExclusion:
