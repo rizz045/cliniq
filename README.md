@@ -167,7 +167,7 @@ What the numbers say:
 Requires [uv](https://docs.astral.sh/uv/). It installs Python 3.12 if needed.
 
 ```bash
-git clone <this-repo> && cd cliniq
+git clone https://github.com/rizz045/cliniq.git && cd cliniq
 make setup      # dependencies (incl. CPU-only torch for local models) + pre-commit hooks
 make models     # download the NLI guardrail model (~740 MB, once)
 make pipeline   # download data -> train -> fairness audit -> corpus -> offline evals
@@ -311,6 +311,12 @@ uses abstracts from PubMed via NCBI E-utilities; they are fetched locally
 and not redistributed. Models: `cross-encoder/nli-deberta-v3-base`,
 `ncbi/MedCPT-Query-Encoder` and `ncbi/MedCPT-Article-Encoder`,
 `BAAI/bge-small-en-v1.5`.
+
+## License
+
+The code is MIT-licensed (see [LICENSE](LICENSE)). The dataset, the quoted
+passages in `data/corpus/sources.json`, and the models keep their own terms,
+listed under Data and attribution.
 
 ## Disclaimer
 
