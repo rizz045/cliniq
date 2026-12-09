@@ -243,7 +243,7 @@ make deploy-space SPACE=<hf-user>/cliniq LLM=1  # needs HF_TOKEN in .env and Hug
 make static-demo                                # rebuild docs/, which GitHub Pages serves
 ```
 
-The image runs the pipeline at build time and bakes in the NLI model. The
+The image (about 4 GB) runs the pipeline at build time and bakes in the NLI model. The
 deployed demo caps LLM spend per day (`CLINIQ_DEMO_DAILY_BUDGET_USD`,
 default $1) and rate-limits each client. Hosting a Docker Space on free
 hardware requires a Hugging Face PRO subscription (as of December 2026), so

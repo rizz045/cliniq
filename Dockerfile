@@ -6,7 +6,8 @@
 # model, so the container starts without network access to model hubs.
 #
 #   docker build -t cliniq .
-#   docker run --rm -p 7860:7860 --env-file .env -e CLINIQ_LLM_PROVIDER=xai cliniq
+#   docker run --rm -p 7860:7860 --env-file .env \
+#     -e CLINIQ_LLM_PROVIDER=groq -e CLINIQ_LLM_MODEL=openai/gpt-oss-20b cliniq
 #
 # Runs as uid 1000 on port 7860, as Hugging Face Spaces requires.
 
@@ -20,9 +21,15 @@ COPY --from=ghcr.io/astral-sh/uv:0.11.32 /uv /bin/uv
 RUN useradd --create-home --uid 1000 user
 USER user
 WORKDIR /home/user/app
+# UV_NO_CACHE: without a cache mount, uv's download cache would be baked into
+# the image next to the installed packages. UV_HTTP_TIMEOUT: on a slow
+# connection, a download can stall past uv's 30 s default while torch and
+# ~190 other packages download in parallel.
 ENV PYTHONUNBUFFERED=1 \
     UV_COMPILE_BYTECODE=1 \
     UV_LINK_MODE=copy \
+    UV_NO_CACHE=1 \
+    UV_HTTP_TIMEOUT=300 \
     HF_HOME=/home/user/.cache/huggingface \
     PATH="/home/user/app/.venv/bin:$PATH"
 
