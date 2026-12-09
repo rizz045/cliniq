@@ -1,0 +1,251 @@
+{
+ "patient_id": "enc_158839848",
+ "raw_risk": 0.6274526958443293,
+ "calibrated_risk": 0.2085181898846495,
+ "flagged_for_outreach": true,
+ "top_drivers": [
+  {
+   "feature": "number_inpatient",
+   "value": 2.0,
+   "shap_contribution": 0.5989923445463674
+  },
+  {
+   "feature": "diag_3_group",
+   "value": "Genitourinary",
+   "shap_contribution": 0.10274064971289576
+  },
+  {
+   "feature": "discharge_disposition_id_label",
+   "value": "Discharged/transferred to home with home health service",
+   "shap_contribution": 0.08224255294019912
+  }
+ ],
+ "retrieved_context": [
+  {
+   "chunk_id": "karunakaran_2018_1",
+   "source_id": "karunakaran_2018",
+   "title": "Pre- and post-discharge risk factors for hospital readmission among patients with diabetes",
+   "authors": "Karunakaran A, Zhao H, Rubin DJ",
+   "year": 2018,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6082658",
+   "source_type": "literature",
+   "text": "A hospital discharge within the 90 days before the index admission was associated with 76% higher odds of readmission (OR 1.76, 95% CI 1.64-1.89), making recent prior utilization one of the strongest signals of near-term readmission risk.",
+   "score": 6.541335745028504,
+   "rank": 1
+  },
+  {
+   "chunk_id": "wei_2013_1",
+   "source_id": "wei_2013",
+   "title": "Intensification of diabetes medication and risk for 30-day readmission",
+   "authors": "Wei NJ, Wexler DJ, Nathan DM, Grant RW",
+   "year": 2013,
+   "url": "https://divisionofresearch.kaiserpermanente.org/publications/intensification-of-diabetes-medication-and-risk-for-30-day-readmission",
+   "source_type": "literature",
+   "text": "Across the full cohort, intensifying diabetes medication during hospitalization was not associated with early readmission (OR 0.94, 95% CI 0.64-1.37) -- more aggressive inpatient glucose management did not, by itself, raise or lower short-term readmission risk.",
+   "score": 5.480897035369717,
+   "rank": 2
+  },
+  {
+   "chunk_id": "cms_hrrp_0",
+   "source_id": "cms_hrrp",
+   "title": "Hospital Readmissions Reduction Program (HRRP)",
+   "authors": "Centers for Medicare & Medicaid Services",
+   "year": 2024,
+   "url": "https://www.cms.gov/Medicare/medicare-fee-for-service-payment/acuteinpatientPPS/readmissions-reduction-program",
+   "source_type": "policy",
+   "text": "The Hospital Readmissions Reduction Program (HRRP) is a Medicare value-based purchasing program that links hospital payment to quality of care. It encourages hospitals to improve discharge planning and care coordination so patients and caregivers are more involved in their discharge plans.",
+   "score": 3.2836537114850857,
+   "rank": 3
+  },
+  {
+   "chunk_id": "singapore_2023_0",
+   "source_id": "singapore_2023",
+   "title": "Predictors of frequency of 1-year readmission in adult patients with diabetes",
+   "authors": "Soh JGS, Mukhopadhyay A, Mohankumar B, et al.",
+   "year": 2023,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10725424",
+   "source_type": "literature",
+   "text": "A zero-inflated negative binomial model of 1-year readmission frequency in adults with diabetes identified renal disease (1.60x expected readmissions, 95% CI 1.34-1.92) and peripheral vascular disease (1.42x, 95% CI 1.07-1.90) as the two comorbidities most associated with repeat readmission.",
+   "score": 1.580371241075215,
+   "rank": 10
+  },
+  {
+   "chunk_id": "drc_meta_2020_e001227_0",
+   "source_id": "drc_meta_2020_e001227",
+   "title": "Predictors of 30-day unplanned hospital readmission among adult patients with diabetes mellitus: a systematic review with meta-analysis",
+   "authors": "Soh JGS, Wong WP, Mukhopadhyay A, et al.",
+   "year": 2020,
+   "url": "https://drc.bmj.com/content/8/1/e001227",
+   "source_type": "literature",
+   "text": "A systematic review pooling 18 studies (covering 1 to 15 years of data collection, published 1998-2018) on 30-day unplanned readmission in adults with diabetes mellitus found heart failure (OR 1.81, 95% CI 1.67-1.96) and renal disease (OR 1.69, 95% CI 1.34-2.12) among the strongest comorbidity predictors.",
+   "score": 1.0528491246454679,
+   "rank": 17
+  }
+ ],
+ "narrative": "The patient’s calibrated 30‑day readmission risk is 20.9%, which is higher than the cohort base rate of 11.3%.\n\nContributing factor -- number_inpatient = 2.0:\n  The patient’s two inpatient admissions in the year before this admission are consistent with evidence that a hospital discharge within 90 days before the index admission was associated with 76% higher odds of readmission (OR 1.76, 95% CI 1.64-1.89) (Karunakaran A, Zhao H, Rubin DJ, 2018)\n\nContributing factor -- diag_3_group = Genitourinary:\n  Passages were retrieved for this factor, but the generated explanation does not address it.\n\nContributing factor -- discharge_disposition_id_label = Discharged/transferred to home with home health service:\n  No directly relevant passage was retrieved for this factor.\n\nThis summary is generated from retrieved sources only; it is a decision-support aid, not a clinical diagnosis, and should be reviewed by a clinician before acting on it.",
+ "grounded": false,
+ "grounded_ratio": 1.0,
+ "fabricated_drug_mentions": [],
+ "unsupported_known_drivers": [],
+ "provider_used": "groq:openai/gpt-oss-20b",
+ "retry_count": 1,
+ "base_rate": 0.11310884975989023,
+ "in_scope": true,
+ "scope_note": null,
+ "retrieved_by_driver": {
+  "number_inpatient": [
+   {
+    "chunk_id": "karunakaran_2018_1",
+    "source_id": "karunakaran_2018",
+    "title": "Pre- and post-discharge risk factors for hospital readmission among patients with diabetes",
+    "authors": "Karunakaran A, Zhao H, Rubin DJ",
+    "year": 2018,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6082658",
+    "source_type": "literature",
+    "text": "A hospital discharge within the 90 days before the index admission was associated with 76% higher odds of readmission (OR 1.76, 95% CI 1.64-1.89), making recent prior utilization one of the strongest signals of near-term readmission risk.",
+    "score": 6.541335745028504,
+    "rank": 1
+   },
+   {
+    "chunk_id": "wei_2013_1",
+    "source_id": "wei_2013",
+    "title": "Intensification of diabetes medication and risk for 30-day readmission",
+    "authors": "Wei NJ, Wexler DJ, Nathan DM, Grant RW",
+    "year": 2013,
+    "url": "https://divisionofresearch.kaiserpermanente.org/publications/intensification-of-diabetes-medication-and-risk-for-30-day-readmission",
+    "source_type": "literature",
+    "text": "Across the full cohort, intensifying diabetes medication during hospitalization was not associated with early readmission (OR 0.94, 95% CI 0.64-1.37) -- more aggressive inpatient glucose management did not, by itself, raise or lower short-term readmission risk.",
+    "score": 5.480897035369717,
+    "rank": 2
+   },
+   {
+    "chunk_id": "cms_hrrp_0",
+    "source_id": "cms_hrrp",
+    "title": "Hospital Readmissions Reduction Program (HRRP)",
+    "authors": "Centers for Medicare & Medicaid Services",
+    "year": 2024,
+    "url": "https://www.cms.gov/Medicare/medicare-fee-for-service-payment/acuteinpatientPPS/readmissions-reduction-program",
+    "source_type": "policy",
+    "text": "The Hospital Readmissions Reduction Program (HRRP) is a Medicare value-based purchasing program that links hospital payment to quality of care. It encourages hospitals to improve discharge planning and care coordination so patients and caregivers are more involved in their discharge plans.",
+    "score": 3.2836537114850857,
+    "rank": 3
+   }
+  ],
+  "diag_3_group": [
+   {
+    "chunk_id": "singapore_2023_0",
+    "source_id": "singapore_2023",
+    "title": "Predictors of frequency of 1-year readmission in adult patients with diabetes",
+    "authors": "Soh JGS, Mukhopadhyay A, Mohankumar B, et al.",
+    "year": 2023,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10725424",
+    "source_type": "literature",
+    "text": "A zero-inflated negative binomial model of 1-year readmission frequency in adults with diabetes identified renal disease (1.60x expected readmissions, 95% CI 1.34-1.92) and peripheral vascular disease (1.42x, 95% CI 1.07-1.90) as the two comorbidities most associated with repeat readmission.",
+    "score": 1.580371241075215,
+    "rank": 10
+   },
+   {
+    "chunk_id": "drc_meta_2020_e001227_0",
+    "source_id": "drc_meta_2020_e001227",
+    "title": "Predictors of 30-day unplanned hospital readmission among adult patients with diabetes mellitus: a systematic review with meta-analysis",
+    "authors": "Soh JGS, Wong WP, Mukhopadhyay A, et al.",
+    "year": 2020,
+    "url": "https://drc.bmj.com/content/8/1/e001227",
+    "source_type": "literature",
+    "text": "A systematic review pooling 18 studies (covering 1 to 15 years of data collection, published 1998-2018) on 30-day unplanned readmission in adults with diabetes mellitus found heart failure (OR 1.81, 95% CI 1.67-1.96) and renal disease (OR 1.69, 95% CI 1.34-2.12) among the strongest comorbidity predictors.",
+    "score": 1.0528491246454679,
+    "rank": 17
+   }
+  ],
+  "discharge_disposition_id_label": []
+ },
+ "risk_summary": "The patient’s calibrated 30‑day readmission risk is 20.9%, which is higher than the cohort base rate of 11.3%.",
+ "sentences": [
+  {
+   "driver": "number_inpatient",
+   "text": "The patient’s two inpatient admissions in the year before this admission are consistent with evidence that a hospital discharge within 90 days before the index admission was associated with 76% higher odds of readmission (OR 1.76, 95% CI 1.64-1.89)",
+   "citations": [
+    "karunakaran_2018_1"
+   ],
+   "valid_citations": [
+    "karunakaran_2018_1"
+   ],
+   "lexical_overlap": 0.84,
+   "unsupported_numbers": [],
+   "entailment": 0.996,
+   "contradiction": 0.0,
+   "supported": true,
+   "raw_text": "The patient’s two inpatient admissions in the year before this admission are consistent with evidence that a hospital discharge within 90 days before the index admission was associated with 76% higher odds of readmission (OR 1.76, 95% CI 1.64‑1.89)"
+  }
+ ],
+ "checks": {
+  "structure_valid": false,
+  "structure_errors": [
+   "a drivers entry has no feature name",
+   "a drivers entry has no feature name",
+   "a drivers entry has no feature name",
+   "a drivers entry has no feature name",
+   "a drivers entry has no feature name",
+   "a drivers entry has no feature name",
+   "a drivers entry has no feature name",
+   "driver 'diag_3_group' has evidence but was not addressed"
+  ],
+  "numeric_consistent": true,
+  "numbers_grounded": true,
+  "states_risk": true,
+  "states_base_rate": true,
+  "treatment_directives": [],
+  "lexical_ratio": 1.0,
+  "entailment": "passed",
+  "entailed_ratio": 1.0,
+  "contradicted_sentences": 0,
+  "n_sentences": 1,
+  "fabricated_drugs": [],
+  "unsupported_known_drivers": [],
+  "first_attempt_passed": false,
+  "first_attempt": {
+   "parsed": true,
+   "structure_valid": false,
+   "numeric_consistent": true,
+   "entailment": "passed",
+   "reasons": [
+    "unknown driver 'diag__group'",
+    "driver 'diag_3_group' has evidence but was not addressed"
+   ]
+  },
+  "fallback": null
+ },
+ "failure_reasons": [
+  "a drivers entry has no feature name",
+  "a drivers entry has no feature name",
+  "a drivers entry has no feature name",
+  "a drivers entry has no feature name",
+  "a drivers entry has no feature name",
+  "a drivers entry has no feature name",
+  "a drivers entry has no feature name",
+  "driver 'diag_3_group' has evidence but was not addressed"
+ ],
+ "usage": {
+  "calls": 2,
+  "cache_hits": 0,
+  "input_tokens": 1040,
+  "cached_input_tokens": 0,
+  "output_tokens": 281,
+  "reasoning_tokens": 5,
+  "latency_s": 2.063,
+  "cost_usd": 0.000162,
+  "fresh_cost_usd": 0.000162
+ },
+ "trace_ms": {
+  "predict": 27.7,
+  "explain": 8.2,
+  "retrieve": 1.3,
+  "generate": 2067.3,
+  "check": 399.3,
+  "render": 0.0
+ },
+ "extra": {},
+ "request_id": "beb98fc64206",
+ "provider_note": null,
+ "queued_for_review": true
+}

@@ -1,0 +1,237 @@
+{
+ "patient_id": "enc_210748884",
+ "raw_risk": 0.5236794528632328,
+ "calibrated_risk": 0.1277955271565495,
+ "flagged_for_outreach": false,
+ "top_drivers": [
+  {
+   "feature": "discharge_disposition_id_label",
+   "value": "Discharged/transferred to SNF",
+   "shap_contribution": 0.2612774790880885
+  },
+  {
+   "feature": "time_in_hospital",
+   "value": 9.0,
+   "shap_contribution": 0.062227967598503346
+  },
+  {
+   "feature": "number_diagnoses",
+   "value": 9.0,
+   "shap_contribution": 0.03554484105283598
+  }
+ ],
+ "retrieved_context": [
+  {
+   "chunk_id": "karunakaran_2018_4",
+   "source_id": "karunakaran_2018",
+   "title": "Pre- and post-discharge risk factors for hospital readmission among patients with diabetes",
+   "authors": "Karunakaran A, Zhao H, Rubin DJ",
+   "year": 2018,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6082658",
+   "source_type": "literature",
+   "text": "Longer length of stay was associated with higher readmission odds (OR 1.14 per log-unit increase). The overall 30-day readmission rate in this cohort was 20.4%; the authors note these are retrospective associations, not proof of causation.",
+   "score": 6.546794313632007,
+   "rank": 1
+  },
+  {
+   "chunk_id": "drc_meta_2020_e001227_3",
+   "source_id": "drc_meta_2020_e001227",
+   "title": "Predictors of 30-day unplanned hospital readmission among adult patients with diabetes mellitus: a systematic review with meta-analysis",
+   "authors": "Soh JGS, Wong WP, Mukhopadhyay A, et al.",
+   "year": 2020,
+   "url": "https://drc.bmj.com/content/8/1/e001227",
+   "source_type": "literature",
+   "text": "Age, gender, and race were identified as contributing factors, but were consistently weaker predictors than comorbidity burden, insulin therapy, and insurance status. The authors suggest targeting diabetes self-management education at patients defined by these stronger-predictor groups.",
+   "score": 7.829328292573129,
+   "rank": 1
+  },
+  {
+   "chunk_id": "drc_meta_2020_e001227_2",
+   "source_id": "drc_meta_2020_e001227",
+   "title": "Predictors of 30-day unplanned hospital readmission among adult patients with diabetes mellitus: a systematic review with meta-analysis",
+   "authors": "Soh JGS, Wong WP, Mukhopadhyay A, et al.",
+   "year": 2020,
+   "url": "https://drc.bmj.com/content/8/1/e001227",
+   "source_type": "literature",
+   "text": "Insurance/payer status was also a comparatively strong predictor of readmission (OR 1.41, 95% CI 1.22-1.63), on par with comorbidity burden and insulin use.",
+   "score": 5.882818352947177,
+   "rank": 2
+  },
+  {
+   "chunk_id": "drc_2016_e000160_3",
+   "source_id": "drc_2016_e000160",
+   "title": "Risk factors for 30-day readmission following hypoglycemia-related emergency room and inpatient admissions",
+   "authors": "Emons MF, Bae JP, Hoogwerf BJ, et al.",
+   "year": 2016,
+   "url": "https://drc.bmj.com/content/4/1/e000160",
+   "source_type": "literature",
+   "text": "Young adults were at increased readmission risk even after adjusting for diabetes type and comorbidities; Medicaid-insured patients also had elevated adjusted risk, which the authors attribute in part to socioeconomic barriers to care access and coordination.",
+   "score": 2.794491329179773,
+   "rank": 3
+  }
+ ],
+ "narrative": "The patient’s 30‑day readmission risk is 12.8%, which is higher than the cohort base rate of 11.3%.\n\nContributing factor -- discharge_disposition_id_label = Discharged/transferred to SNF:\n  No directly relevant passage was retrieved for this factor.\n\nContributing factor -- time_in_hospital = 9.0:\n  Longer length of stay was associated with higher readmission odds (OR 1.14 per log-unit increase). (Karunakaran A, Zhao H, Rubin DJ, 2018)\n\nContributing factor -- number_diagnoses = 9.0:\n  Age, gender, and race were identified as contributing factors, but were consistently weaker predictors than comorbidity burden, insulin therapy, and insurance status. (Soh JGS, Wong WP, Mukhopadhyay A, et al., 2020)\n  Insurance/payer status was also a comparatively strong predictor of readmission (OR 1.41, 95% CI 1.22-1.63), on par with comorbidity burden and insulin use. (Soh JGS, Wong WP, Mukhopadhyay A, et al., 2020)\n\nThis summary is generated from retrieved sources only; it is a decision-support aid, not a clinical diagnosis, and should be reviewed by a clinician before acting on it.",
+ "grounded": true,
+ "grounded_ratio": 1.0,
+ "fabricated_drug_mentions": [],
+ "unsupported_known_drivers": [],
+ "provider_used": "groq:openai/gpt-oss-20b",
+ "retry_count": 1,
+ "base_rate": 0.11310884975989023,
+ "in_scope": true,
+ "scope_note": null,
+ "retrieved_by_driver": {
+  "discharge_disposition_id_label": [],
+  "time_in_hospital": [
+   {
+    "chunk_id": "karunakaran_2018_4",
+    "source_id": "karunakaran_2018",
+    "title": "Pre- and post-discharge risk factors for hospital readmission among patients with diabetes",
+    "authors": "Karunakaran A, Zhao H, Rubin DJ",
+    "year": 2018,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6082658",
+    "source_type": "literature",
+    "text": "Longer length of stay was associated with higher readmission odds (OR 1.14 per log-unit increase). The overall 30-day readmission rate in this cohort was 20.4%; the authors note these are retrospective associations, not proof of causation.",
+    "score": 6.546794313632007,
+    "rank": 1
+   }
+  ],
+  "number_diagnoses": [
+   {
+    "chunk_id": "drc_meta_2020_e001227_3",
+    "source_id": "drc_meta_2020_e001227",
+    "title": "Predictors of 30-day unplanned hospital readmission among adult patients with diabetes mellitus: a systematic review with meta-analysis",
+    "authors": "Soh JGS, Wong WP, Mukhopadhyay A, et al.",
+    "year": 2020,
+    "url": "https://drc.bmj.com/content/8/1/e001227",
+    "source_type": "literature",
+    "text": "Age, gender, and race were identified as contributing factors, but were consistently weaker predictors than comorbidity burden, insulin therapy, and insurance status. The authors suggest targeting diabetes self-management education at patients defined by these stronger-predictor groups.",
+    "score": 7.829328292573129,
+    "rank": 1
+   },
+   {
+    "chunk_id": "drc_meta_2020_e001227_2",
+    "source_id": "drc_meta_2020_e001227",
+    "title": "Predictors of 30-day unplanned hospital readmission among adult patients with diabetes mellitus: a systematic review with meta-analysis",
+    "authors": "Soh JGS, Wong WP, Mukhopadhyay A, et al.",
+    "year": 2020,
+    "url": "https://drc.bmj.com/content/8/1/e001227",
+    "source_type": "literature",
+    "text": "Insurance/payer status was also a comparatively strong predictor of readmission (OR 1.41, 95% CI 1.22-1.63), on par with comorbidity burden and insulin use.",
+    "score": 5.882818352947177,
+    "rank": 2
+   },
+   {
+    "chunk_id": "drc_2016_e000160_3",
+    "source_id": "drc_2016_e000160",
+    "title": "Risk factors for 30-day readmission following hypoglycemia-related emergency room and inpatient admissions",
+    "authors": "Emons MF, Bae JP, Hoogwerf BJ, et al.",
+    "year": 2016,
+    "url": "https://drc.bmj.com/content/4/1/e000160",
+    "source_type": "literature",
+    "text": "Young adults were at increased readmission risk even after adjusting for diabetes type and comorbidities; Medicaid-insured patients also had elevated adjusted risk, which the authors attribute in part to socioeconomic barriers to care access and coordination.",
+    "score": 2.794491329179773,
+    "rank": 3
+   }
+  ]
+ },
+ "risk_summary": "The patient’s 30‑day readmission risk is 12.8%, which is higher than the cohort base rate of 11.3%.",
+ "sentences": [
+  {
+   "driver": "time_in_hospital",
+   "text": "Longer length of stay was associated with higher readmission odds (OR 1.14 per log-unit increase).",
+   "citations": [
+    "karunakaran_2018_4"
+   ],
+   "valid_citations": [
+    "karunakaran_2018_4"
+   ],
+   "lexical_overlap": 1.0,
+   "unsupported_numbers": [],
+   "entailment": 0.989,
+   "contradiction": 0.0,
+   "supported": true
+  },
+  {
+   "driver": "number_diagnoses",
+   "text": "Age, gender, and race were identified as contributing factors, but were consistently weaker predictors than comorbidity burden, insulin therapy, and insurance status.",
+   "citations": [
+    "drc_meta_2020_e001227_3"
+   ],
+   "valid_citations": [
+    "drc_meta_2020_e001227_3"
+   ],
+   "lexical_overlap": 1.0,
+   "unsupported_numbers": [],
+   "entailment": 0.987,
+   "contradiction": 0.0,
+   "supported": true
+  },
+  {
+   "driver": "number_diagnoses",
+   "text": "Insurance/payer status was also a comparatively strong predictor of readmission (OR 1.41, 95% CI 1.22-1.63), on par with comorbidity burden and insulin use.",
+   "citations": [
+    "drc_meta_2020_e001227_2"
+   ],
+   "valid_citations": [
+    "drc_meta_2020_e001227_2"
+   ],
+   "lexical_overlap": 1.0,
+   "unsupported_numbers": [],
+   "entailment": 0.996,
+   "contradiction": 0.0,
+   "supported": true
+  }
+ ],
+ "checks": {
+  "structure_valid": true,
+  "structure_errors": [],
+  "numeric_consistent": true,
+  "numbers_grounded": true,
+  "states_risk": true,
+  "states_base_rate": true,
+  "treatment_directives": [],
+  "lexical_ratio": 1.0,
+  "entailment": "passed",
+  "entailed_ratio": 1.0,
+  "contradicted_sentences": 0,
+  "n_sentences": 3,
+  "fabricated_drugs": [],
+  "unsupported_known_drivers": [],
+  "first_attempt_passed": false,
+  "first_attempt": {
+   "parsed": false,
+   "structure_valid": false,
+   "numeric_consistent": false,
+   "entailment": "skipped",
+   "reasons": [
+    "output is not valid JSON (JSON is not an object)"
+   ]
+  },
+  "fallback": null
+ },
+ "failure_reasons": [],
+ "usage": {
+  "calls": 2,
+  "cache_hits": 0,
+  "input_tokens": 1195,
+  "cached_input_tokens": 0,
+  "output_tokens": 304,
+  "reasoning_tokens": 77,
+  "latency_s": 1.5,
+  "cost_usd": 0.000181,
+  "fresh_cost_usd": 0.000181
+ },
+ "trace_ms": {
+  "predict": 24.2,
+  "explain": 6.9,
+  "retrieve": 0.9,
+  "generate": 1504.5,
+  "check": 470.2,
+  "render": 0.0
+ },
+ "extra": {},
+ "request_id": "3a683e85e70d",
+ "provider_note": null,
+ "queued_for_review": false
+}

@@ -1,0 +1,241 @@
+{
+ "patient_id": "enc_173792916",
+ "raw_risk": 0.22701438279955408,
+ "calibrated_risk": 0.03757225433526012,
+ "flagged_for_outreach": false,
+ "top_drivers": [
+  {
+   "feature": "diabetesMed",
+   "value": "Yes",
+   "shap_contribution": 0.024353863363839198
+  },
+  {
+   "feature": "num_medications",
+   "value": 27.0,
+   "shap_contribution": 0.022367735052086668
+  },
+  {
+   "feature": "admission_source_id_label",
+   "value": "Emergency Room",
+   "shap_contribution": 0.010793083997320438
+  }
+ ],
+ "retrieved_context": [
+  {
+   "chunk_id": "wei_2013_1",
+   "source_id": "wei_2013",
+   "title": "Intensification of diabetes medication and risk for 30-day readmission",
+   "authors": "Wei NJ, Wexler DJ, Nathan DM, Grant RW",
+   "year": 2013,
+   "url": "https://divisionofresearch.kaiserpermanente.org/publications/intensification-of-diabetes-medication-and-risk-for-30-day-readmission",
+   "source_type": "literature",
+   "text": "Across the full cohort, intensifying diabetes medication during hospitalization was not associated with early readmission (OR 0.94, 95% CI 0.64-1.37) -- more aggressive inpatient glucose management did not, by itself, raise or lower short-term readmission risk.",
+   "score": 4.578845283682455,
+   "rank": 1
+  },
+  {
+   "chunk_id": "wei_2013_2",
+   "source_id": "wei_2013",
+   "title": "Intensification of diabetes medication and risk for 30-day readmission",
+   "authors": "Wei NJ, Wexler DJ, Nathan DM, Grant RW",
+   "year": 2013,
+   "url": "https://divisionofresearch.kaiserpermanente.org/publications/intensification-of-diabetes-medication-and-risk-for-30-day-readmission",
+   "source_type": "literature",
+   "text": "Among patients with poor baseline glycemic control (HbA1c at or above 8%), medication intensification during hospitalization was associated with significantly lower early readmission risk (adjusted OR 0.33, 95% CI 0.12-0.88).",
+   "score": 3.7515804701003956,
+   "rank": 2
+  },
+  {
+   "chunk_id": "singapore_2023_1",
+   "source_id": "singapore_2023",
+   "title": "Predictors of frequency of 1-year readmission in adult patients with diabetes",
+   "authors": "Soh JGS, Mukhopadhyay A, Mohankumar B, et al.",
+   "year": 2023,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10725424",
+   "source_type": "literature",
+   "text": "Each additional emergency department visit in the prior period was associated with a 27% increase in expected readmissions (95% CI 1.15-1.41); each additional medication was associated with a 5% increase per drug (95% CI 1.03-1.07).",
+   "score": 2.600052985125373,
+   "rank": 8
+  }
+ ],
+ "narrative": "The patient’s 30‑day readmission risk is 3.8%, which is well below the cohort base rate of 11.3%.\n\nContributing factor -- diabetesMed = Yes:\n  Although the patient was prescribed diabetes medication, the evidence shows that intensifying diabetes medication during hospitalization was not associated with early readmission (OR 0.94, 95% CI 0.64-1.37) in the full cohort. (Wei NJ, Wexler DJ, Nathan DM, Grant RW, 2013)\n  For patients with poor baseline glycemic control, medication intensification was associated with a significantly lower early readmission risk (adjusted OR 0.33, 95% CI 0.12-0.88). (Wei NJ, Wexler DJ, Nathan DM, Grant RW, 2013)\n\nContributing factor -- num_medications = 27.0:\n  The patient received 27 distinct medications during the stay, and the evidence indicates that each additional medication was associated with a 5% increase in expected readmissions (95% CI 1.03-1.07). (Soh JGS, Mukhopadhyay A, Mohankumar B, et al., 2023)\n\nContributing factor -- admission_source_id_label = Emergency Room:\n  No directly relevant passage was retrieved for this factor.\n\nThis summary is generated from retrieved sources only; it is a decision-support aid, not a clinical diagnosis, and should be reviewed by a clinician before acting on it.",
+ "grounded": true,
+ "grounded_ratio": 1.0,
+ "fabricated_drug_mentions": [],
+ "unsupported_known_drivers": [],
+ "provider_used": "groq:openai/gpt-oss-20b",
+ "retry_count": 0,
+ "base_rate": 0.11310884975989023,
+ "in_scope": true,
+ "scope_note": null,
+ "retrieved_by_driver": {
+  "diabetesMed": [
+   {
+    "chunk_id": "wei_2013_1",
+    "source_id": "wei_2013",
+    "title": "Intensification of diabetes medication and risk for 30-day readmission",
+    "authors": "Wei NJ, Wexler DJ, Nathan DM, Grant RW",
+    "year": 2013,
+    "url": "https://divisionofresearch.kaiserpermanente.org/publications/intensification-of-diabetes-medication-and-risk-for-30-day-readmission",
+    "source_type": "literature",
+    "text": "Across the full cohort, intensifying diabetes medication during hospitalization was not associated with early readmission (OR 0.94, 95% CI 0.64-1.37) -- more aggressive inpatient glucose management did not, by itself, raise or lower short-term readmission risk.",
+    "score": 6.971477567100484,
+    "rank": 1
+   },
+   {
+    "chunk_id": "wei_2013_2",
+    "source_id": "wei_2013",
+    "title": "Intensification of diabetes medication and risk for 30-day readmission",
+    "authors": "Wei NJ, Wexler DJ, Nathan DM, Grant RW",
+    "year": 2013,
+    "url": "https://divisionofresearch.kaiserpermanente.org/publications/intensification-of-diabetes-medication-and-risk-for-30-day-readmission",
+    "source_type": "literature",
+    "text": "Among patients with poor baseline glycemic control (HbA1c at or above 8%), medication intensification during hospitalization was associated with significantly lower early readmission risk (adjusted OR 0.33, 95% CI 0.12-0.88).",
+    "score": 3.7515804701003956,
+    "rank": 2
+   },
+   {
+    "chunk_id": "singapore_2023_1",
+    "source_id": "singapore_2023",
+    "title": "Predictors of frequency of 1-year readmission in adult patients with diabetes",
+    "authors": "Soh JGS, Mukhopadhyay A, Mohankumar B, et al.",
+    "year": 2023,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10725424",
+    "source_type": "literature",
+    "text": "Each additional emergency department visit in the prior period was associated with a 27% increase in expected readmissions (95% CI 1.15-1.41); each additional medication was associated with a 5% increase per drug (95% CI 1.03-1.07).",
+    "score": 2.600052985125373,
+    "rank": 9
+   }
+  ],
+  "num_medications": [
+   {
+    "chunk_id": "wei_2013_1",
+    "source_id": "wei_2013",
+    "title": "Intensification of diabetes medication and risk for 30-day readmission",
+    "authors": "Wei NJ, Wexler DJ, Nathan DM, Grant RW",
+    "year": 2013,
+    "url": "https://divisionofresearch.kaiserpermanente.org/publications/intensification-of-diabetes-medication-and-risk-for-30-day-readmission",
+    "source_type": "literature",
+    "text": "Across the full cohort, intensifying diabetes medication during hospitalization was not associated with early readmission (OR 0.94, 95% CI 0.64-1.37) -- more aggressive inpatient glucose management did not, by itself, raise or lower short-term readmission risk.",
+    "score": 4.578845283682455,
+    "rank": 1
+   },
+   {
+    "chunk_id": "wei_2013_2",
+    "source_id": "wei_2013",
+    "title": "Intensification of diabetes medication and risk for 30-day readmission",
+    "authors": "Wei NJ, Wexler DJ, Nathan DM, Grant RW",
+    "year": 2013,
+    "url": "https://divisionofresearch.kaiserpermanente.org/publications/intensification-of-diabetes-medication-and-risk-for-30-day-readmission",
+    "source_type": "literature",
+    "text": "Among patients with poor baseline glycemic control (HbA1c at or above 8%), medication intensification during hospitalization was associated with significantly lower early readmission risk (adjusted OR 0.33, 95% CI 0.12-0.88).",
+    "score": 3.7515804701003956,
+    "rank": 2
+   },
+   {
+    "chunk_id": "singapore_2023_1",
+    "source_id": "singapore_2023",
+    "title": "Predictors of frequency of 1-year readmission in adult patients with diabetes",
+    "authors": "Soh JGS, Mukhopadhyay A, Mohankumar B, et al.",
+    "year": 2023,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10725424",
+    "source_type": "literature",
+    "text": "Each additional emergency department visit in the prior period was associated with a 27% increase in expected readmissions (95% CI 1.15-1.41); each additional medication was associated with a 5% increase per drug (95% CI 1.03-1.07).",
+    "score": 2.600052985125373,
+    "rank": 8
+   }
+  ],
+  "admission_source_id_label": []
+ },
+ "risk_summary": "The patient’s 30‑day readmission risk is 3.8%, which is well below the cohort base rate of 11.3%.",
+ "sentences": [
+  {
+   "driver": "diabetesMed",
+   "text": "Although the patient was prescribed diabetes medication, the evidence shows that intensifying diabetes medication during hospitalization was not associated with early readmission (OR 0.94, 95% CI 0.64-1.37) in the full cohort.",
+   "citations": [
+    "wei_2013_1"
+   ],
+   "valid_citations": [
+    "wei_2013_1"
+   ],
+   "lexical_overlap": 0.864,
+   "unsupported_numbers": [],
+   "entailment": 0.958,
+   "contradiction": 0.001,
+   "supported": true
+  },
+  {
+   "driver": "diabetesMed",
+   "text": "For patients with poor baseline glycemic control, medication intensification was associated with a significantly lower early readmission risk (adjusted OR 0.33, 95% CI 0.12-0.88).",
+   "citations": [
+    "wei_2013_2"
+   ],
+   "valid_citations": [
+    "wei_2013_2"
+   ],
+   "lexical_overlap": 1.0,
+   "unsupported_numbers": [],
+   "entailment": 0.998,
+   "contradiction": 0.0,
+   "supported": true
+  },
+  {
+   "driver": "num_medications",
+   "text": "The patient received 27 distinct medications during the stay, and the evidence indicates that each additional medication was associated with a 5% increase in expected readmissions (95% CI 1.03-1.07).",
+   "citations": [
+    "singapore_2023_1"
+   ],
+   "valid_citations": [
+    "singapore_2023_1"
+   ],
+   "lexical_overlap": 0.81,
+   "unsupported_numbers": [],
+   "entailment": 0.996,
+   "contradiction": 0.0,
+   "supported": true
+  }
+ ],
+ "checks": {
+  "structure_valid": true,
+  "structure_errors": [],
+  "numeric_consistent": true,
+  "numbers_grounded": true,
+  "states_risk": true,
+  "states_base_rate": true,
+  "treatment_directives": [],
+  "lexical_ratio": 1.0,
+  "entailment": "passed",
+  "entailed_ratio": 1.0,
+  "contradicted_sentences": 0,
+  "n_sentences": 3,
+  "fabricated_drugs": [],
+  "unsupported_known_drivers": [],
+  "first_attempt_passed": true,
+  "first_attempt": null,
+  "fallback": null
+ },
+ "failure_reasons": [],
+ "usage": {
+  "calls": 1,
+  "cache_hits": 0,
+  "input_tokens": 1072,
+  "cached_input_tokens": 256,
+  "output_tokens": 300,
+  "reasoning_tokens": 43,
+  "latency_s": 11.13,
+  "cost_usd": 0.00017,
+  "fresh_cost_usd": 0.00017
+ },
+ "trace_ms": {
+  "predict": 27.8,
+  "explain": 7.2,
+  "retrieve": 1.0,
+  "generate": 11132.0,
+  "check": 343.3,
+  "render": 0.0
+ },
+ "extra": {},
+ "request_id": "79638a38c758",
+ "provider_note": null,
+ "queued_for_review": false
+}

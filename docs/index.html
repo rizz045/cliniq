@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClinIQ</title>
+<meta name="description" content="Explainable 30-day readmission risk with cited, guardrail-checked evidence. Research demo.">
+<style>
+  :root {
+    --bg: #f6f7f9; --panel: #ffffff; --text: #17202a; --muted: #5d6b7a; --line: #dfe3e8;
+    --accent: #2457c5; --accent-soft: #e8eefb; --ok: #1f7a4d; --ok-soft: #e4f4ec;
+    --bad: #b42318; --bad-soft: #fdecea; --warn: #8a5a00; --warn-soft: #fff4dc;
+    --bar: #c9d6f2; --on-accent: #ffffff; --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f1419; --panel: #161d24; --text: #e6ebf0; --muted: #94a3b3; --line: #2a343f;
+      --accent: #7aa2ff; --accent-soft: #1d2a45; --ok: #5fd39a; --ok-soft: #13301f;
+      --bad: #ff8a80; --bad-soft: #3a1714; --warn: #f0c060; --warn-soft: #362a10; --bar: #2f4370; --on-accent: #0f1419;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { padding: 20px 16px 8px; max-width: 1200px; margin: 0 auto; }
+  h1 { margin: 0; font-size: 1.5rem; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); margin: 4px 0 0; }
+  .pills { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .pill { font-size: 0.8rem; padding: 2px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+  .disclaimer { max-width: 1200px; margin: 8px auto 0; padding: 0 16px; color: var(--warn); font-size: 0.85rem; }
+  main { max-width: 1200px; margin: 0 auto; padding: 12px 16px 40px; display: grid; gap: 16px;
+         grid-template-columns: minmax(280px, 360px) minmax(0, 1fr); align-items: start; }
+  @media (max-width: 860px) { main { grid-template-columns: 1fr; } }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+  .card h2 { font-size: 0.95rem; margin: 0 0 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 3px; }
+  select, input[type=number] { width: 100%; padding: 7px 9px; border: 1px solid var(--line); border-radius: 8px;
+         background: var(--panel); color: var(--text); font: inherit; }
+  .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+  .fields .wide { grid-column: 1 / -1; }
+  .seg { display: flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin: 12px 0; }
+  .seg label { flex: 1; margin: 0; text-align: center; padding: 7px 4px; cursor: pointer; color: var(--text); font-size: 0.85rem; }
+  .seg input { position: absolute; opacity: 0; }
+  .seg input:checked + span { font-weight: 600; color: var(--accent); }
+  .seg label:has(input:checked) { background: var(--accent-soft); }
+  .seg label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: -2px; }
+  button.primary { width: 100%; padding: 10px; border: 0; border-radius: 8px; background: var(--accent); color: var(--on-accent);
+         font: inherit; font-weight: 600; cursor: pointer; }
+  button.primary:disabled { opacity: 0.6; cursor: progress; }
+  .results { display: grid; gap: 16px; }
+  .empty { color: var(--muted); text-align: center; padding: 48px 16px; }
+  .risk { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+  .risk .big { font-size: 2.6rem; font-weight: 700; line-height: 1; }
+  .meter { flex: 1; min-width: 200px; }
+  .track { position: relative; height: 12px; background: var(--line); border-radius: 6px; }
+  .fill { position: absolute; inset: 0 auto 0 0; background: var(--accent); border-radius: 6px; }
+  .tick { position: absolute; top: -5px; width: 2px; height: 22px; background: var(--text); }
+  .scale { position: relative; height: 1.2em; font-size: 0.75rem; color: var(--muted); margin-top: 6px; }
+  .scale span { position: absolute; top: 0; white-space: nowrap; }
+  .badge { display: inline-block; font-size: 0.78rem; padding: 2px 8px; border-radius: 6px; margin: 2px 4px 2px 0; }
+  .ok { background: var(--ok-soft); color: var(--ok); } .bad { background: var(--bad-soft); color: var(--bad); }
+  .warn { background: var(--warn-soft); color: var(--warn); } .neutral { background: var(--accent-soft); color: var(--accent); }
+  .driver { display: grid; grid-template-columns: minmax(0, 1fr) 120px; gap: 10px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line); }
+  .driver:last-child { border-bottom: 0; }
+  .driver code { font-family: var(--mono); font-size: 0.85rem; }
+  .shap { height: 8px; background: var(--bar); border-radius: 4px; }
+  .narr p { margin: 0 0 10px; }
+  .factor { margin: 14px 0 0; }
+  .factor h3 { font-size: 0.9rem; margin: 0 0 6px; font-family: var(--mono); font-weight: 600; }
+  .sentence { margin: 0 0 8px; padding-left: 12px; border-left: 3px solid var(--line); }
+  .sentence.supported { border-left-color: var(--ok); } .sentence.unsupported { border-left-color: var(--bad); }
+  .muted { color: var(--muted); }
+  .chip { font: inherit; font-size: 0.78rem; padding: 0 6px; margin-left: 4px; border: 1px solid var(--accent); color: var(--accent);
+          background: transparent; border-radius: 6px; cursor: pointer; }
+  .chip[aria-expanded=true] { background: var(--accent); color: var(--on-accent); }
+  .evidence { margin: 6px 0 2px; padding: 8px 10px; background: var(--accent-soft); border-radius: 8px; font-size: 0.88rem; }
+  .evidence a { color: var(--accent); }
+  .checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; }
+  .check { display: flex; justify-content: space-between; gap: 8px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; font-size: 0.88rem; }
+  ul.reasons { margin: 10px 0 0; padding-left: 18px; color: var(--bad); font-size: 0.88rem; }
+  .stages { display: flex; height: 14px; border-radius: 6px; overflow: hidden; margin: 6px 0; background: var(--line); }
+  .stages span { display: block; height: 100%; }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 0.8rem; color: var(--muted); }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
+  .kv { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 0.85rem; color: var(--muted); margin-top: 8px; }
+  .kv b { color: var(--text); font-weight: 600; }
+  details summary { cursor: pointer; color: var(--muted); font-size: 0.85rem; }
+  pre { overflow: auto; font-size: 0.78rem; background: var(--bg); padding: 10px; border-radius: 8px; max-height: 360px; }
+  .error { color: var(--bad); }
+  footer { max-width: 1200px; margin: 0 auto; padding: 0 16px 32px; color: var(--muted); font-size: 0.82rem; }
+  footer a { color: var(--accent); }
+</style>
+</head>
+<body>
+<header>
+  <h1>ClinIQ</h1>
+  <p class="sub">30-day readmission risk for patients with diabetes: a calibrated model, its top drivers, and an LLM-written explanation where every sentence must cite and be entailed by retrieved literature.</p>
+  <div class="pills" id="status" aria-live="polite"></div>
+</header>
+<p class="disclaimer">Research and portfolio demo on public 1999–2008 data. Not a validated clinical tool. Do not use it for patient care.</p>
+
+<main>
+  <section class="card" aria-labelledby="in-h">
+    <h2 id="in-h">Patient</h2>
+    <label for="sample">Start from a real test-set patient</label>
+    <select id="sample"></select>
+    <div class="fields" id="fields"></div>
+    <div class="seg" role="radiogroup" aria-label="Narrative generator">
+      <label><input type="radio" name="narrative" value="llm" checked><span id="llm-label">LLM</span></label>
+      <label><input type="radio" name="narrative" value="template"><span>Template (offline)</span></label>
+    </div>
+    <button class="primary" id="go">Assess</button>
+    <p class="muted" id="fields-note" style="font-size:0.8rem;margin:10px 0 0">Other fields keep the sample patient's recorded values. Edits are validated against the values the model was trained on.</p>
+  </section>
+
+  <section class="results" id="results" aria-live="polite">
+    <div class="card empty">Pick a patient and press <b>Assess</b>.</div>
+  </section>
+</main>
+<footer id="footer">Model: LightGBM + isotonic calibration, SHAP drivers. Evidence: curated corpus, BM25 + relevance gate. Guardrails: schema and citation validation, numeric consistency, treatment-directive filter, lexical overlap, NLI entailment.</footer>
+
+<script>window.CLINIQ_STATIC = {"repo": "https://github.com/rizz045/cliniq", "built": "2026-12-09"};</script>
+<script>
+"use strict";
+const EDITABLE = [
+  ["age_midpoint", "Age (years)"], ["time_in_hospital", "Days in hospital"],
+  ["number_inpatient", "Inpatient visits, prior year"], ["number_emergency", "ER visits, prior year"],
+  ["number_outpatient", "Outpatient visits, prior year"], ["num_medications", "Medications given"],
+  ["number_diagnoses", "Diagnoses recorded"], ["A1Cresult", "HbA1c result"], ["insulin", "Insulin"],
+  ["diag_1_group", "Primary diagnosis group"], ["discharge_disposition_id_label", "Discharge disposition", true],
+];
+const STAGE_COLORS = { predict: "#6c8cd5", explain: "#9b7bd4", retrieve: "#4fb3a9", generate: "#e0a03a", check: "#d76b6b", render: "#8a99a8" };
+let schema = null, samples = [], current = null;
+
+function el(tag, attrs = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v === null || v === undefined || v === false) continue;
+    if (k === "class") node.className = v;
+    else if (k === "style") node.style.cssText = v;
+    else if (k.startsWith("on")) node.addEventListener(k.slice(2), v);
+    else node.setAttribute(k, v === true ? "" : v);
+  }
+  for (const c of children.flat()) if (c !== null && c !== undefined) node.append(c.nodeType ? c : String(c));
+  return node;
+}
+const pct = (x, d = 1) => `${(x * 100).toFixed(d)}%`;
+const badge = (text, kind) => el("span", { class: `badge ${kind}` }, text);
+
+// Static mode (the GitHub Pages demo): scripts/build_static_demo.py sets window.CLINIQ_STATIC
+// and saves this API's real responses as JSON files, so each call maps to a file.
+const STATIC = window.CLINIQ_STATIC || null;
+function staticURL(url, opts) {
+  if (url === "/api/assess") {
+    const body = JSON.parse(opts.body);
+    return `data/assess/${body.patient_id}-${body.narrative}.json`;
+  }
+  return { "/health": "data/health.json", "/api/schema": "data/schema.json", "/api/samples": "data/samples.json" }[url];
+}
+
+async function getJSON(url, opts) {
+  const r = STATIC ? await fetch(staticURL(url, opts)) : await fetch(url, opts);
+  const body = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(typeof body.detail === "string" ? body.detail : JSON.stringify(body.detail || body));
+  return body;
+}
+
+async function init() {
+  const [health, sch, smp] = await Promise.all([getJSON("/health"), getJSON("/api/schema"), getJSON("/api/samples")]);
+  schema = sch; samples = smp;
+  const status = document.getElementById("status");
+  status.append(
+    el("span", { class: "pill" }, health.llm ? `LLM: ${health.llm}` : "LLM: not configured (template only)"),
+    el("span", { class: "pill" }, health.entailment_model ? `NLI: ${health.entailment_model.split("/").pop()}` : "NLI: off"),
+  );
+  document.getElementById("llm-label").textContent = health.llm ? health.llm.split(":").pop() : "LLM (unavailable)";
+  if (STATIC) {
+    status.append(el("span", { class: "pill" }, `Static demo: responses precomputed ${STATIC.built}`));
+    document.getElementById("fields-note").replaceChildren(
+      "Static demo: each result was precomputed by the real API for these test-set patients, so the fields are read-only. ",
+      el("a", { href: STATIC.repo }, "Run it locally"), " to edit them and call the model live.");
+    document.getElementById("footer").append(" ", el("a", { href: STATIC.repo }, "Source, evaluation and design notes"), ".");
+  }
+  const sel = document.getElementById("sample");
+  samples.forEach((s, i) => sel.append(el("option", { value: i }, s.label)));
+  sel.addEventListener("change", () => loadSample(+sel.value));
+  loadSample(0);
+}
+
+function loadSample(i) {
+  current = structuredClone(samples[i].patient);
+  const box = document.getElementById("fields");
+  box.replaceChildren();
+  for (const [key, label, wide] of EDITABLE) {
+    const id = `f-${key}`;
+    let input;
+    if (schema.categorical[key]) {
+      input = el("select", { id, disabled: Boolean(STATIC) }, el("option", { value: "" }, "(not recorded)"),
+        schema.categorical[key].map((v) => el("option", { value: v, selected: current[key] === v }, v)));
+    } else {
+      const lim = schema.numeric[key];
+      input = el("input", { id, type: "number", min: lim.min, max: lim.max, step: "1", value: current[key] ?? "", disabled: Boolean(STATIC) });
+    }
+    input.addEventListener("change", () => {
+      const v = input.value;
+      current[key] = v === "" ? null : schema.categorical[key] ? v : Number(v);
+    });
+    box.append(el("div", { class: wide ? "wide" : "" }, el("label", { for: id }, label), input));
+  }
+}
+
+async function assess() {
+  const btn = document.getElementById("go");
+  const out = document.getElementById("results");
+  btn.disabled = true; btn.textContent = "Assessing…";
+  try {
+    const narrative = document.querySelector("input[name=narrative]:checked").value;
+    const sample = samples[+document.getElementById("sample").value];
+    const res = await getJSON("/api/assess", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ patient: current, patient_id: sample.encounter_id, narrative }),
+    });
+    render(res);
+  } catch (e) {
+    out.replaceChildren(el("div", { class: "card error" }, `Request failed: ${e.message}`));
+  } finally {
+    btn.disabled = false; btn.textContent = "Assess";
+  }
+}
+
+function render(r) {
+  const out = document.getElementById("results");
+  const chunks = Object.fromEntries(r.retrieved_context.map((c) => [c.chunk_id, c]));
+  const scale = Math.max(0.5, Math.ceil(Math.max(r.calibrated_risk, r.base_rate) * 1.4 * 10) / 10);
+
+  const riskCard = el("div", { class: "card" }, el("h2", {}, "Risk"),
+    el("div", { class: "risk" },
+      el("div", {}, el("div", { class: "big" }, pct(r.calibrated_risk)), el("div", { class: "muted" }, "30-day readmission")),
+      el("div", { class: "meter" },
+        el("div", { class: "track", role: "img", "aria-label": `Risk ${pct(r.calibrated_risk)} versus base rate ${pct(r.base_rate)}` },
+          el("div", { class: "fill", style: `width:${(r.calibrated_risk / scale) * 100}%` }),
+          el("div", { class: "tick", style: `left:${(r.base_rate / scale) * 100}%`, title: "cohort base rate" })),
+        el("div", { class: "scale" },
+          el("span", { style: "left:0" }, "0%"),
+          el("span", { style: `left:${(r.base_rate / scale) * 100}%;transform:translateX(-50%)` }, `base rate ${pct(r.base_rate)}`),
+          el("span", { style: "right:0" }, pct(scale, 0))))),
+    el("div", { style: "margin-top:10px" },
+      r.flagged_for_outreach ? badge("Flagged for outreach (top 20% capacity)", "warn") : badge("Not flagged for outreach", "neutral"),
+      r.in_scope ? null : badge("Out of validated scope", "bad")),
+    r.scope_note ? el("p", { class: "muted", style: "margin:8px 0 0" }, r.scope_note) : null);
+
+  const maxShap = Math.max(...r.top_drivers.map((d) => Math.abs(d.shap_contribution)), 1e-9);
+  const driversCard = el("div", { class: "card" }, el("h2", {}, "Top drivers (SHAP)"),
+    r.top_drivers.map((d) => el("div", { class: "driver" },
+      el("div", {}, el("code", {}, d.feature), " = ", el("b", {}, d.value === null ? "not recorded" : String(d.value))),
+      el("div", { title: `SHAP ${d.shap_contribution.toFixed(3)}` },
+        el("div", { class: "shap", style: `width:${(Math.abs(d.shap_contribution) / maxShap) * 100}%` })))));
+
+  const narr = el("div", { class: "narr" }, el("p", {}, r.risk_summary));
+  for (const d of r.top_drivers) {
+    const sents = r.sentences.filter((s) => s.driver === d.feature);
+    const block = el("div", { class: "factor" }, el("h3", {}, `${d.feature} = ${d.value ?? "not recorded"}`));
+    if (!sents.length) block.append(el("p", { class: "sentence muted" }, (r.retrieved_by_driver[d.feature] || []).length
+      ? "Passages were retrieved for this factor, but the generated explanation does not address it."
+      : "No directly relevant passage was retrieved for this factor."));
+    sents.forEach((s, si) => {
+      const cls = s.supported === true ? "supported" : s.supported === false ? "unsupported" : "";
+      const p = el("p", { class: `sentence ${cls}` }, s.text);
+      const panel = el("div", { hidden: true });
+      s.valid_citations.forEach((cid, ci) => {
+        const c = chunks[cid];
+        const chip = el("button", { class: "chip", type: "button", "aria-expanded": "false", "aria-controls": `ev-${d.feature}-${si}` },
+          `${c.authors.split(",")[0]} ${c.year}`);
+        chip.addEventListener("click", () => {
+          const open = chip.getAttribute("aria-expanded") === "true";
+          p.querySelectorAll(".chip").forEach((x) => x.setAttribute("aria-expanded", "false"));
+          if (open) { panel.hidden = true; return; }
+          chip.setAttribute("aria-expanded", "true");
+          panel.replaceChildren(el("div", { class: "evidence" },
+            el("div", {}, el("b", {}, `${c.authors} (${c.year}). `), c.title, " ", el("a", { href: c.url, target: "_blank", rel: "noopener" }, "source")),
+            el("div", { style: "margin-top:4px" }, `“${c.text}”`)));
+          panel.hidden = false;
+        });
+        p.append(chip);
+      });
+      if (s.entailment !== null && s.entailment !== undefined)
+        p.append(" ", badge(`${s.supported ? "entailed" : "not entailed"} ${s.entailment.toFixed(2)}`, s.supported ? "ok" : "bad"));
+      panel.id = `ev-${d.feature}-${si}`;
+      block.append(p, panel);
+    });
+    narr.append(block);
+  }
+  narr.append(el("p", { class: "muted", style: "margin-top:14px;font-size:0.85rem" },
+    "This summary is generated from retrieved sources only; it is a decision-support aid, not a clinical diagnosis, and should be reviewed by a clinician before acting on it."));
+  const narrCard = el("div", { class: "card" }, el("h2", {}, `Explanation · ${r.provider_used}`),
+    r.provider_note ? el("p", { class: "badge warn", style: "display:block;margin-bottom:10px" }, r.provider_note) : null, narr);
+
+  const c = r.checks;
+  const item = (name, pass, detail) => el("div", { class: "check" }, el("span", {}, name),
+    pass === null ? badge(detail || "skipped", "neutral") : badge(detail || (pass ? "pass" : "fail"), pass ? "ok" : "bad"));
+  const guardCard = el("div", { class: "card" }, el("h2", {}, "Guardrails"),
+    el("div", { style: "margin-bottom:10px" }, r.grounded ? badge("All checks passed", "ok") : badge("Flagged for clinician review", "bad"),
+      r.retry_count ? badge(`retried ${r.retry_count}×`, "warn") : null, r.queued_for_review ? badge("added to review queue", "warn") : null),
+    el("div", { class: "checks" },
+      item("Structured output & citation IDs", c.structure_valid),
+      item("Numbers match the model", c.numeric_consistent),
+      item("No treatment directives", !c.treatment_directives.length),
+      item("Lexical overlap", c.lexical_ratio >= 0.8, `${pct(c.lexical_ratio, 0)} of sentences`),
+      item("Numbers found in sources", c.numbers_grounded),
+      item("NLI entailment", c.entailment === "skipped" ? null : c.entailment === "passed",
+        c.entailment === "skipped" ? "skipped" : `${c.entailment}${c.entailed_ratio !== null ? ` · ${pct(c.entailed_ratio, 0)}` : ""}`),
+      item("No unsupported drug names", !r.fabricated_drug_mentions.length)),
+    r.failure_reasons.length ? el("ul", { class: "reasons" }, r.failure_reasons.map((x) => el("li", {}, x))) : null);
+
+  const total = Object.values(r.trace_ms).reduce((a, b) => a + b, 0);
+  const u = r.usage || {};
+  const teleCard = el("div", { class: "card" }, el("h2", {}, "Telemetry"),
+    el("div", { class: "stages", role: "img", "aria-label": `Total ${total.toFixed(0)} ms` },
+      Object.entries(r.trace_ms).map(([k, v]) => el("span", { style: `width:${(v / total) * 100}%;background:${STAGE_COLORS[k] || "#999"}`, title: `${k} ${v} ms` }))),
+    el("div", { class: "legend" }, Object.entries(r.trace_ms).map(([k, v]) => el("span", {}, el("i", { style: `background:${STAGE_COLORS[k] || "#999"}` }), `${k} ${Math.round(v)} ms`))),
+    el("div", { class: "kv" },
+      el("span", {}, "total ", el("b", {}, `${Math.round(total)} ms`)),
+      el("span", {}, "tokens ", el("b", {}, `${u.input_tokens ?? 0} in / ${u.output_tokens ?? 0} out`)),
+      el("span", {}, "cost ", el("b", {}, u.cost_usd === null || u.cost_usd === undefined ? "n/a" : `$${u.cost_usd.toFixed(5)}`)),
+      u.cache_hits ? el("span", {}, el("b", {}, "cached response")) : null,
+      el("span", {}, "request ", el("b", {}, r.request_id))),
+    el("details", { style: "margin-top:10px" }, el("summary", {}, "Raw JSON"), el("pre", {}, JSON.stringify(r, null, 2))));
+
+  out.replaceChildren(riskCard, narrCard, guardCard, driversCard, teleCard);
+}
+
+document.getElementById("go").addEventListener("click", assess);
+// ?sample=N picks a sample patient and ?run assesses it on load (shareable links, screenshots).
+init().then(() => {
+  const params = new URLSearchParams(location.search);
+  const n = Number(params.get("sample"));
+  if (Number.isInteger(n) && n >= 1 && n <= samples.length) {
+    document.getElementById("sample").value = String(n - 1);
+    loadSample(n - 1);
+  }
+  if (params.get("narrative") === "template") document.querySelector("input[value=template]").checked = true;
+  if (params.has("run")) assess();
+}).catch((e) => {
+  document.getElementById("results").replaceChildren(el("div", { class: "card error" }, `Could not load the demo: ${e.message}`));
+});
+</script>
+</body>
+</html>

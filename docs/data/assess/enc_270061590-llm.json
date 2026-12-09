@@ -1,0 +1,267 @@
+{
+ "patient_id": "enc_270061590",
+ "raw_risk": 0.4329026765506038,
+ "calibrated_risk": 0.0943994364212751,
+ "flagged_for_outreach": false,
+ "top_drivers": [
+  {
+   "feature": "number_emergency",
+   "value": 2.0,
+   "shap_contribution": 0.17149270112541745
+  },
+  {
+   "feature": "insulin",
+   "value": "Up",
+   "shap_contribution": 0.1257511727371485
+  },
+  {
+   "feature": "diag_2_group",
+   "value": "Diabetes",
+   "shap_contribution": 0.06523451335046714
+  }
+ ],
+ "retrieved_context": [
+  {
+   "chunk_id": "wei_2013_0",
+   "source_id": "wei_2013",
+   "title": "Intensification of diabetes medication and risk for 30-day readmission",
+   "authors": "Wei NJ, Wexler DJ, Nathan DM, Grant RW",
+   "year": 2013,
+   "url": "https://divisionofresearch.kaiserpermanente.org/publications/intensification-of-diabetes-medication-and-risk-for-30-day-readmission",
+   "source_type": "literature",
+   "text": "In a retrospective study of 1,949 adults with type 2 diabetes admitted to hospital between 2007 and 2009, about one in six patients (17%) had an early readmission or emergency department visit.",
+   "score": 6.630555177262217,
+   "rank": 1
+  },
+  {
+   "chunk_id": "drc_2016_e000160_1",
+   "source_id": "drc_2016_e000160",
+   "title": "Risk factors for 30-day readmission following hypoglycemia-related emergency room and inpatient admissions",
+   "authors": "Emons MF, Bae JP, Hoogwerf BJ, et al.",
+   "year": 2016,
+   "url": "https://drc.bmj.com/content/4/1/e000160",
+   "source_type": "literature",
+   "text": "Insulin-related hypoglycemia accounted for an estimated 97,000 emergency department visits per year in the US (2007-2011); roughly one-third of those ED visits led to hospitalization.",
+   "score": 5.740176493191069,
+   "rank": 2
+  },
+  {
+   "chunk_id": "engagement_2013_0",
+   "source_id": "engagement_2013",
+   "title": "Patterns of engagement with the health care system and risk of subsequent hospitalization amongst patients with diabetes",
+   "authors": "Ronksley PE, Ravani P, Sanmartin C, et al.",
+   "year": 2013,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3851786",
+   "source_type": "literature",
+   "text": "In a cohort of 33,811 adults with diabetes, 32.8% had a subsequent all-cause hospitalization within a mean follow-up of 0.68 years; each emergency department visit in the prior year was associated with a 4% higher risk of subsequent hospitalization (adjusted HR 1.04, 95% CI 1.03-1.05).",
+   "score": 5.32706715677773,
+   "rank": 3
+  },
+  {
+   "chunk_id": "drc_meta_2020_e001227_1",
+   "source_id": "drc_meta_2020_e001227",
+   "title": "Predictors of 30-day unplanned hospital readmission among adult patients with diabetes mellitus: a systematic review with meta-analysis",
+   "authors": "Soh JGS, Wong WP, Mukhopadhyay A, et al.",
+   "year": 2020,
+   "url": "https://drc.bmj.com/content/8/1/e001227",
+   "source_type": "literature",
+   "text": "Insulin therapy was associated with higher odds of readmission (OR 1.45, 95% CI 1.24-1.71) across the pooled studies.",
+   "score": 5.685092071003884,
+   "rank": 1
+  },
+  {
+   "chunk_id": "drc_meta_2020_e001227_3",
+   "source_id": "drc_meta_2020_e001227",
+   "title": "Predictors of 30-day unplanned hospital readmission among adult patients with diabetes mellitus: a systematic review with meta-analysis",
+   "authors": "Soh JGS, Wong WP, Mukhopadhyay A, et al.",
+   "year": 2020,
+   "url": "https://drc.bmj.com/content/8/1/e001227",
+   "source_type": "literature",
+   "text": "Age, gender, and race were identified as contributing factors, but were consistently weaker predictors than comorbidity burden, insulin therapy, and insurance status. The authors suggest targeting diabetes self-management education at patients defined by these stronger-predictor groups.",
+   "score": 4.7779478570326495,
+   "rank": 2
+  },
+  {
+   "chunk_id": "drc_meta_2020_e001227_2",
+   "source_id": "drc_meta_2020_e001227",
+   "title": "Predictors of 30-day unplanned hospital readmission among adult patients with diabetes mellitus: a systematic review with meta-analysis",
+   "authors": "Soh JGS, Wong WP, Mukhopadhyay A, et al.",
+   "year": 2020,
+   "url": "https://drc.bmj.com/content/8/1/e001227",
+   "source_type": "literature",
+   "text": "Insurance/payer status was also a comparatively strong predictor of readmission (OR 1.41, 95% CI 1.22-1.63), on par with comorbidity burden and insulin use.",
+   "score": 2.5063747027308514,
+   "rank": 9
+  }
+ ],
+ "narrative": "The patient’s 30‑day readmission risk is 9.4%, which is lower than the cohort base rate of 11.3%.\n\nContributing factor -- number_emergency = 2.0:\n  The patient had 2 emergency department visits in the year before this admission, and each ED visit in the prior year was associated with a 4% higher risk of subsequent hospitalization (adjusted HR 1.04, 95% CI 1.03-1.05). (Ronksley PE, Ravani P, Sanmartin C, et al., 2013)\n\nContributing factor -- insulin = Up:\n  Passages were retrieved for this factor, but the generated explanation does not address it.\n\nContributing factor -- diag_2_group = Diabetes:\n  No directly relevant passage was retrieved for this factor.\n\nThis summary is generated from retrieved sources only; it is a decision-support aid, not a clinical diagnosis, and should be reviewed by a clinician before acting on it.",
+ "grounded": false,
+ "grounded_ratio": 1.0,
+ "fabricated_drug_mentions": [],
+ "unsupported_known_drivers": [],
+ "provider_used": "groq:openai/gpt-oss-20b",
+ "retry_count": 1,
+ "base_rate": 0.11310884975989023,
+ "in_scope": true,
+ "scope_note": null,
+ "retrieved_by_driver": {
+  "number_emergency": [
+   {
+    "chunk_id": "wei_2013_0",
+    "source_id": "wei_2013",
+    "title": "Intensification of diabetes medication and risk for 30-day readmission",
+    "authors": "Wei NJ, Wexler DJ, Nathan DM, Grant RW",
+    "year": 2013,
+    "url": "https://divisionofresearch.kaiserpermanente.org/publications/intensification-of-diabetes-medication-and-risk-for-30-day-readmission",
+    "source_type": "literature",
+    "text": "In a retrospective study of 1,949 adults with type 2 diabetes admitted to hospital between 2007 and 2009, about one in six patients (17%) had an early readmission or emergency department visit.",
+    "score": 6.630555177262217,
+    "rank": 1
+   },
+   {
+    "chunk_id": "drc_2016_e000160_1",
+    "source_id": "drc_2016_e000160",
+    "title": "Risk factors for 30-day readmission following hypoglycemia-related emergency room and inpatient admissions",
+    "authors": "Emons MF, Bae JP, Hoogwerf BJ, et al.",
+    "year": 2016,
+    "url": "https://drc.bmj.com/content/4/1/e000160",
+    "source_type": "literature",
+    "text": "Insulin-related hypoglycemia accounted for an estimated 97,000 emergency department visits per year in the US (2007-2011); roughly one-third of those ED visits led to hospitalization.",
+    "score": 5.740176493191069,
+    "rank": 2
+   },
+   {
+    "chunk_id": "engagement_2013_0",
+    "source_id": "engagement_2013",
+    "title": "Patterns of engagement with the health care system and risk of subsequent hospitalization amongst patients with diabetes",
+    "authors": "Ronksley PE, Ravani P, Sanmartin C, et al.",
+    "year": 2013,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3851786",
+    "source_type": "literature",
+    "text": "In a cohort of 33,811 adults with diabetes, 32.8% had a subsequent all-cause hospitalization within a mean follow-up of 0.68 years; each emergency department visit in the prior year was associated with a 4% higher risk of subsequent hospitalization (adjusted HR 1.04, 95% CI 1.03-1.05).",
+    "score": 5.32706715677773,
+    "rank": 3
+   }
+  ],
+  "insulin": [
+   {
+    "chunk_id": "drc_meta_2020_e001227_1",
+    "source_id": "drc_meta_2020_e001227",
+    "title": "Predictors of 30-day unplanned hospital readmission among adult patients with diabetes mellitus: a systematic review with meta-analysis",
+    "authors": "Soh JGS, Wong WP, Mukhopadhyay A, et al.",
+    "year": 2020,
+    "url": "https://drc.bmj.com/content/8/1/e001227",
+    "source_type": "literature",
+    "text": "Insulin therapy was associated with higher odds of readmission (OR 1.45, 95% CI 1.24-1.71) across the pooled studies.",
+    "score": 5.685092071003884,
+    "rank": 1
+   },
+   {
+    "chunk_id": "drc_meta_2020_e001227_3",
+    "source_id": "drc_meta_2020_e001227",
+    "title": "Predictors of 30-day unplanned hospital readmission among adult patients with diabetes mellitus: a systematic review with meta-analysis",
+    "authors": "Soh JGS, Wong WP, Mukhopadhyay A, et al.",
+    "year": 2020,
+    "url": "https://drc.bmj.com/content/8/1/e001227",
+    "source_type": "literature",
+    "text": "Age, gender, and race were identified as contributing factors, but were consistently weaker predictors than comorbidity burden, insulin therapy, and insurance status. The authors suggest targeting diabetes self-management education at patients defined by these stronger-predictor groups.",
+    "score": 4.7779478570326495,
+    "rank": 2
+   },
+   {
+    "chunk_id": "drc_meta_2020_e001227_2",
+    "source_id": "drc_meta_2020_e001227",
+    "title": "Predictors of 30-day unplanned hospital readmission among adult patients with diabetes mellitus: a systematic review with meta-analysis",
+    "authors": "Soh JGS, Wong WP, Mukhopadhyay A, et al.",
+    "year": 2020,
+    "url": "https://drc.bmj.com/content/8/1/e001227",
+    "source_type": "literature",
+    "text": "Insurance/payer status was also a comparatively strong predictor of readmission (OR 1.41, 95% CI 1.22-1.63), on par with comorbidity burden and insulin use.",
+    "score": 2.5063747027308514,
+    "rank": 9
+   }
+  ],
+  "diag_2_group": []
+ },
+ "risk_summary": "The patient’s 30‑day readmission risk is 9.4%, which is lower than the cohort base rate of 11.3%.",
+ "sentences": [
+  {
+   "driver": "number_emergency",
+   "text": "The patient had 2 emergency department visits in the year before this admission, and each ED visit in the prior year was associated with a 4% higher risk of subsequent hospitalization (adjusted HR 1.04, 95% CI 1.03-1.05).",
+   "citations": [
+    "engagement_2013_0"
+   ],
+   "valid_citations": [
+    "engagement_2013_0"
+   ],
+   "lexical_overlap": 0.962,
+   "unsupported_numbers": [],
+   "entailment": 0.995,
+   "contradiction": 0.0,
+   "supported": true
+  }
+ ],
+ "checks": {
+  "structure_valid": false,
+  "structure_errors": [
+   "a drivers entry has no feature name",
+   "a drivers entry has no feature name",
+   "a drivers entry has no feature name",
+   "a drivers entry has no feature name",
+   "driver 'insulin' has evidence but was not addressed"
+  ],
+  "numeric_consistent": true,
+  "numbers_grounded": true,
+  "states_risk": true,
+  "states_base_rate": true,
+  "treatment_directives": [],
+  "lexical_ratio": 1.0,
+  "entailment": "passed",
+  "entailed_ratio": 1.0,
+  "contradicted_sentences": 0,
+  "n_sentences": 1,
+  "fabricated_drugs": [],
+  "unsupported_known_drivers": [],
+  "first_attempt_passed": false,
+  "first_attempt": {
+   "parsed": true,
+   "structure_valid": true,
+   "numeric_consistent": true,
+   "entailment": "failed",
+   "reasons": [
+    "sentence is not supported by its cited passage(s): 'Insulin therapy was associated with higher odds of readmission (OR 1.45, 95% CI 1.24-1.71), which aligns with the patient’s insulin increase during the stay.'"
+   ]
+  },
+  "fallback": null
+ },
+ "failure_reasons": [
+  "a drivers entry has no feature name",
+  "a drivers entry has no feature name",
+  "a drivers entry has no feature name",
+  "a drivers entry has no feature name",
+  "driver 'insulin' has evidence but was not addressed"
+ ],
+ "usage": {
+  "calls": 2,
+  "cache_hits": 0,
+  "input_tokens": 1039,
+  "cached_input_tokens": 0,
+  "output_tokens": 326,
+  "reasoning_tokens": 78,
+  "latency_s": 24.656,
+  "cost_usd": 0.000176,
+  "fresh_cost_usd": 0.000176
+ },
+ "trace_ms": {
+  "predict": 25.5,
+  "explain": 6.8,
+  "retrieve": 0.7,
+  "generate": 24663.3,
+  "check": 465.0,
+  "render": 0.0
+ },
+ "extra": {},
+ "request_id": "c0c4e6f8d5e2",
+ "provider_note": null,
+ "queued_for_review": true
+}

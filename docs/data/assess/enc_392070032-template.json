@@ -1,0 +1,238 @@
+{
+ "patient_id": "enc_392070032",
+ "raw_risk": 0.4904717441887409,
+ "calibrated_risk": 0.11610486891385768,
+ "flagged_for_outreach": false,
+ "top_drivers": [
+  {
+   "feature": "discharge_disposition_id_label",
+   "value": "Discharged/transferred to SNF",
+   "shap_contribution": 0.37577642996030997
+  },
+  {
+   "feature": "diag_1_group",
+   "value": "Circulatory",
+   "shap_contribution": 0.08289573861799023
+  },
+  {
+   "feature": "num_medications",
+   "value": 20.0,
+   "shap_contribution": 0.04481677845822454
+  }
+ ],
+ "retrieved_context": [
+  {
+   "chunk_id": "drc_meta_2020_e001227_0",
+   "source_id": "drc_meta_2020_e001227",
+   "title": "Predictors of 30-day unplanned hospital readmission among adult patients with diabetes mellitus: a systematic review with meta-analysis",
+   "authors": "Soh JGS, Wong WP, Mukhopadhyay A, et al.",
+   "year": 2020,
+   "url": "https://drc.bmj.com/content/8/1/e001227",
+   "source_type": "literature",
+   "text": "A systematic review pooling 18 studies (covering 1 to 15 years of data collection, published 1998-2018) on 30-day unplanned readmission in adults with diabetes mellitus found heart failure (OR 1.81, 95% CI 1.67-1.96) and renal disease (OR 1.69, 95% CI 1.34-2.12) among the strongest comorbidity predictors.",
+   "score": 1.0528491246454679,
+   "rank": 17
+  },
+  {
+   "chunk_id": "cms_hrrp_3",
+   "source_id": "cms_hrrp",
+   "title": "Hospital Readmissions Reduction Program (HRRP)",
+   "authors": "Centers for Medicare & Medicaid Services",
+   "year": 2024,
+   "url": "https://www.cms.gov/Medicare/medicare-fee-for-service-payment/acuteinpatientPPS/readmissions-reduction-program",
+   "source_type": "policy",
+   "text": "HRRP measures currently cover acute myocardial infarction, COPD, heart failure, pneumonia, coronary artery bypass graft (CABG) surgery, and elective primary total hip and/or total knee arthroplasty.",
+   "score": 0.0,
+   "rank": 30
+  },
+  {
+   "chunk_id": "wei_2013_1",
+   "source_id": "wei_2013",
+   "title": "Intensification of diabetes medication and risk for 30-day readmission",
+   "authors": "Wei NJ, Wexler DJ, Nathan DM, Grant RW",
+   "year": 2013,
+   "url": "https://divisionofresearch.kaiserpermanente.org/publications/intensification-of-diabetes-medication-and-risk-for-30-day-readmission",
+   "source_type": "literature",
+   "text": "Across the full cohort, intensifying diabetes medication during hospitalization was not associated with early readmission (OR 0.94, 95% CI 0.64-1.37) -- more aggressive inpatient glucose management did not, by itself, raise or lower short-term readmission risk.",
+   "score": 4.578845283682455,
+   "rank": 1
+  },
+  {
+   "chunk_id": "wei_2013_2",
+   "source_id": "wei_2013",
+   "title": "Intensification of diabetes medication and risk for 30-day readmission",
+   "authors": "Wei NJ, Wexler DJ, Nathan DM, Grant RW",
+   "year": 2013,
+   "url": "https://divisionofresearch.kaiserpermanente.org/publications/intensification-of-diabetes-medication-and-risk-for-30-day-readmission",
+   "source_type": "literature",
+   "text": "Among patients with poor baseline glycemic control (HbA1c at or above 8%), medication intensification during hospitalization was associated with significantly lower early readmission risk (adjusted OR 0.33, 95% CI 0.12-0.88).",
+   "score": 3.7515804701003956,
+   "rank": 2
+  },
+  {
+   "chunk_id": "singapore_2023_1",
+   "source_id": "singapore_2023",
+   "title": "Predictors of frequency of 1-year readmission in adult patients with diabetes",
+   "authors": "Soh JGS, Mukhopadhyay A, Mohankumar B, et al.",
+   "year": 2023,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10725424",
+   "source_type": "literature",
+   "text": "Each additional emergency department visit in the prior period was associated with a 27% increase in expected readmissions (95% CI 1.15-1.41); each additional medication was associated with a 5% increase per drug (95% CI 1.03-1.07).",
+   "score": 2.600052985125373,
+   "rank": 8
+  }
+ ],
+ "narrative": "Estimated 30-day readmission risk: 11.6% (cohort base rate: 11.3%).\n\nContributing factor -- discharge_disposition_id_label = Discharged/transferred to SNF:\n  No directly relevant passage was retrieved for this factor.\n\nContributing factor -- diag_1_group = Circulatory:\n  \"A systematic review pooling 18 studies (covering 1 to 15 years of data collection, published 1998-2018) on 30-day unplanned readmission in adults with diabetes mellitus found heart failure (OR 1.81, 95% CI 1.67-1.96) and renal disease (OR 1.69, 95% CI 1.34-2.12) among the strongest comorbidity predictors.\" (Soh JGS, Wong WP, Mukhopadhyay A, et al., 2020)\n\nContributing factor -- num_medications = 20.0:\n  \"Across the full cohort, intensifying diabetes medication during hospitalization was not associated with early readmission (OR 0.94, 95% CI 0.64-1.37) -- more aggressive inpatient glucose management did not, by itself, raise or lower short-term readmission risk.\" (Wei NJ, Wexler DJ, Nathan DM, Grant RW, 2013)\n\nThis summary is generated from retrieved sources only; it is a decision-support aid, not a clinical diagnosis, and should be reviewed by a clinician before acting on it.",
+ "grounded": true,
+ "grounded_ratio": 1.0,
+ "fabricated_drug_mentions": [],
+ "unsupported_known_drivers": [],
+ "provider_used": "template",
+ "retry_count": 0,
+ "base_rate": 0.11310884975989023,
+ "in_scope": true,
+ "scope_note": null,
+ "retrieved_by_driver": {
+  "discharge_disposition_id_label": [],
+  "diag_1_group": [
+   {
+    "chunk_id": "drc_meta_2020_e001227_0",
+    "source_id": "drc_meta_2020_e001227",
+    "title": "Predictors of 30-day unplanned hospital readmission among adult patients with diabetes mellitus: a systematic review with meta-analysis",
+    "authors": "Soh JGS, Wong WP, Mukhopadhyay A, et al.",
+    "year": 2020,
+    "url": "https://drc.bmj.com/content/8/1/e001227",
+    "source_type": "literature",
+    "text": "A systematic review pooling 18 studies (covering 1 to 15 years of data collection, published 1998-2018) on 30-day unplanned readmission in adults with diabetes mellitus found heart failure (OR 1.81, 95% CI 1.67-1.96) and renal disease (OR 1.69, 95% CI 1.34-2.12) among the strongest comorbidity predictors.",
+    "score": 1.0528491246454679,
+    "rank": 17
+   },
+   {
+    "chunk_id": "cms_hrrp_3",
+    "source_id": "cms_hrrp",
+    "title": "Hospital Readmissions Reduction Program (HRRP)",
+    "authors": "Centers for Medicare & Medicaid Services",
+    "year": 2024,
+    "url": "https://www.cms.gov/Medicare/medicare-fee-for-service-payment/acuteinpatientPPS/readmissions-reduction-program",
+    "source_type": "policy",
+    "text": "HRRP measures currently cover acute myocardial infarction, COPD, heart failure, pneumonia, coronary artery bypass graft (CABG) surgery, and elective primary total hip and/or total knee arthroplasty.",
+    "score": 0.0,
+    "rank": 30
+   }
+  ],
+  "num_medications": [
+   {
+    "chunk_id": "wei_2013_1",
+    "source_id": "wei_2013",
+    "title": "Intensification of diabetes medication and risk for 30-day readmission",
+    "authors": "Wei NJ, Wexler DJ, Nathan DM, Grant RW",
+    "year": 2013,
+    "url": "https://divisionofresearch.kaiserpermanente.org/publications/intensification-of-diabetes-medication-and-risk-for-30-day-readmission",
+    "source_type": "literature",
+    "text": "Across the full cohort, intensifying diabetes medication during hospitalization was not associated with early readmission (OR 0.94, 95% CI 0.64-1.37) -- more aggressive inpatient glucose management did not, by itself, raise or lower short-term readmission risk.",
+    "score": 4.578845283682455,
+    "rank": 1
+   },
+   {
+    "chunk_id": "wei_2013_2",
+    "source_id": "wei_2013",
+    "title": "Intensification of diabetes medication and risk for 30-day readmission",
+    "authors": "Wei NJ, Wexler DJ, Nathan DM, Grant RW",
+    "year": 2013,
+    "url": "https://divisionofresearch.kaiserpermanente.org/publications/intensification-of-diabetes-medication-and-risk-for-30-day-readmission",
+    "source_type": "literature",
+    "text": "Among patients with poor baseline glycemic control (HbA1c at or above 8%), medication intensification during hospitalization was associated with significantly lower early readmission risk (adjusted OR 0.33, 95% CI 0.12-0.88).",
+    "score": 3.7515804701003956,
+    "rank": 2
+   },
+   {
+    "chunk_id": "singapore_2023_1",
+    "source_id": "singapore_2023",
+    "title": "Predictors of frequency of 1-year readmission in adult patients with diabetes",
+    "authors": "Soh JGS, Mukhopadhyay A, Mohankumar B, et al.",
+    "year": 2023,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10725424",
+    "source_type": "literature",
+    "text": "Each additional emergency department visit in the prior period was associated with a 27% increase in expected readmissions (95% CI 1.15-1.41); each additional medication was associated with a 5% increase per drug (95% CI 1.03-1.07).",
+    "score": 2.600052985125373,
+    "rank": 8
+   }
+  ]
+ },
+ "risk_summary": "Estimated 30-day readmission risk: 11.6% (cohort base rate: 11.3%).",
+ "sentences": [
+  {
+   "driver": "diag_1_group",
+   "text": "\"A systematic review pooling 18 studies (covering 1 to 15 years of data collection, published 1998-2018) on 30-day unplanned readmission in adults with diabetes mellitus found heart failure (OR 1.81, 95% CI 1.67-1.96) and renal disease (OR 1.69, 95% CI 1.34-2.12) among the strongest comorbidity predictors.\"",
+   "citations": [
+    "drc_meta_2020_e001227_0"
+   ],
+   "valid_citations": [
+    "drc_meta_2020_e001227_0"
+   ],
+   "lexical_overlap": 1.0,
+   "unsupported_numbers": [],
+   "entailment": 0.988,
+   "contradiction": 0.001,
+   "supported": true
+  },
+  {
+   "driver": "num_medications",
+   "text": "\"Across the full cohort, intensifying diabetes medication during hospitalization was not associated with early readmission (OR 0.94, 95% CI 0.64-1.37) -- more aggressive inpatient glucose management did not, by itself, raise or lower short-term readmission risk.\"",
+   "citations": [
+    "wei_2013_1"
+   ],
+   "valid_citations": [
+    "wei_2013_1"
+   ],
+   "lexical_overlap": 1.0,
+   "unsupported_numbers": [],
+   "entailment": 0.994,
+   "contradiction": 0.0,
+   "supported": true
+  }
+ ],
+ "checks": {
+  "structure_valid": true,
+  "structure_errors": [],
+  "numeric_consistent": true,
+  "numbers_grounded": true,
+  "states_risk": true,
+  "states_base_rate": true,
+  "treatment_directives": [],
+  "lexical_ratio": 1.0,
+  "entailment": "passed",
+  "entailed_ratio": 1.0,
+  "contradicted_sentences": 0,
+  "n_sentences": 2,
+  "fabricated_drugs": [],
+  "unsupported_known_drivers": [],
+  "first_attempt_passed": true,
+  "first_attempt": null,
+  "fallback": null
+ },
+ "failure_reasons": [],
+ "usage": {
+  "calls": 0,
+  "cache_hits": 0,
+  "input_tokens": 0,
+  "cached_input_tokens": 0,
+  "output_tokens": 0,
+  "reasoning_tokens": 0,
+  "latency_s": 0.0,
+  "cost_usd": 0.0,
+  "fresh_cost_usd": 0.0
+ },
+ "trace_ms": {
+  "predict": 24.8,
+  "explain": 6.9,
+  "retrieve": 0.9,
+  "generate": 0.0,
+  "check": 336.5,
+  "render": 0.0
+ },
+ "extra": {},
+ "request_id": "5b62e32eb8a7",
+ "provider_note": null,
+ "queued_for_review": false
+}

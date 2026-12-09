@@ -110,7 +110,7 @@
       <label><input type="radio" name="narrative" value="template"><span>Template (offline)</span></label>
     </div>
     <button class="primary" id="go">Assess</button>
-    <p class="muted" style="font-size:0.8rem;margin:10px 0 0">Other fields keep the sample patient's recorded values. Edits are validated against the values the model was trained on.</p>
+    <p class="muted" id="fields-note" style="font-size:0.8rem;margin:10px 0 0">Other fields keep the sample patient's recorded values. Edits are validated against the values the model was trained on.</p>
   </section>
 
   <section class="results" id="results" aria-live="polite">
@@ -146,8 +146,19 @@ function el(tag, attrs = {}, ...children) {
 const pct = (x, d = 1) => `${(x * 100).toFixed(d)}%`;
 const badge = (text, kind) => el("span", { class: `badge ${kind}` }, text);
 
+// Static mode (the GitHub Pages demo): scripts/build_static_demo.py sets window.CLINIQ_STATIC
+// and saves this API's real responses as JSON files, so each call maps to a file.
+const STATIC = window.CLINIQ_STATIC || null;
+function staticURL(url, opts) {
+  if (url === "/api/assess") {
+    const body = JSON.parse(opts.body);
+    return `data/assess/${body.patient_id}-${body.narrative}.json`;
+  }
+  return { "/health": "data/health.json", "/api/schema": "data/schema.json", "/api/samples": "data/samples.json" }[url];
+}
+
 async function getJSON(url, opts) {
-  const r = await fetch(url, opts);
+  const r = STATIC ? await fetch(staticURL(url, opts)) : await fetch(url, opts);
   const body = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(typeof body.detail === "string" ? body.detail : JSON.stringify(body.detail || body));
   return body;
@@ -162,6 +173,13 @@ async function init() {
     el("span", { class: "pill" }, health.entailment_model ? `NLI: ${health.entailment_model.split("/").pop()}` : "NLI: off"),
   );
   document.getElementById("llm-label").textContent = health.llm ? health.llm.split(":").pop() : "LLM (unavailable)";
+  if (STATIC) {
+    status.append(el("span", { class: "pill" }, `Static demo: responses precomputed ${STATIC.built}`));
+    document.getElementById("fields-note").replaceChildren(
+      "Static demo: each result was precomputed by the real API for these test-set patients, so the fields are read-only. ",
+      el("a", { href: STATIC.repo }, "Run it locally"), " to edit them and call the model live.");
+    document.getElementById("footer").append(" ", el("a", { href: STATIC.repo }, "Source, evaluation and design notes"), ".");
+  }
   const sel = document.getElementById("sample");
   samples.forEach((s, i) => sel.append(el("option", { value: i }, s.label)));
   sel.addEventListener("change", () => loadSample(+sel.value));
@@ -176,11 +194,11 @@ function loadSample(i) {
     const id = `f-${key}`;
     let input;
     if (schema.categorical[key]) {
-      input = el("select", { id }, el("option", { value: "" }, "(not recorded)"),
+      input = el("select", { id, disabled: Boolean(STATIC) }, el("option", { value: "" }, "(not recorded)"),
         schema.categorical[key].map((v) => el("option", { value: v, selected: current[key] === v }, v)));
     } else {
       const lim = schema.numeric[key];
-      input = el("input", { id, type: "number", min: lim.min, max: lim.max, step: "1", value: current[key] ?? "" });
+      input = el("input", { id, type: "number", min: lim.min, max: lim.max, step: "1", value: current[key] ?? "", disabled: Boolean(STATIC) });
     }
     input.addEventListener("change", () => {
       const v = input.value;

@@ -1,0 +1,84 @@
+{
+ "patient_id": "enc_2278392",
+ "raw_risk": 0.17414694324114993,
+ "calibrated_risk": 0.031141868512110725,
+ "flagged_for_outreach": false,
+ "top_drivers": [
+  {
+   "feature": "admission_type_id_label",
+   "value": "NULL",
+   "shap_contribution": 0.01829899054330222
+  },
+  {
+   "feature": "metformin",
+   "value": "No",
+   "shap_contribution": 0.011097811425859281
+  },
+  {
+   "feature": "num_procedures",
+   "value": 0.0,
+   "shap_contribution": 0.009123117976120408
+  }
+ ],
+ "retrieved_context": [],
+ "narrative": "Estimated 30-day readmission risk: 3.1% (cohort base rate: 11.3%).\n\nContributing factor -- admission_type_id_label = NULL:\n  No directly relevant passage was retrieved for this factor.\n\nContributing factor -- metformin = No:\n  No directly relevant passage was retrieved for this factor.\n\nContributing factor -- num_procedures = 0.0:\n  No directly relevant passage was retrieved for this factor.\n\nThis summary is generated from retrieved sources only; it is a decision-support aid, not a clinical diagnosis, and should be reviewed by a clinician before acting on it.",
+ "grounded": true,
+ "grounded_ratio": 1.0,
+ "fabricated_drug_mentions": [],
+ "unsupported_known_drivers": [],
+ "provider_used": "template",
+ "retry_count": 0,
+ "base_rate": 0.11310884975989023,
+ "in_scope": false,
+ "scope_note": "The model is not validated for patients under 20: the test set has too few readmissions in these age bands to measure its accuracy.",
+ "retrieved_by_driver": {
+  "admission_type_id_label": [],
+  "metformin": [],
+  "num_procedures": []
+ },
+ "risk_summary": "Estimated 30-day readmission risk: 3.1% (cohort base rate: 11.3%).",
+ "sentences": [],
+ "checks": {
+  "structure_valid": true,
+  "structure_errors": [],
+  "numeric_consistent": true,
+  "numbers_grounded": true,
+  "states_risk": true,
+  "states_base_rate": true,
+  "treatment_directives": [],
+  "lexical_ratio": 1.0,
+  "entailment": "skipped",
+  "entailed_ratio": null,
+  "contradicted_sentences": 0,
+  "n_sentences": 0,
+  "fabricated_drugs": [],
+  "unsupported_known_drivers": [],
+  "first_attempt_passed": true,
+  "first_attempt": null,
+  "fallback": null
+ },
+ "failure_reasons": [],
+ "usage": {
+  "calls": 0,
+  "cache_hits": 0,
+  "input_tokens": 0,
+  "cached_input_tokens": 0,
+  "output_tokens": 0,
+  "reasoning_tokens": 0,
+  "latency_s": 0.0,
+  "cost_usd": 0.0,
+  "fresh_cost_usd": 0.0
+ },
+ "trace_ms": {
+  "predict": 24.0,
+  "explain": 6.8,
+  "retrieve": 0.0,
+  "generate": 0.0,
+  "check": 0.1,
+  "render": 0.0
+ },
+ "extra": {},
+ "request_id": "826ad673c4f8",
+ "provider_note": null,
+ "queued_for_review": false
+}

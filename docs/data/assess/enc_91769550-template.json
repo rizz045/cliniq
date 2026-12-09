@@ -1,0 +1,238 @@
+{
+ "patient_id": "enc_91769550",
+ "raw_risk": 0.2718834462530568,
+ "calibrated_risk": 0.04017857142857143,
+ "flagged_for_outreach": false,
+ "top_drivers": [
+  {
+   "feature": "age_midpoint",
+   "value": 75.0,
+   "shap_contribution": 0.13351600243305703
+  },
+  {
+   "feature": "diabetesMed",
+   "value": "Yes",
+   "shap_contribution": 0.050776913305613694
+  },
+  {
+   "feature": "num_lab_procedures",
+   "value": 44.0,
+   "shap_contribution": 0.02348777167410031
+  }
+ ],
+ "retrieved_context": [
+  {
+   "chunk_id": "drc_meta_2020_e001227_3",
+   "source_id": "drc_meta_2020_e001227",
+   "title": "Predictors of 30-day unplanned hospital readmission among adult patients with diabetes mellitus: a systematic review with meta-analysis",
+   "authors": "Soh JGS, Wong WP, Mukhopadhyay A, et al.",
+   "year": 2020,
+   "url": "https://drc.bmj.com/content/8/1/e001227",
+   "source_type": "literature",
+   "text": "Age, gender, and race were identified as contributing factors, but were consistently weaker predictors than comorbidity burden, insulin therapy, and insurance status. The authors suggest targeting diabetes self-management education at patients defined by these stronger-predictor groups.",
+   "score": 3.6012471593990956,
+   "rank": 2
+  },
+  {
+   "chunk_id": "singapore_2023_2",
+   "source_id": "singapore_2023",
+   "title": "Predictors of frequency of 1-year readmission in adult patients with diabetes",
+   "authors": "Soh JGS, Mukhopadhyay A, Mohankumar B, et al.",
+   "year": 2023,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10725424",
+   "source_type": "literature",
+   "text": "Each additional year of age was associated with roughly a 1% increase in expected readmissions (95% CI 1.001-1.012) -- a small but consistent per-year effect.",
+   "score": 3.532251150519879,
+   "rank": 4
+  },
+  {
+   "chunk_id": "wei_2013_1",
+   "source_id": "wei_2013",
+   "title": "Intensification of diabetes medication and risk for 30-day readmission",
+   "authors": "Wei NJ, Wexler DJ, Nathan DM, Grant RW",
+   "year": 2013,
+   "url": "https://divisionofresearch.kaiserpermanente.org/publications/intensification-of-diabetes-medication-and-risk-for-30-day-readmission",
+   "source_type": "literature",
+   "text": "Across the full cohort, intensifying diabetes medication during hospitalization was not associated with early readmission (OR 0.94, 95% CI 0.64-1.37) -- more aggressive inpatient glucose management did not, by itself, raise or lower short-term readmission risk.",
+   "score": 6.971477567100484,
+   "rank": 1
+  },
+  {
+   "chunk_id": "wei_2013_2",
+   "source_id": "wei_2013",
+   "title": "Intensification of diabetes medication and risk for 30-day readmission",
+   "authors": "Wei NJ, Wexler DJ, Nathan DM, Grant RW",
+   "year": 2013,
+   "url": "https://divisionofresearch.kaiserpermanente.org/publications/intensification-of-diabetes-medication-and-risk-for-30-day-readmission",
+   "source_type": "literature",
+   "text": "Among patients with poor baseline glycemic control (HbA1c at or above 8%), medication intensification during hospitalization was associated with significantly lower early readmission risk (adjusted OR 0.33, 95% CI 0.12-0.88).",
+   "score": 3.7515804701003956,
+   "rank": 2
+  },
+  {
+   "chunk_id": "singapore_2023_1",
+   "source_id": "singapore_2023",
+   "title": "Predictors of frequency of 1-year readmission in adult patients with diabetes",
+   "authors": "Soh JGS, Mukhopadhyay A, Mohankumar B, et al.",
+   "year": 2023,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10725424",
+   "source_type": "literature",
+   "text": "Each additional emergency department visit in the prior period was associated with a 27% increase in expected readmissions (95% CI 1.15-1.41); each additional medication was associated with a 5% increase per drug (95% CI 1.03-1.07).",
+   "score": 2.600052985125373,
+   "rank": 9
+  }
+ ],
+ "narrative": "Estimated 30-day readmission risk: 4.0% (cohort base rate: 11.3%).\n\nContributing factor -- age_midpoint = 75.0:\n  \"Age, gender, and race were identified as contributing factors, but were consistently weaker predictors than comorbidity burden, insulin therapy, and insurance status. The authors suggest targeting diabetes self-management education at patients defined by these stronger-predictor groups.\" (Soh JGS, Wong WP, Mukhopadhyay A, et al., 2020)\n\nContributing factor -- diabetesMed = Yes:\n  \"Across the full cohort, intensifying diabetes medication during hospitalization was not associated with early readmission (OR 0.94, 95% CI 0.64-1.37) -- more aggressive inpatient glucose management did not, by itself, raise or lower short-term readmission risk.\" (Wei NJ, Wexler DJ, Nathan DM, Grant RW, 2013)\n\nContributing factor -- num_lab_procedures = 44.0:\n  No directly relevant passage was retrieved for this factor.\n\nThis summary is generated from retrieved sources only; it is a decision-support aid, not a clinical diagnosis, and should be reviewed by a clinician before acting on it.",
+ "grounded": true,
+ "grounded_ratio": 1.0,
+ "fabricated_drug_mentions": [],
+ "unsupported_known_drivers": [],
+ "provider_used": "template",
+ "retry_count": 0,
+ "base_rate": 0.11310884975989023,
+ "in_scope": true,
+ "scope_note": null,
+ "retrieved_by_driver": {
+  "age_midpoint": [
+   {
+    "chunk_id": "drc_meta_2020_e001227_3",
+    "source_id": "drc_meta_2020_e001227",
+    "title": "Predictors of 30-day unplanned hospital readmission among adult patients with diabetes mellitus: a systematic review with meta-analysis",
+    "authors": "Soh JGS, Wong WP, Mukhopadhyay A, et al.",
+    "year": 2020,
+    "url": "https://drc.bmj.com/content/8/1/e001227",
+    "source_type": "literature",
+    "text": "Age, gender, and race were identified as contributing factors, but were consistently weaker predictors than comorbidity burden, insulin therapy, and insurance status. The authors suggest targeting diabetes self-management education at patients defined by these stronger-predictor groups.",
+    "score": 3.6012471593990956,
+    "rank": 2
+   },
+   {
+    "chunk_id": "singapore_2023_2",
+    "source_id": "singapore_2023",
+    "title": "Predictors of frequency of 1-year readmission in adult patients with diabetes",
+    "authors": "Soh JGS, Mukhopadhyay A, Mohankumar B, et al.",
+    "year": 2023,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10725424",
+    "source_type": "literature",
+    "text": "Each additional year of age was associated with roughly a 1% increase in expected readmissions (95% CI 1.001-1.012) -- a small but consistent per-year effect.",
+    "score": 3.532251150519879,
+    "rank": 4
+   }
+  ],
+  "diabetesMed": [
+   {
+    "chunk_id": "wei_2013_1",
+    "source_id": "wei_2013",
+    "title": "Intensification of diabetes medication and risk for 30-day readmission",
+    "authors": "Wei NJ, Wexler DJ, Nathan DM, Grant RW",
+    "year": 2013,
+    "url": "https://divisionofresearch.kaiserpermanente.org/publications/intensification-of-diabetes-medication-and-risk-for-30-day-readmission",
+    "source_type": "literature",
+    "text": "Across the full cohort, intensifying diabetes medication during hospitalization was not associated with early readmission (OR 0.94, 95% CI 0.64-1.37) -- more aggressive inpatient glucose management did not, by itself, raise or lower short-term readmission risk.",
+    "score": 6.971477567100484,
+    "rank": 1
+   },
+   {
+    "chunk_id": "wei_2013_2",
+    "source_id": "wei_2013",
+    "title": "Intensification of diabetes medication and risk for 30-day readmission",
+    "authors": "Wei NJ, Wexler DJ, Nathan DM, Grant RW",
+    "year": 2013,
+    "url": "https://divisionofresearch.kaiserpermanente.org/publications/intensification-of-diabetes-medication-and-risk-for-30-day-readmission",
+    "source_type": "literature",
+    "text": "Among patients with poor baseline glycemic control (HbA1c at or above 8%), medication intensification during hospitalization was associated with significantly lower early readmission risk (adjusted OR 0.33, 95% CI 0.12-0.88).",
+    "score": 3.7515804701003956,
+    "rank": 2
+   },
+   {
+    "chunk_id": "singapore_2023_1",
+    "source_id": "singapore_2023",
+    "title": "Predictors of frequency of 1-year readmission in adult patients with diabetes",
+    "authors": "Soh JGS, Mukhopadhyay A, Mohankumar B, et al.",
+    "year": 2023,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10725424",
+    "source_type": "literature",
+    "text": "Each additional emergency department visit in the prior period was associated with a 27% increase in expected readmissions (95% CI 1.15-1.41); each additional medication was associated with a 5% increase per drug (95% CI 1.03-1.07).",
+    "score": 2.600052985125373,
+    "rank": 9
+   }
+  ],
+  "num_lab_procedures": []
+ },
+ "risk_summary": "Estimated 30-day readmission risk: 4.0% (cohort base rate: 11.3%).",
+ "sentences": [
+  {
+   "driver": "age_midpoint",
+   "text": "\"Age, gender, and race were identified as contributing factors, but were consistently weaker predictors than comorbidity burden, insulin therapy, and insurance status. The authors suggest targeting diabetes self-management education at patients defined by these stronger-predictor groups.\"",
+   "citations": [
+    "drc_meta_2020_e001227_3"
+   ],
+   "valid_citations": [
+    "drc_meta_2020_e001227_3"
+   ],
+   "lexical_overlap": 1.0,
+   "unsupported_numbers": [],
+   "entailment": 0.988,
+   "contradiction": 0.001,
+   "supported": true
+  },
+  {
+   "driver": "diabetesMed",
+   "text": "\"Across the full cohort, intensifying diabetes medication during hospitalization was not associated with early readmission (OR 0.94, 95% CI 0.64-1.37) -- more aggressive inpatient glucose management did not, by itself, raise or lower short-term readmission risk.\"",
+   "citations": [
+    "wei_2013_1"
+   ],
+   "valid_citations": [
+    "wei_2013_1"
+   ],
+   "lexical_overlap": 1.0,
+   "unsupported_numbers": [],
+   "entailment": 0.996,
+   "contradiction": 0.0,
+   "supported": true
+  }
+ ],
+ "checks": {
+  "structure_valid": true,
+  "structure_errors": [],
+  "numeric_consistent": true,
+  "numbers_grounded": true,
+  "states_risk": true,
+  "states_base_rate": true,
+  "treatment_directives": [],
+  "lexical_ratio": 1.0,
+  "entailment": "passed",
+  "entailed_ratio": 1.0,
+  "contradicted_sentences": 0,
+  "n_sentences": 2,
+  "fabricated_drugs": [],
+  "unsupported_known_drivers": [],
+  "first_attempt_passed": true,
+  "first_attempt": null,
+  "fallback": null
+ },
+ "failure_reasons": [],
+ "usage": {
+  "calls": 0,
+  "cache_hits": 0,
+  "input_tokens": 0,
+  "cached_input_tokens": 0,
+  "output_tokens": 0,
+  "reasoning_tokens": 0,
+  "latency_s": 0.0,
+  "cost_usd": 0.0,
+  "fresh_cost_usd": 0.0
+ },
+ "trace_ms": {
+  "predict": 24.6,
+  "explain": 6.9,
+  "retrieve": 0.8,
+  "generate": 0.0,
+  "check": 642.0,
+  "render": 0.0
+ },
+ "extra": {},
+ "request_id": "ebecbec678ac",
+ "provider_note": null,
+ "queued_for_review": false
+}

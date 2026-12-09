@@ -1,6 +1,6 @@
 .PHONY: help setup models data train audit corpus corpus-expanded demo eval pipeline \
         guardrail-eval retrieval-eval smoke llm-eval-dry llm-eval label-relevance results \
-        serve docker-build docker-run deploy-space test test-unit lint format clean
+        serve docker-build docker-run deploy-space static-demo test test-unit lint format clean
 
 help:  ## Show available targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "}; {printf "  %-16s %s\n", $$1, $$2}'
@@ -72,9 +72,12 @@ docker-build:  ## Build the demo image (runs the pipeline inside)
 docker-run:  ## Run the demo image on http://127.0.0.1:7860 with .env
 	docker run --rm -p 7860:7860 --env-file .env cliniq
 
-deploy-space:  ## Deploy to a Hugging Face Space: make deploy-space SPACE=<user>/cliniq [LLM=1]
+deploy-space:  ## Deploy to a Hugging Face Space (Docker Spaces need HF PRO): make deploy-space SPACE=<user>/cliniq [LLM=1]
 	@test -n "$(SPACE)" || (echo "usage: make deploy-space SPACE=<hf-user>/cliniq [LLM=1]" && exit 1)
 	uv run python scripts/deploy_space.py --space $(SPACE) $(if $(LLM),--with-llm,)
+
+static-demo:  ## Rebuild the static GitHub Pages demo in docs/ (needs GROQ_API_KEY)
+	uv run python scripts/build_static_demo.py
 
 # -- quality ------------------------------------------------------------------------
 

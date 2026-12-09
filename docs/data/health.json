@@ -1,0 +1,8 @@
+{
+ "status": "ok",
+ "version": "0.1.0",
+ "llm": "groq:openai/gpt-oss-20b",
+ "llm_unavailable_reason": null,
+ "entailment_model": "cross-encoder/nli-deberta-v3-base",
+ "samples": 10
+}

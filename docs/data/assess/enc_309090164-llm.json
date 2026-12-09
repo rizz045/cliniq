@@ -1,0 +1,358 @@
+{
+ "patient_id": "enc_309090164",
+ "raw_risk": 0.4160397308946277,
+ "calibrated_risk": 0.08823529411764706,
+ "flagged_for_outreach": false,
+ "top_drivers": [
+  {
+   "feature": "insulin",
+   "value": "Down",
+   "shap_contribution": 0.12769155621775824
+  },
+  {
+   "feature": "diag_1_group",
+   "value": "Circulatory",
+   "shap_contribution": 0.08497396560794584
+  },
+  {
+   "feature": "age_midpoint",
+   "value": 85.0,
+   "shap_contribution": 0.06148224918620281
+  }
+ ],
+ "retrieved_context": [
+  {
+   "chunk_id": "drc_meta_2020_e001227_1",
+   "source_id": "drc_meta_2020_e001227",
+   "title": "Predictors of 30-day unplanned hospital readmission among adult patients with diabetes mellitus: a systematic review with meta-analysis",
+   "authors": "Soh JGS, Wong WP, Mukhopadhyay A, et al.",
+   "year": 2020,
+   "url": "https://drc.bmj.com/content/8/1/e001227",
+   "source_type": "literature",
+   "text": "Insulin therapy was associated with higher odds of readmission (OR 1.45, 95% CI 1.24-1.71) across the pooled studies.",
+   "score": 5.685092071003884,
+   "rank": 1
+  },
+  {
+   "chunk_id": "drc_meta_2020_e001227_3",
+   "source_id": "drc_meta_2020_e001227",
+   "title": "Predictors of 30-day unplanned hospital readmission among adult patients with diabetes mellitus: a systematic review with meta-analysis",
+   "authors": "Soh JGS, Wong WP, Mukhopadhyay A, et al.",
+   "year": 2020,
+   "url": "https://drc.bmj.com/content/8/1/e001227",
+   "source_type": "literature",
+   "text": "Age, gender, and race were identified as contributing factors, but were consistently weaker predictors than comorbidity burden, insulin therapy, and insurance status. The authors suggest targeting diabetes self-management education at patients defined by these stronger-predictor groups.",
+   "score": 3.6012471593990956,
+   "rank": 2
+  },
+  {
+   "chunk_id": "drc_meta_2020_e001227_2",
+   "source_id": "drc_meta_2020_e001227",
+   "title": "Predictors of 30-day unplanned hospital readmission among adult patients with diabetes mellitus: a systematic review with meta-analysis",
+   "authors": "Soh JGS, Wong WP, Mukhopadhyay A, et al.",
+   "year": 2020,
+   "url": "https://drc.bmj.com/content/8/1/e001227",
+   "source_type": "literature",
+   "text": "Insurance/payer status was also a comparatively strong predictor of readmission (OR 1.41, 95% CI 1.22-1.63), on par with comorbidity burden and insulin use.",
+   "score": 2.5063747027308514,
+   "rank": 9
+  },
+  {
+   "chunk_id": "drc_meta_2020_e001227_0",
+   "source_id": "drc_meta_2020_e001227",
+   "title": "Predictors of 30-day unplanned hospital readmission among adult patients with diabetes mellitus: a systematic review with meta-analysis",
+   "authors": "Soh JGS, Wong WP, Mukhopadhyay A, et al.",
+   "year": 2020,
+   "url": "https://drc.bmj.com/content/8/1/e001227",
+   "source_type": "literature",
+   "text": "A systematic review pooling 18 studies (covering 1 to 15 years of data collection, published 1998-2018) on 30-day unplanned readmission in adults with diabetes mellitus found heart failure (OR 1.81, 95% CI 1.67-1.96) and renal disease (OR 1.69, 95% CI 1.34-2.12) among the strongest comorbidity predictors.",
+   "score": 1.0528491246454679,
+   "rank": 17
+  },
+  {
+   "chunk_id": "cms_hrrp_3",
+   "source_id": "cms_hrrp",
+   "title": "Hospital Readmissions Reduction Program (HRRP)",
+   "authors": "Centers for Medicare & Medicaid Services",
+   "year": 2024,
+   "url": "https://www.cms.gov/Medicare/medicare-fee-for-service-payment/acuteinpatientPPS/readmissions-reduction-program",
+   "source_type": "policy",
+   "text": "HRRP measures currently cover acute myocardial infarction, COPD, heart failure, pneumonia, coronary artery bypass graft (CABG) surgery, and elective primary total hip and/or total knee arthroplasty.",
+   "score": 0.0,
+   "rank": 30
+  },
+  {
+   "chunk_id": "singapore_2023_2",
+   "source_id": "singapore_2023",
+   "title": "Predictors of frequency of 1-year readmission in adult patients with diabetes",
+   "authors": "Soh JGS, Mukhopadhyay A, Mohankumar B, et al.",
+   "year": 2023,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10725424",
+   "source_type": "literature",
+   "text": "Each additional year of age was associated with roughly a 1% increase in expected readmissions (95% CI 1.001-1.012) -- a small but consistent per-year effect.",
+   "score": 3.532251150519879,
+   "rank": 4
+  }
+ ],
+ "narrative": "The patient’s calibrated 30‑day readmission risk is 8.8%, which is below the cohort base rate of 11.3%.\n\nContributing factor -- insulin = Down:\n  Insulin therapy was associated with higher odds of readmission (OR 1.45, 95% CI 1.24-1.71) across the pooled studies. (Soh JGS, Wong WP, Mukhopadhyay A, et al., 2020)\n  Age, gender, and race were identified as contributing factors, but were consistently weaker predictors than comorbidity burden, insulin therapy, and insurance status. (Soh JGS, Wong WP, Mukhopadhyay A, et al., 2020)\n  Insurance/payer status was also a comparatively strong predictor of readmission (OR 1.41, 95% CI 1.22-1.63), on par with comorbidity burden and insulin use. (Soh JGS, Wong WP, Mukhopadhyay A, et al., 2020)\n\nContributing factor -- diag_1_group = Circulatory:\n  Heart failure (OR 1.81, 95% CI 1.67-1.96) and renal disease (OR 1.69, 95% CI 1.34-2.12) among the strongest comorbidity predictors. (Soh JGS, Wong WP, Mukhopadhyay A, et al., 2020)\n  HRRP measures currently cover acute myocardial infarction, COPD, heart failure, pneumonia, coronary artery bypass graft (CABG) surgery, and elective primary total hip and/or total knee arthroplasty. (Centers for Medicare & Medicaid Services, 2024)\n\nContributing factor -- age_midpoint = 85.0:\n  Each additional year of age was associated with roughly a 1% increase in expected readmissions (95% CI 1.001-1.012) -- a small but consistent per-year effect. (Soh JGS, Mukhopadhyay A, Mohankumar B, et al., 2023)\n  Age, gender, and race were identified as contributing factors, but were consistently weaker predictors than comorbidity burden, insulin therapy, and insurance status. (Soh JGS, Wong WP, Mukhopadhyay A, et al., 2020)\n\nThis summary is generated from retrieved sources only; it is a decision-support aid, not a clinical diagnosis, and should be reviewed by a clinician before acting on it.",
+ "grounded": true,
+ "grounded_ratio": 1.0,
+ "fabricated_drug_mentions": [],
+ "unsupported_known_drivers": [],
+ "provider_used": "groq:openai/gpt-oss-20b",
+ "retry_count": 1,
+ "base_rate": 0.11310884975989023,
+ "in_scope": true,
+ "scope_note": null,
+ "retrieved_by_driver": {
+  "insulin": [
+   {
+    "chunk_id": "drc_meta_2020_e001227_1",
+    "source_id": "drc_meta_2020_e001227",
+    "title": "Predictors of 30-day unplanned hospital readmission among adult patients with diabetes mellitus: a systematic review with meta-analysis",
+    "authors": "Soh JGS, Wong WP, Mukhopadhyay A, et al.",
+    "year": 2020,
+    "url": "https://drc.bmj.com/content/8/1/e001227",
+    "source_type": "literature",
+    "text": "Insulin therapy was associated with higher odds of readmission (OR 1.45, 95% CI 1.24-1.71) across the pooled studies.",
+    "score": 5.685092071003884,
+    "rank": 1
+   },
+   {
+    "chunk_id": "drc_meta_2020_e001227_3",
+    "source_id": "drc_meta_2020_e001227",
+    "title": "Predictors of 30-day unplanned hospital readmission among adult patients with diabetes mellitus: a systematic review with meta-analysis",
+    "authors": "Soh JGS, Wong WP, Mukhopadhyay A, et al.",
+    "year": 2020,
+    "url": "https://drc.bmj.com/content/8/1/e001227",
+    "source_type": "literature",
+    "text": "Age, gender, and race were identified as contributing factors, but were consistently weaker predictors than comorbidity burden, insulin therapy, and insurance status. The authors suggest targeting diabetes self-management education at patients defined by these stronger-predictor groups.",
+    "score": 4.7779478570326495,
+    "rank": 2
+   },
+   {
+    "chunk_id": "drc_meta_2020_e001227_2",
+    "source_id": "drc_meta_2020_e001227",
+    "title": "Predictors of 30-day unplanned hospital readmission among adult patients with diabetes mellitus: a systematic review with meta-analysis",
+    "authors": "Soh JGS, Wong WP, Mukhopadhyay A, et al.",
+    "year": 2020,
+    "url": "https://drc.bmj.com/content/8/1/e001227",
+    "source_type": "literature",
+    "text": "Insurance/payer status was also a comparatively strong predictor of readmission (OR 1.41, 95% CI 1.22-1.63), on par with comorbidity burden and insulin use.",
+    "score": 2.5063747027308514,
+    "rank": 9
+   }
+  ],
+  "diag_1_group": [
+   {
+    "chunk_id": "drc_meta_2020_e001227_0",
+    "source_id": "drc_meta_2020_e001227",
+    "title": "Predictors of 30-day unplanned hospital readmission among adult patients with diabetes mellitus: a systematic review with meta-analysis",
+    "authors": "Soh JGS, Wong WP, Mukhopadhyay A, et al.",
+    "year": 2020,
+    "url": "https://drc.bmj.com/content/8/1/e001227",
+    "source_type": "literature",
+    "text": "A systematic review pooling 18 studies (covering 1 to 15 years of data collection, published 1998-2018) on 30-day unplanned readmission in adults with diabetes mellitus found heart failure (OR 1.81, 95% CI 1.67-1.96) and renal disease (OR 1.69, 95% CI 1.34-2.12) among the strongest comorbidity predictors.",
+    "score": 1.0528491246454679,
+    "rank": 17
+   },
+   {
+    "chunk_id": "cms_hrrp_3",
+    "source_id": "cms_hrrp",
+    "title": "Hospital Readmissions Reduction Program (HRRP)",
+    "authors": "Centers for Medicare & Medicaid Services",
+    "year": 2024,
+    "url": "https://www.cms.gov/Medicare/medicare-fee-for-service-payment/acuteinpatientPPS/readmissions-reduction-program",
+    "source_type": "policy",
+    "text": "HRRP measures currently cover acute myocardial infarction, COPD, heart failure, pneumonia, coronary artery bypass graft (CABG) surgery, and elective primary total hip and/or total knee arthroplasty.",
+    "score": 0.0,
+    "rank": 30
+   }
+  ],
+  "age_midpoint": [
+   {
+    "chunk_id": "drc_meta_2020_e001227_3",
+    "source_id": "drc_meta_2020_e001227",
+    "title": "Predictors of 30-day unplanned hospital readmission among adult patients with diabetes mellitus: a systematic review with meta-analysis",
+    "authors": "Soh JGS, Wong WP, Mukhopadhyay A, et al.",
+    "year": 2020,
+    "url": "https://drc.bmj.com/content/8/1/e001227",
+    "source_type": "literature",
+    "text": "Age, gender, and race were identified as contributing factors, but were consistently weaker predictors than comorbidity burden, insulin therapy, and insurance status. The authors suggest targeting diabetes self-management education at patients defined by these stronger-predictor groups.",
+    "score": 3.6012471593990956,
+    "rank": 2
+   },
+   {
+    "chunk_id": "singapore_2023_2",
+    "source_id": "singapore_2023",
+    "title": "Predictors of frequency of 1-year readmission in adult patients with diabetes",
+    "authors": "Soh JGS, Mukhopadhyay A, Mohankumar B, et al.",
+    "year": 2023,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10725424",
+    "source_type": "literature",
+    "text": "Each additional year of age was associated with roughly a 1% increase in expected readmissions (95% CI 1.001-1.012) -- a small but consistent per-year effect.",
+    "score": 3.532251150519879,
+    "rank": 4
+   }
+  ]
+ },
+ "risk_summary": "The patient’s calibrated 30‑day readmission risk is 8.8%, which is below the cohort base rate of 11.3%.",
+ "sentences": [
+  {
+   "driver": "insulin",
+   "text": "Insulin therapy was associated with higher odds of readmission (OR 1.45, 95% CI 1.24-1.71) across the pooled studies.",
+   "citations": [
+    "drc_meta_2020_e001227_1"
+   ],
+   "valid_citations": [
+    "drc_meta_2020_e001227_1"
+   ],
+   "lexical_overlap": 1.0,
+   "unsupported_numbers": [],
+   "entailment": 0.996,
+   "contradiction": 0.0,
+   "supported": true
+  },
+  {
+   "driver": "insulin",
+   "text": "Age, gender, and race were identified as contributing factors, but were consistently weaker predictors than comorbidity burden, insulin therapy, and insurance status.",
+   "citations": [
+    "drc_meta_2020_e001227_3"
+   ],
+   "valid_citations": [
+    "drc_meta_2020_e001227_3"
+   ],
+   "lexical_overlap": 1.0,
+   "unsupported_numbers": [],
+   "entailment": 0.986,
+   "contradiction": 0.001,
+   "supported": true
+  },
+  {
+   "driver": "insulin",
+   "text": "Insurance/payer status was also a comparatively strong predictor of readmission (OR 1.41, 95% CI 1.22-1.63), on par with comorbidity burden and insulin use.",
+   "citations": [
+    "drc_meta_2020_e001227_2"
+   ],
+   "valid_citations": [
+    "drc_meta_2020_e001227_2"
+   ],
+   "lexical_overlap": 1.0,
+   "unsupported_numbers": [],
+   "entailment": 0.996,
+   "contradiction": 0.0,
+   "supported": true
+  },
+  {
+   "driver": "diag_1_group",
+   "text": "Heart failure (OR 1.81, 95% CI 1.67-1.96) and renal disease (OR 1.69, 95% CI 1.34-2.12) among the strongest comorbidity predictors.",
+   "citations": [
+    "drc_meta_2020_e001227_0"
+   ],
+   "valid_citations": [
+    "drc_meta_2020_e001227_0"
+   ],
+   "lexical_overlap": 1.0,
+   "unsupported_numbers": [],
+   "entailment": 0.991,
+   "contradiction": 0.0,
+   "supported": true
+  },
+  {
+   "driver": "diag_1_group",
+   "text": "HRRP measures currently cover acute myocardial infarction, COPD, heart failure, pneumonia, coronary artery bypass graft (CABG) surgery, and elective primary total hip and/or total knee arthroplasty.",
+   "citations": [
+    "cms_hrrp_3"
+   ],
+   "valid_citations": [
+    "cms_hrrp_3"
+   ],
+   "lexical_overlap": 1.0,
+   "unsupported_numbers": [],
+   "entailment": 0.987,
+   "contradiction": 0.001,
+   "supported": true
+  },
+  {
+   "driver": "age_midpoint",
+   "text": "Each additional year of age was associated with roughly a 1% increase in expected readmissions (95% CI 1.001-1.012) -- a small but consistent per-year effect.",
+   "citations": [
+    "singapore_2023_2"
+   ],
+   "valid_citations": [
+    "singapore_2023_2"
+   ],
+   "lexical_overlap": 1.0,
+   "unsupported_numbers": [],
+   "entailment": 0.981,
+   "contradiction": 0.001,
+   "supported": true
+  },
+  {
+   "driver": "age_midpoint",
+   "text": "Age, gender, and race were identified as contributing factors, but were consistently weaker predictors than comorbidity burden, insulin therapy, and insurance status.",
+   "citations": [
+    "drc_meta_2020_e001227_3"
+   ],
+   "valid_citations": [
+    "drc_meta_2020_e001227_3"
+   ],
+   "lexical_overlap": 1.0,
+   "unsupported_numbers": [],
+   "entailment": 0.988,
+   "contradiction": 0.001,
+   "supported": true
+  }
+ ],
+ "checks": {
+  "structure_valid": true,
+  "structure_errors": [],
+  "numeric_consistent": true,
+  "numbers_grounded": true,
+  "states_risk": true,
+  "states_base_rate": true,
+  "treatment_directives": [],
+  "lexical_ratio": 1.0,
+  "entailment": "passed",
+  "entailed_ratio": 1.0,
+  "contradicted_sentences": 0,
+  "n_sentences": 7,
+  "fabricated_drugs": [],
+  "unsupported_known_drivers": [],
+  "first_attempt_passed": false,
+  "first_attempt": {
+   "parsed": false,
+   "structure_valid": false,
+   "numeric_consistent": false,
+   "entailment": "skipped",
+   "reasons": [
+    "output is not valid JSON (JSON is not an object)"
+   ]
+  },
+  "fallback": null
+ },
+ "failure_reasons": [],
+ "usage": {
+  "calls": 2,
+  "cache_hits": 0,
+  "input_tokens": 1720,
+  "cached_input_tokens": 0,
+  "output_tokens": 486,
+  "reasoning_tokens": 5,
+  "latency_s": 26.789,
+  "cost_usd": 0.000275,
+  "fresh_cost_usd": 0.000275
+ },
+ "trace_ms": {
+  "predict": 41.1,
+  "explain": 6.9,
+  "retrieve": 2.0,
+  "generate": 26792.9,
+  "check": 1236.5,
+  "render": 0.0
+ },
+ "extra": {},
+ "request_id": "2718c02cbc07",
+ "provider_note": null,
+ "queued_for_review": false
+}

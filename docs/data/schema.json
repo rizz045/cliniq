@@ -1,0 +1,228 @@
+{
+ "numeric": {
+  "time_in_hospital": {
+   "min": 0,
+   "max": 365
+  },
+  "num_lab_procedures": {
+   "min": 0,
+   "max": 1000
+  },
+  "num_procedures": {
+   "min": 0,
+   "max": 1000
+  },
+  "num_medications": {
+   "min": 0,
+   "max": 1000
+  },
+  "number_outpatient": {
+   "min": 0,
+   "max": 1000
+  },
+  "number_emergency": {
+   "min": 0,
+   "max": 1000
+  },
+  "number_inpatient": {
+   "min": 0,
+   "max": 1000
+  },
+  "number_diagnoses": {
+   "min": 0,
+   "max": 1000
+  },
+  "age_midpoint": {
+   "min": 0,
+   "max": 120
+  }
+ },
+ "categorical": {
+  "medical_specialty": [
+   "Cardiology",
+   "Emergency/Trauma",
+   "Family/GeneralPractice",
+   "InternalMedicine",
+   "Nephrology",
+   "ObstetricsandGynecology",
+   "Orthopedics",
+   "Orthopedics-Reconstructive",
+   "Other",
+   "Psychiatry",
+   "Pulmonology",
+   "Radiologist",
+   "Surgery-Cardiovascular/Thoracic",
+   "Surgery-General",
+   "Unknown",
+   "Urology"
+  ],
+  "max_glu_serum": [
+   ">200",
+   ">300",
+   "Norm"
+  ],
+  "A1Cresult": [
+   ">7",
+   ">8",
+   "Norm"
+  ],
+  "metformin": [
+   "Down",
+   "No",
+   "Steady",
+   "Up"
+  ],
+  "repaglinide": [
+   "Down",
+   "No",
+   "Steady",
+   "Up"
+  ],
+  "nateglinide": [
+   "Down",
+   "No",
+   "Steady",
+   "Up"
+  ],
+  "glimepiride": [
+   "Down",
+   "No",
+   "Steady",
+   "Up"
+  ],
+  "glipizide": [
+   "Down",
+   "No",
+   "Steady",
+   "Up"
+  ],
+  "glyburide": [
+   "Down",
+   "No",
+   "Steady",
+   "Up"
+  ],
+  "pioglitazone": [
+   "Down",
+   "No",
+   "Steady",
+   "Up"
+  ],
+  "rosiglitazone": [
+   "Down",
+   "No",
+   "Steady",
+   "Up"
+  ],
+  "insulin": [
+   "Down",
+   "No",
+   "Steady",
+   "Up"
+  ],
+  "glyburide-metformin": [
+   "Down",
+   "No",
+   "Steady",
+   "Up"
+  ],
+  "change": [
+   "Ch",
+   "No"
+  ],
+  "diabetesMed": [
+   "No",
+   "Yes"
+  ],
+  "diag_1_group": [
+   "Circulatory",
+   "Diabetes",
+   "Digestive",
+   "Genitourinary",
+   "Injury",
+   "Missing",
+   "Musculoskeletal",
+   "Neoplasms",
+   "Other",
+   "Respiratory"
+  ],
+  "diag_2_group": [
+   "Circulatory",
+   "Diabetes",
+   "Digestive",
+   "Genitourinary",
+   "Injury",
+   "Missing",
+   "Musculoskeletal",
+   "Neoplasms",
+   "Other",
+   "Respiratory"
+  ],
+  "diag_3_group": [
+   "Circulatory",
+   "Diabetes",
+   "Digestive",
+   "Genitourinary",
+   "Injury",
+   "Missing",
+   "Musculoskeletal",
+   "Neoplasms",
+   "Other",
+   "Respiratory"
+  ],
+  "admission_type_id_label": [
+   "Elective",
+   "Emergency",
+   "NULL",
+   "Newborn",
+   "Not Available",
+   "Not Mapped",
+   "Trauma Center",
+   "Urgent"
+  ],
+  "discharge_disposition_id_label": [
+   "Admitted as an inpatient to this hospital",
+   "Discharged to home",
+   "Discharged/transferred to ICF",
+   "Discharged/transferred to SNF",
+   "Discharged/transferred to a federal health care facility.",
+   "Discharged/transferred to a long term care hospital.",
+   "Discharged/transferred to a nursing facility certified under Medicaid but not certified under Medicare.",
+   "Discharged/transferred to another rehab fac including rehab units of a hospital .",
+   "Discharged/transferred to another short term hospital",
+   "Discharged/transferred to another type of inpatient care institution",
+   "Discharged/transferred to home under care of Home IV provider",
+   "Discharged/transferred to home with home health service",
+   "Discharged/transferred within this institution to Medicare approved swing bed",
+   "Discharged/transferred/referred another institution for outpatient services",
+   "Discharged/transferred/referred to a psychiatric hospital of psychiatric distinct part unit of a hospital",
+   "Discharged/transferred/referred to this institution for outpatient services",
+   "Hospice / home",
+   "Hospice / medical facility",
+   "Left AMA",
+   "NULL",
+   "Neonate discharged to another hospital for neonatal aftercare",
+   "Not Mapped",
+   "Still patient or expected to return for outpatient services"
+  ],
+  "admission_source_id_label": [
+   "Clinic Referral",
+   "Court/Law Enforcement",
+   "Emergency Room",
+   "Extramural Birth",
+   "HMO Referral",
+   "NULL",
+   "Normal Delivery",
+   "Not Available",
+   "Not Mapped",
+   "Physician Referral",
+   "Sick Baby",
+   "Transfer from Ambulatory Surgery Center",
+   "Transfer from a Skilled Nursing Facility (SNF)",
+   "Transfer from a hospital",
+   "Transfer from another health care facility",
+   "Transfer from critial access hospital",
+   "Transfer from hospital inpt/same fac reslt in a sep claim"
+  ]
+ }
+}

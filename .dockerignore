@@ -23,3 +23,6 @@ evals
 .mypy_cache
 .ruff_cache
 .pytest_cache
+
+# Static GitHub Pages demo: not needed in the image
+docs
